@@ -135,6 +135,8 @@ const QuoteFormContent = () => {
     setCurrentStep((prev) => Math.max(prev - 1, 0));
   };
 
+  const [recaptchaError, setRecaptchaError] = useState<string | null>(null);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -143,19 +145,32 @@ const QuoteFormContent = () => {
       return;
     }
 
+    let recaptchaToken: string | null = null;
+
+    // ── reCAPTCHA verification (non-blocking fallback) ──
     try {
-      if (!executeRecaptcha) {
-        toast.error("reCAPTCHA is not ready yet. Please try again.");
-        return;
+      if (executeRecaptcha) {
+        recaptchaToken = await executeRecaptcha("submit_quote_request");
+        setRecaptchaError(null);
+      } else {
+        setRecaptchaError("reCAPTCHA not ready");
       }
+    } catch (err: any) {
+      // reCAPTCHA failed (e.g. domain-restricted site key, script load error)
+      console.warn("reCAPTCHA verification skipped:", err?.message || err);
+      setRecaptchaError(err?.message || "reCAPTCHA verification failed");
+      // Continue without token — backend will accept submission if secret not enforced
+      recaptchaToken = null;
+    }
 
-      const recaptchaToken = await executeRecaptcha("submit_quote_request");
-
+    try {
       const formDataToSend = new FormData();
       Object.entries(formData).forEach(([key, value]) => {
         if (key !== "files") formDataToSend.append(key, value as string);
       });
-      formDataToSend.append("recaptchaToken", recaptchaToken);
+      if (recaptchaToken) {
+        formDataToSend.append("recaptchaToken", recaptchaToken);
+      }
       formData.files.forEach((file) => {
         formDataToSend.append("files", file);
       });
@@ -174,8 +189,10 @@ const QuoteFormContent = () => {
       });
       setCurrentStep(0);
       if (fileInputRef.current) fileInputRef.current.value = "";
-    } catch {
-      toast.error("An error occurred while submitting the quote request.");
+    } catch (err: any) {
+      toast.error(
+        err?.message || "An error occurred while submitting the quote request."
+      );
     }
   };
 

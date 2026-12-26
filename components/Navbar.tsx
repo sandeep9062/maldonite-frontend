@@ -43,6 +43,7 @@ const navLinks = [
 
   { name: "Meet Maldo", href: "/maldo" },
   { name: "Blogs", href: "/blog" },
+  { name: "Careers", href: "/career" },
   { name: "Contact", href: "/contact" },
 ];
 
