@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import Script from "next/script";
 
 import { Separator } from "@/components/ui/separator";
@@ -493,17 +493,11 @@ export default function CareersPageClient() {
       ═══════════════════════════════════════════════════════════ */}
       <section className="relative -mt-2 sm:mt-0 z-10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="bg-white dark:bg-darkbg2 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl shadow-black/5 dark:shadow-black/20 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8"
-          >
+          <div className="bg-white dark:bg-darkbg2 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl shadow-black/5 dark:shadow-black/20 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
             {stats.map((stat, i) => (
               <AnimatedCounter key={i} value={stat.number} label={stat.label} />
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -511,13 +505,7 @@ export default function CareersPageClient() {
           PHILOSOPHY SECTION — Glass morphism cards with gradient accents
       ═══════════════════════════════════════════════════════════ */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 sm:mb-16"
-        >
+        <div className="text-center mb-12 sm:mb-16">
           <span className="inline-block text-xs sm:text-sm font-semibold tracking-wider uppercase text-gold-text dark:text-gold mb-3 sm:mb-4">
             Our DNA
           </span>
@@ -527,29 +515,11 @@ export default function CareersPageClient() {
           <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
             We're building something different — here's what defines us.
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={{
-            hidden: {},
-            visible: {
-              transition: { staggerChildren: 0.15 },
-            },
-          }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8"
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8">
           {philosophyCards.map((card, index) => (
-            <motion.div
-              key={index}
-              variants={{
-                hidden: { opacity: 0, y: 40 },
-                visible: { opacity: 1, y: 0 },
-              }}
-              transition={{ duration: 0.6 }}
-            >
+            <div key={index}>
               <div className="relative h-full group">
                 {/* Gradient border glow on hover */}
                 <div
@@ -575,9 +545,9 @@ export default function CareersPageClient() {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </section>
 
       <Separator className="my-0 max-w-7xl mx-auto" />
@@ -586,13 +556,7 @@ export default function CareersPageClient() {
           BENEFITS SECTION — New! Perks & benefits grid
       ═══════════════════════════════════════════════════════════ */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 sm:mb-16"
-        >
+        <div className="text-center mb-12 sm:mb-16">
           <span className="inline-block text-xs sm:text-sm font-semibold tracking-wider uppercase text-gold-text dark:text-gold mb-3 sm:mb-4">
             Perks & Benefits
           </span>
@@ -602,16 +566,12 @@ export default function CareersPageClient() {
           <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
             Beyond just a paycheck — here's how we invest in you.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
           {benefits.map((benefit, index) => (
-            <motion.div
+            <div
               key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-30px" }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
               className="group relative p-5 sm:p-6 rounded-xl sm:rounded-2xl bg-gray-50 dark:bg-darkbg2 border border-gray-100 dark:border-gray-700/50 hover:border-gold/30 dark:hover:border-gold/30 hover:bg-white dark:hover:bg-darkbg2 transition-all duration-300 hover:shadow-lg hover:shadow-gold/5 hover:-translate-y-0.5"
             >
               <div className="flex items-start gap-4">
@@ -627,7 +587,7 @@ export default function CareersPageClient() {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </section>
@@ -643,12 +603,7 @@ export default function CareersPageClient() {
       >
         {/* Section Header & Filters */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6 mb-10 sm:mb-12">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
+          <div>
             <span className="inline-block text-xs sm:text-sm font-semibold tracking-wider uppercase text-gold-text dark:text-gold mb-2 sm:mb-3">
               Join the Team
             </span>
@@ -658,16 +613,10 @@ export default function CareersPageClient() {
             <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 mt-1 sm:mt-2">
               Find your perfect role and grow with us
             </p>
-          </motion.div>
+          </div>
 
           {/* Department Filter Tabs */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="flex space-x-1 bg-gray-100 dark:bg-darkbg2 p-1 rounded-xl border border-gray-200 dark:border-gray-700"
-          >
+          <div className="flex space-x-1 bg-gray-100 dark:bg-darkbg2 p-1 rounded-xl border border-gray-200 dark:border-gray-700">
             {(["All", "Business & Ops", "Engineering"] as const).map((tab) => (
               <button
                 key={tab}
@@ -681,31 +630,16 @@ export default function CareersPageClient() {
                 {tab}
               </button>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* Job Cards */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
-            className="space-y-5 sm:space-y-6"
-          >
+        <div key={activeTab} className="space-y-5 sm:space-y-6">
             {filteredJobs.length > 0 ? (
               filteredJobs.map((job, index) => {
                 const isExpanded = expandedJob === job.id;
                 return (
-                  <motion.div
-                    key={job.id}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    layout
-                  >
+                  <div key={job.id}>
                     <div className="group relative bg-white dark:bg-darkbg2 border border-gray-200 dark:border-gray-700 hover:border-gold/50 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-gold/5 transition-all duration-400">
                       {/* Gold accent line at top */}
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold/0 via-gold to-gold/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -790,37 +724,23 @@ export default function CareersPageClient() {
                             </div>
                           </button>
 
-                          <AnimatePresence>
-                            {isExpanded && (
-                              <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{
-                                  duration: 0.3,
-                                  ease: "easeInOut",
-                                }}
-                                className="overflow-hidden"
-                              >
-                                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pb-2">
-                                  {job.requirements.map((req, i) => (
-                                    <motion.li
-                                      key={i}
-                                      initial={{ opacity: 0, x: -10 }}
-                                      animate={{ opacity: 1, x: 0 }}
-                                      transition={{ delay: i * 0.1 }}
-                                      className="flex gap-2.5 items-start text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/50 rounded-xl p-3"
-                                    >
-                                      <FaCheckCircle className="text-gold w-4 h-4 mt-0.5 shrink-0" />
-                                      <span className="leading-relaxed">
-                                        {req}
-                                      </span>
-                                    </motion.li>
-                                  ))}
-                                </ul>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
+                          {isExpanded && (
+                            <div className="overflow-hidden">
+                              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pb-2">
+                                {job.requirements.map((req, i) => (
+                                  <li
+                                    key={i}
+                                    className="flex gap-2.5 items-start text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/50 rounded-xl p-3"
+                                  >
+                                    <FaCheckCircle className="text-gold w-4 h-4 mt-0.5 shrink-0" />
+                                    <span className="leading-relaxed">
+                                      {req}
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
 
                           {/* Always visible apply button */}
                           <div className="flex items-center gap-3 pt-3 sm:pt-4 border-t border-gray-100 dark:border-gray-700/40">
@@ -843,15 +763,11 @@ export default function CareersPageClient() {
                         </div>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })
             ) : (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="text-center py-16 sm:py-20 bg-gray-50 dark:bg-darkbg2 rounded-2xl sm:rounded-3xl border border-dashed border-gray-300 dark:border-gray-700"
-              >
+              <div className="text-center py-16 sm:py-20 bg-gray-50 dark:bg-darkbg2 rounded-2xl sm:rounded-3xl border border-dashed border-gray-300 dark:border-gray-700">
                 <FaBriefcase className="w-12 h-12 sm:w-14 sm:h-14 text-gray-300 dark:text-gray-600 mx-auto mb-4 sm:mb-5" />
                 <p className="text-base sm:text-lg font-semibold text-gray-500 dark:text-gray-400 mb-1 sm:mb-2">
                   No positions open in this department right now.
@@ -859,10 +775,9 @@ export default function CareersPageClient() {
                 <p className="text-sm text-gray-400 dark:text-gray-500">
                   Check back soon or send us your profile anyway!
                 </p>
-              </motion.div>
+              </div>
             )}
-          </motion.div>
-        </AnimatePresence>
+          </div>
       </section>
 
       <Separator className="my-0 max-w-7xl mx-auto" />
@@ -882,13 +797,7 @@ export default function CareersPageClient() {
 
         <div className="max-w-5xl mx-auto">
           {/* Top Copy */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-10 sm:mb-14"
-          >
+          <div className="text-center mb-10 sm:mb-14">
             <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gold/10 mb-5 sm:mb-6 shadow-lg shadow-gold/10">
               <FaLightbulb className="w-6 h-6 sm:w-7 sm:h-7 text-gold" />
             </div>
@@ -902,17 +811,12 @@ export default function CareersPageClient() {
             <p className="text-sm sm:text-base text-gray-500 dark:text-gray-500">
               Drop your profile and let's create something functional.
             </p>
-          </motion.div>
+          </div>
 
           {/* Application Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 max-w-3xl mx-auto">
             {/* WhatsApp */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
+            <div>
               <a
                 href="https://wa.me/919034009062?text=Hi%20Maldonite%2C%20I%20would%20like%20to%20apply%20for%20a%20position.%20Here%20is%20my%20profile%3A%0AName%3A%0ALinkedIn%3A%0AGitHub%3A%0APortfolio%3A"
                 target="_blank"
@@ -942,15 +846,10 @@ export default function CareersPageClient() {
                   <FaArrowRight className="w-3.5 h-3.5" />
                 </div>
               </a>
-            </motion.div>
+            </div>
 
             {/* Email */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
+            <div>
               <a
                 href="mailto:maldonitesolutions@gmail.com"
                 className="group relative block h-full p-6 sm:p-7 bg-white dark:bg-darkbg2 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gold/50 shadow-sm hover:shadow-xl hover:shadow-gold/5 transition-all duration-300 hover:-translate-y-1"
@@ -978,24 +877,18 @@ export default function CareersPageClient() {
                   <FaArrowRight className="w-3.5 h-3.5" />
                 </div>
               </a>
-            </motion.div>
+            </div>
           </div>
 
           {/* Subject line hint */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4, duration: 0.5 }}
-            className="text-center mt-6 sm:mt-8"
-          >
+          <div className="text-center mt-6 sm:mt-8">
             <p className="text-xs sm:text-sm text-gray-400 dark:text-gray-500">
               Subject line format:{" "}
               <code className="inline-block bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-lg text-gold font-semibold text-xs sm:text-sm">
                 Application for [Position Name]
               </code>
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
