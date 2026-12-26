@@ -100,7 +100,10 @@ const ROWS: Row[] = [
     values: ["Starter", "Custom kit", "Full identity system"],
   },
   { feature: "Visiting card", values: [false, true, true] },
-  { feature: "ID cards & signage", values: [false, "Template", "Custom + flex"] },
+  {
+    feature: "ID cards & signage",
+    values: [false, "Template", "Custom + flex"],
+  },
   { feature: "Invoice/quotation & social kit", values: [false, false, true] },
   { feature: "WhatsApp, call & map buttons", values: [true, true, true] },
   { feature: "On-page SEO", values: ["Basic", "Full", "Full + technical"] },
@@ -113,93 +116,18 @@ const ROWS: Row[] = [
 ];
 
 const currency = (n: number) => new Intl.NumberFormat("en-IN").format(n);
-
-const USD_RATE = 83;
-const usd = (n: number) =>
-  `US$ ${Math.round(n / USD_RATE).toLocaleString("en-US")}`;
+const dollars = (n: number) => new Intl.NumberFormat("en-US").format(n);
 
 /* WhatsApp — matches site-wide float widget (WhatsAppWidget.tsx). */
 const WHATSAPP_NUMBER = "919034009062";
 
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  "Hi Maldonite! I'd like to know more about your website packages and transparent pricing."
+  "Hi Maldonite! I'd like to know more about your website packages and transparent pricing.",
 )}`;
 
 const whatsappUrl = (tier: Tier) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hi Maldonite! I'm interested in the ${tier.name} package (${tier.type}, $${tier.usd} / ₹${currency(tier.inr)}). Can you share the details?`
-  )}`;
-
-type Cell = string | boolean;
-
-type Row = {
-  feature: string;
-  values: [Cell, Cell, Cell, Cell];
-};
-
-const ROWS: Row[] = [
-  {
-    feature: "Pages",
-    values: ["3–5", "Up to 7", "As per need", "As per need"],
-  },
-  { feature: "Revisions", values: ["2", "3", "5", "8"] },
-  {
-    feature: "Logo",
-    values: ["Starter", "Starter", "Custom kit", "Custom kit"],
-  },
-  {
-    feature: "Tagline, letterhead, founder story",
-    values: [false, false, true, true],
-  },
-  { feature: "Visiting card", values: [false, true, true, true] },
-  {
-    feature: "ID cards & signage",
-    values: [false, false, "Template + 1", "Custom + flex/banner"],
-  },
-  {
-    feature: "Invoice/quotation & social kit",
-    values: [false, false, false, true],
-  },
-  { feature: "WhatsApp, call & map buttons", values: [true, true, true, true] },
-  { feature: "On-page SEO", values: ["Basic", "Full", "Full", "Full"] },
-  { feature: "Google Business Profile", values: [false, true, true, true] },
-  { feature: "WhatsApp lead alerts", values: [false, false, true, true] },
-  { feature: "Website analytics", values: [false, false, true, true] },
-  { feature: "Self-update panel", values: [false, false, false, true] },
-  { feature: "Online booking", values: [false, false, false, true] },
-  {
-    feature: "Care Plan free",
-    values: [false, false, "3 months", "12 months"],
-  },
-];
-
-const currency = (n: number) => new Intl.NumberFormat("en-IN").format(n);
-
-// Approximate USD equivalent — rate locked for pricing page display only.
-// (metadata promises "priced in INR with short USD equivalents").
-const USD_RATE = 83;
-const usd = (n: number) =>
-  `US$ ${Math.round(n / USD_RATE).toLocaleString("en-US")}`;
-
-
-
-/* ---------------------------------------------------------------------- */
-/*  WhatsApp links                                                         */
-/*  Number below matches the site-wide float widget (WhatsAppWidget.tsx). */
-/* ---------------------------------------------------------------------- */
-
-const WHATSAPP_NUMBER = "919034009062";
-
-// Generic pricing inquiry — used by the bottom "WhatsApp us" CTA.
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  "Hi Maldonite! I'd like to know more about your website packages and pricing.",
-)}`;
-
-// Per-package pre-filled message — each card's "Get started" button opens
-// WhatsApp with the specific package name so our team can quote accurately.
-const whatsappUrl = (tier: Tier) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hi Maldonite! I'd like to know more about the ${tier.name} package (${tier.type}, ₹${currency(tier.price)} + GST）. Can you share the details?`,
+    `Hi Maldonite! I'm interested in the ${tier.name} package (${tier.type}, $${dollars(tier.usd)} / ₹${currency(tier.inr)}). Can you share the details?`,
   )}`;
 
 /* ---------------------------------------------------------------------- */
@@ -295,46 +223,33 @@ export default function PricingPage() {
           aria-hidden="true"
         >
           <div className="absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b from-gold/10 to-transparent" />
-          <div
-            className="absolute -left-20 top-24 h-72 w-72 rounded-full bg-accent-blue/10 blur-3xl"
-          />
-          <div
-            className="absolute -right-20 top-40 h-80 w-80 rounded-full bg-gold/10 blur-3xl"
-          />
+          <div className="absolute -left-20 top-24 h-72 w-72 rounded-full bg-accent-blue/10 blur-3xl" />
+          <div className="absolute -right-20 top-40 h-80 w-80 rounded-full bg-gold/10 blur-3xl" />
           <DotGrid />
         </div>
 
-        <div
-          className="relative z-10 mx-auto max-w-4xl"
-        >
+        <div className="relative z-10 mx-auto max-w-4xl">
           {/* Eyebrow badge */}
-          <div
-          >
+          <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-gold-text backdrop-blur-sm shadow-lg shadow-gold/5 dark:text-gold">
               <span className="h-2 w-2 animate-pulse rounded-full bg-gold" />
               Website packages
             </span>
           </div>
 
-          <h1
-            className="mx-auto mt-5 max-w-3xl font-[var(--font-heading)] text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl"
-          >
+          <h1 className="mx-auto mt-5 max-w-3xl font-[var(--font-heading)] text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl">
             Pricing built like the work
             <br />
             <span>solid, considered, built to last.</span>
           </h1>
 
-          <p
-            className="mx-auto mt-6 max-w-xl text-balance text-base text-gray-500 dark:text-gray-400 md:text-lg"
-          >
-            Four packages, priced in INR with short USD equivalents — fifty
-            percent advance, the balance on go-live. No hidden charges, ever.
+          <p className="mx-auto mt-6 max-w-xl text-balance text-base text-gray-500 dark:text-gray-400 md:text-lg">
+            Three packages, priced in USD with INR equivalents — fifty percent
+            advance, the balance on go-live. No hidden charges, ever.
           </p>
 
           {/* CTAs */}
-          <div
-            className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4"
-          >
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
             <a
               href="#plans"
               className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-navy shadow-lg shadow-gold/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold/90 hover:shadow-xl hover:shadow-gold/30 sm:w-auto"
@@ -351,9 +266,7 @@ export default function PricingPage() {
           </div>
 
           {/* Trust chips */}
-          <div
-            className="mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3"
-          >
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             {[
               { icon: ShieldCheck, label: "No hidden charges, ever" },
               { icon: Clock, label: "Delivery committed in writing" },
@@ -369,9 +282,7 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <div
-            className="mt-9"
-          >
+          <div className="mt-9">
             <FractureRule />
           </div>
         </div>
@@ -389,7 +300,7 @@ export default function PricingPage() {
                 className={`relative flex flex-col rounded-3xl border p-8 transition-shadow duration-300 ${
                   isPopular
                     ? "border-accent-blue/50 bg-gradient-to-b from-accent-blue/[0.08] to-transparent shadow-2xl shadow-accent-blue/15 ring-1 ring-accent-blue/40 xl:-translate-y-3 xl:scale-[1.04]"
-                    : "border-gray-800/50 bg-white/[0.03] hover:border-accent-blue/40 hover:shadow-lg hover:shadow-accent-blue/20"
+                    : "border-gray-200 dark:border-gray-800/50 bg-white dark:bg-white/[0.03] hover:border-accent-blue/40 hover:shadow-lg hover:shadow-accent-blue/20"
                 }`}
               >
                 {tier.badge && (
@@ -399,7 +310,7 @@ export default function PricingPage() {
                   </span>
                 )}
 
-                <h2 className="text-2xl font-[var(--font-heading)] font-bold text-white">
+                <h2 className="text-2xl font-[var(--font-heading)] font-bold text-gray-900 dark:text-white">
                   {tier.name}
                 </h2>
                 <p className="mt-2 text-sm uppercase tracking-widest text-accent-blue/70 font-medium">
@@ -408,17 +319,16 @@ export default function PricingPage() {
 
                 {/* Price */}
                 <div className="mt-8 flex items-baseline gap-2">
-                  <span className="font-[var(--font-heading)] text-5xl font-extrabold tracking-tight text-white">
-                    ${tier.usd}
+                  <span className="font-[var(--font-heading)] text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+                    ${dollars(tier.usd)}
                   </span>
-                  <span className="text-sm text-accent-blue">/mo</span>
                 </div>
-                <div className="mt-1 flex items-center gap-2 text-xs text-gray-400">
+                <div className="mt-1 flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
                   <span>≈ ₹{currency(tier.inr)}</span>
                 </div>
 
                 {/* Delivery */}
-                <div className="mt-6 flex items-center gap-2 rounded-xl border border-gray-700/50 bg-gray-900/40 px-4 py-2.5 text-sm text-gray-300">
+                <div className="mt-6 flex items-center gap-2 rounded-xl border border-gray-200 dark:border-gray-700/50 bg-gray-50 dark:bg-gray-900/40 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300">
                   <Clock className="h-4 w-4 shrink-0 text-accent-blue" />
                   Delivery in {tier.delivery}
                 </div>
@@ -428,22 +338,25 @@ export default function PricingPage() {
                   {tier.bullets.map((b) => (
                     <li
                       key={b}
-                      className="flex items-start gap-3 text-sm text-gray-300"
+                      className="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300"
                     >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-blue" strokeWidth={3} />
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-accent-blue"
+                        strokeWidth={3}
+                      />
                       <span>{b}</span>
                     </li>
                   ))}
                 </ul>
 
                 <p className="mt-6 text-xs text-gray-500">
-                  Best suited for {tier.suitedFor.toLowerCase()}
+                  Best suited for: {tier.suitedFor}
                 </p>
 
                 {/* CTA — gold stays gold per accent rule */}
                 <Link
                   href={whatsappUrl(tier)}
-                  className={`mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-navy shadow-lg shadow-gold/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold/90 hover:shadow-xl hover:shadow-gold/30`}
+                  className={`mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-navy shadow-lg shadow-gold/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold/90 hover:shadow-xl hover:shadow-gold/30`}
                 >
                   <MessageCircle className="h-4 w-4" />
                   Get started
@@ -458,51 +371,46 @@ export default function PricingPage() {
       {/* ---------------------------------------------------------------- */}
       <section
         id="compare"
-        className="scroll-mt-24 border-t border-gray-800/50 px-4 py-20 sm:px-6 sm:py-24"
+        className="scroll-mt-24 border-t border-gray-200 dark:border-gray-800/50 px-4 py-20 sm:px-6 sm:py-24"
       >
         <div className="mx-auto max-w-6xl">
-          <div
-          >
+          <div>
             <SectionEyebrow>Comprehensive breakdown</SectionEyebrow>
-            <h2 className="mt-3 text-center font-[var(--font-heading)] text-3xl font-extrabold tracking-tight sm:text-4xl text-white">
+            <h2 className="mt-3 text-center font-[var(--font-heading)] text-3xl font-extrabold tracking-tight sm:text-4xl text-gray-900 dark:text-white">
               Full feature comparison
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-center text-gray-400">
+            <p className="mx-auto mt-3 max-w-xl text-center text-gray-600 dark:text-gray-400">
               Everything committed to in writing — and delivered before time,
               wherever we can.
             </p>
           </div>
 
-          <div
-            className="mt-10 overflow-hidden rounded-3xl border border-gray-800/50 bg-gray-900/[0.3] shadow-xl"
-          >
+          <div className="mt-10 overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-800/50 bg-gray-50 dark:bg-gray-900/[0.3] shadow-xl">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-gray-800/50 bg-gray-900/[0.2]">
-                    <th className="w-56 px-5 py-5 text-sm font-bold uppercase tracking-wider text-gray-400">
+                  <tr className="border-b border-gray-200 dark:border-gray-800/50 bg-gray-100/60 dark:bg-gray-900/[0.2]">
+                    <th className="w-56 px-5 py-5 text-sm font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400">
                       Feature
                     </th>
                     {TIERS.map((tier) => (
                       <th
                         key={tier.key}
                         className={`px-5 py-5 text-left ${
-                          tier.badge === "popular"
-                            ? "bg-accent-blue/10"
-                            : ""
+                          tier.badge === "popular" ? "bg-accent-blue/10" : ""
                         }`}
                       >
                         <div
                           className={`text-base font-semibold ${
                             tier.badge === "popular"
                               ? "text-accent-blue"
-                              : "text-white"
+                              : "text-gray-900 dark:text-white"
                           }`}
                         >
                           {tier.name}
                         </div>
                         <div className="mt-0.5 text-sm font-bold text-accent-blue">
-                          ${tier.usd}
+                          ${dollars(tier.usd)}
                           <span className="ml-1.5 font-normal text-gray-500">
                             ≈ ₹{currency(tier.inr)}
                           </span>
@@ -517,34 +425,30 @@ export default function PricingPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b border-gray-800/30 hover:bg-gray-800/30">
-                    <td className="px-5 py-4 text-sm font-medium text-gray-400">
+                  <tr className="border-b border-gray-100 dark:border-gray-800/30 hover:bg-gray-50 dark:hover:bg-gray-800/30">
+                    <td className="px-5 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">
                       Website type
                     </td>
                     {TIERS.map((tier) => (
                       <td
                         key={tier.key}
-                        className={`px-5 py-4 text-center text-sm text-gray-300 ${
-                          tier.badge === "popular"
-                            ? "bg-accent-blue/10"
-                            : ""
+                        className={`px-5 py-4 text-center text-sm text-gray-700 dark:text-gray-300 ${
+                          tier.badge === "popular" ? "bg-accent-blue/10" : ""
                         }`}
                       >
                         {tier.type}
                       </td>
                     ))}
                   </tr>
-                  <tr className="border-b border-gray-800/30 hover:bg-gray-800/30">
-                    <td className="px-5 py-4 text-sm font-medium text-gray-400">
+                  <tr className="border-b border-gray-100 dark:border-gray-800/30 hover:bg-gray-50 dark:hover:bg-gray-800/30">
+                    <td className="px-5 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">
                       Delivery time
                     </td>
                     {TIERS.map((tier) => (
                       <td
                         key={tier.key}
-                        className={`px-5 py-4 text-center text-sm text-gray-300 ${
-                          tier.badge === "popular"
-                            ? "bg-accent-blue/10"
-                            : ""
+                        className={`px-5 py-4 text-center text-sm text-gray-700 dark:text-gray-300 ${
+                          tier.badge === "popular" ? "bg-accent-blue/10" : ""
                         }`}
                       >
                         {tier.delivery}
@@ -554,9 +458,9 @@ export default function PricingPage() {
                   {ROWS.map((row) => (
                     <tr
                       key={row.feature}
-                      className="border-b border-gray-800/30 last:border-0 hover:bg-gray-800/30"
+                      className="border-b border-gray-100 dark:border-gray-800/30 last:border-0 hover:bg-gray-50 dark:hover:bg-gray-800/30"
                     >
-                      <td className="px-5 py-4 text-sm font-medium text-gray-400">
+                      <td className="px-5 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">
                         {row.feature}
                       </td>
                       {row.values.map((v, i) => (
@@ -574,16 +478,14 @@ export default function PricingPage() {
                     </tr>
                   ))}
                   <tr>
-                    <td className="px-5 py-5 text-sm font-bold uppercase tracking-wider text-gray-400">
+                    <td className="px-5 py-5 text-sm font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400">
                       Best suited for
                     </td>
                     {TIERS.map((tier) => (
                       <td
                         key={tier.key}
-                        className={`px-5 py-5 text-center text-sm font-medium text-gray-300 ${
-                          tier.badge === "popular"
-                            ? "bg-accent-blue/10"
-                            : ""
+                        className={`px-5 py-5 text-center text-sm font-medium text-gray-700 dark:text-gray-300 ${
+                          tier.badge === "popular" ? "bg-accent-blue/10" : ""
                         }`}
                       >
                         {tier.suitedFor}
@@ -620,16 +522,16 @@ export default function PricingPage() {
           ].map((f) => (
             <div
               key={f.title}
-              className="flex items-start gap-4 rounded-2xl border border-gray-800/50 bg-gray-900/[0.3] p-5"
+              className="flex items-start gap-4 rounded-2xl border border-gray-200 dark:border-gray-800/50 bg-gray-50 dark:bg-gray-900/[0.3] p-5"
             >
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-blue/10">
                 <f.icon className="h-5 w-5 text-accent-blue" />
               </div>
               <div>
-                <p className="font-semibold text-white">
+                <p className="font-semibold text-gray-900 dark:text-white">
                   {f.title}
                 </p>
-                <p className="mt-0.5 text-sm text-gray-400">
+                <p className="mt-0.5 text-sm text-gray-600 dark:text-gray-400">
                   {f.text}
                 </p>
               </div>
@@ -641,9 +543,7 @@ export default function PricingPage() {
       {/* Guidance CTA — gold panel */}
       {/* ---------------------------------------------------------------- */}
       <section className="px-4 pb-20 pt-16 sm:px-6">
-        <div
-          className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-gold px-6 py-12 text-center sm:py-16"
-        >
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-gold px-6 py-12 text-center sm:py-16">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 text-navy opacity-[0.06]"
