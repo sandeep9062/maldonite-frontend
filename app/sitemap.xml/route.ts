@@ -94,6 +94,12 @@ export async function GET() {
       priority: 1.0,
     },
     {
+      url: `${WEBSITE_URL}/career`,
+      lastModified: lastModDate,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
       url: `${WEBSITE_URL}/about`,
       lastModified: lastModDate,
       changeFrequency: "monthly",

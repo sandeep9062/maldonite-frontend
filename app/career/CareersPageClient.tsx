@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useMemo } from "react";
+import Script from "next/script";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -105,7 +106,7 @@ const benefits = [
 ];
 
 const stats = [
-  { number: "3+", label: "Open Positions" },
+  { number: "10+", label: "Open Positions" },
   { number: "2", label: "Departments" },
   { number: "0", label: "Bureaucracy Level" },
   { number: "100%", label: "Skill-Based Hiring" },
@@ -198,6 +199,196 @@ export default function CareersPageClient() {
         "Work on cutting-edge AI/ML projects",
         "Full ownership of system architecture",
         "Direct impact on product and revenue",
+      ],
+    },
+    {
+      id: "sales-intern",
+      title: "Client Calling / Sales Intern",
+      type: "Internship (2 Openings)",
+      location: "Panchkula / Hybrid",
+      department: "Business & Ops",
+      description:
+        "Call businesses that need a website, pitch our services with confidence, and book meetings. Keep leads and follow-ups organised so no opportunity slips through.",
+      requirements: [
+        "Strong communication skills in Hindi and English",
+        "Confidence in speaking with business owners on calls",
+        "Basic knowledge of Excel or Google Sheets",
+      ],
+      highlights: [
+        "Hands-on experience in B2B sales and pitching",
+        "Speak directly with business owners",
+        "Direct impact on company growth and revenue",
+      ],
+    },
+    {
+      id: "social-media-intern",
+      title: "Social Media Management Intern",
+      type: "Internship (1 Opening)",
+      location: "Panchkula / Hybrid",
+      department: "Business & Ops",
+      description:
+        "Plan and run our social media accounts. Create engaging posts and short videos, and help build our brand presence on Instagram and LinkedIn.",
+      requirements: [
+        "Good content writing skills",
+        "Comfortable creating content in Canva or CapCut",
+        "Solid understanding of Instagram and LinkedIn",
+      ],
+      highlights: [
+        "Ownership of content planning and publishing",
+        "Creative freedom to try new ideas",
+        "Build a real portfolio of published work",
+      ],
+    },
+    {
+      id: "web-dev-intern",
+      title: "Website Development Intern",
+      type: "Internship (3 Openings)",
+      location: "Panchkula / Hybrid",
+      department: "Engineering",
+      description:
+        "Build responsive, fast-loading websites and landing pages. Turn designs into clean, working code for real business use.",
+      requirements: [
+        "Good working knowledge of HTML, CSS, and JavaScript",
+        "Experience with Next.js or React and Node.js is a plus",
+        "Attention to detail and a habit of writing clean code",
+      ],
+      highlights: [
+        "Work on live websites and landing pages",
+        "Practical exposure to a modern web stack",
+        "Strengthen your portfolio with shipped projects",
+      ],
+    },
+    {
+      id: "ui-ux-design-intern",
+      title: "UI/UX / Graphic Design Intern",
+      type: "Internship (1 Opening)",
+      location: "Panchkula / Hybrid",
+      department: "Engineering",
+      description:
+        "Design website layouts and social media graphics that are clean, user-friendly, and consistent with the brand.",
+      requirements: [
+        "Working knowledge of Figma and Canva",
+        "Good sense of layout, colour, and typography",
+        "A portfolio or sample designs are a plus",
+      ],
+      highlights: [
+        "Design for real websites and campaigns",
+        "Collaborate closely with developers and the social media team",
+        "See your designs go live",
+      ],
+    },
+    {
+      id: "ai-ml-intern",
+      title: "AI/ML Intern",
+      type: "Internship (1 Opening)",
+      location: "Panchkula / Hybrid",
+      department: "Engineering",
+      description:
+        "Build and test an AI-driven product feature, from preparing data to training, evaluating, and improving models.",
+      requirements: [
+        "Good programming skills in Python",
+        "Hands-on experience with pandas and scikit-learn",
+        "Strong problem-solving skills and curiosity to experiment",
+      ],
+      highlights: [
+        "Work on a real AI product feature",
+        "Experience the full cycle of building and testing",
+        "Add a practical AI/ML project to your portfolio",
+      ],
+    },
+    {
+      id: "mern-intern",
+      title: "MERN Stack Intern",
+      type: "Internship",
+      location: "Panchkula / Hybrid",
+      department: "Engineering",
+      description:
+        "Build full-stack web applications using MongoDB, Express.js, React, and Node.js. Work on REST APIs, database models, and responsive user interfaces.",
+      requirements: [
+        "Good knowledge of JavaScript, React, and Node.js",
+        "Basic understanding of Express.js, MongoDB, and REST APIs",
+        "Familiarity with Git and GitHub",
+      ],
+      highlights: [
+        "Work on real full-stack projects",
+        "Experience both frontend and backend development",
+        "Strengthen your portfolio with shipped features",
+      ],
+    },
+    {
+      id: "python-intern",
+      title: "Python Developer Intern",
+      type: "Internship",
+      location: "Panchkula / Hybrid",
+      department: "Engineering",
+      description:
+        "Write Python scripts and backend services, automate repetitive tasks, and help integrate APIs and data into our products.",
+      requirements: [
+        "Good knowledge of Python fundamentals and OOP",
+        "Basic understanding of APIs and databases",
+        "Familiarity with FastAPI, Flask, or Django is a plus",
+      ],
+      highlights: [
+        "Build real backend and automation tools",
+        "Exposure to API integration and data handling",
+        "Learn clean, maintainable coding practices",
+      ],
+    },
+    {
+      id: "hr-intern",
+      title: "HR Intern",
+      type: "Internship",
+      location: "Panchkula / Hybrid",
+      department: "Business & Ops",
+      description:
+        "Support hiring and onboarding of our growing team. Screen applications, schedule interviews, and keep intern records and follow-ups organised.",
+      requirements: [
+        "Good communication skills in Hindi and English",
+        "Basic knowledge of Excel or Google Sheets",
+        "Organised, approachable, and careful with confidential information",
+      ],
+      highlights: [
+        "Hands-on experience in end-to-end recruitment",
+        "Help shape onboarding and team culture",
+        "Work closely with the core team",
+      ],
+    },
+    {
+      id: "qa-intern",
+      title: "QA / Testing Intern",
+      type: "Internship",
+      location: "Panchkula / Hybrid",
+      department: "Engineering",
+      description:
+        "Test websites on mobile and desktop, check forms and links, and report bugs before clients see them.",
+      requirements: [
+        "Strong attention to detail",
+        "Basic understanding of how websites work across browsers and devices",
+        "Ability to write clear bug reports in Excel or Google Sheets",
+      ],
+      highlights: [
+        "Hands-on experience in website testing",
+        "Work closely with developers and designers",
+        "Be the final quality check before delivery",
+      ],
+    },
+    {
+      id: "lead-research-intern",
+      title: "Lead Research Intern",
+      type: "Internship",
+      location: "Panchkula / Hybrid",
+      department: "Business & Ops",
+      description:
+        "Find local businesses with no website or a weak one, collect their contact details, and keep the sales call list filled.",
+      requirements: [
+        "Good internet research skills using Google and Google Maps",
+        "Basic knowledge of Excel or Google Sheets",
+        "Accuracy and patience in organising data",
+      ],
+      highlights: [
+        "Learn how to identify and qualify leads",
+        "Work closely with the sales team",
+        "Direct impact on the sales pipeline",
       ],
     },
   ];
@@ -854,6 +1045,53 @@ export default function CareersPageClient() {
           </motion.div>
         </div>
       </section>
+
+      {/* JobPosting Structured Data (Google for Jobs rich results) */}
+      <Script
+        id="jobposting-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            itemListElement: jobs.map((job) => ({
+              "@type": "JobPosting",
+              title: job.title,
+              description: job.description,
+              datePosted: new Date().toISOString().split("T")[0],
+              validThrough: new Date(
+                Date.now() + 30 * 24 * 60 * 60 * 1000
+              ).toISOString().split("T")[0],
+              employmentType: job.type.includes("Full-Time")
+                ? "FULL_TIME"
+                : job.type.includes("Internship")
+                  ? "INTERN"
+                  : "PART_TIME",
+              jobLocation: {
+                "@type": "Place",
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: job.location,
+                  addressCountry: "IN",
+                },
+              },
+              hiringOrganization: {
+                "@type": "Organization",
+                name: "Maldonite",
+                url: "https://www.maldonite.com",
+                logo: "https://www.maldonite.com/images/logo.png",
+                sameAs: [
+                  "https://twitter.com/maldoniteHQ",
+                  "https://www.linkedin.com/company/maldonite",
+                ],
+              },
+              applicantRequirements: job.requirements.join(". "),
+              qualifications: job.requirements.join(". "),
+              experienceRequirements: "Varies by role",
+            })),
+          }),
+        }}
+      />
 
       {/* CTA With Form */}
       <CTAWithForm />

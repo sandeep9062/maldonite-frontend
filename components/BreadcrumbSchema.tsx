@@ -5,6 +5,10 @@ import { usePathname } from "next/navigation";
 
 const breadcrumbMap: Record<string, { name: string; path: string }[]> = {
   "/": [{ name: "Home", path: "/" }],
+  "/career": [
+    { name: "Home", path: "/" },
+    { name: "Careers", path: "/career" },
+  ],
   "/about": [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
