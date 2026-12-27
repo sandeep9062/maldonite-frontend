@@ -39,6 +39,8 @@ const navLinks = [
   { name: "About Us", href: "/about" },
   { name: "Services", href: "/services" },
   { name: "Pricing", href: "/pricing" },
+  { name: "Process", href: "/process" },
+  { name: "Industries", href: "/industries" },
   { name: "Portfolio", href: "/portfolio" },
 
   { name: "Meet Maldo", href: "/maldo" },
