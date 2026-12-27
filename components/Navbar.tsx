@@ -40,12 +40,12 @@ const navLinks = [
   { name: "Services", href: "/services" },
   { name: "Pricing", href: "/pricing" },
   { name: "Process", href: "/process" },
-  { name: "Industries", href: "/industries" },
+
   { name: "Portfolio", href: "/portfolio" },
 
   { name: "Meet Maldo", href: "/maldo" },
   { name: "Blogs", href: "/blog" },
-  { name: "Careers", href: "/career" },
+
   { name: "Contact", href: "/contact" },
 ];
 
