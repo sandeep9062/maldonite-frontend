@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     "remote software jobs",
     "join Maldonite team",
     "careers maldonite.com",
+    "flutter intern",
     "Maldonite solutions careers",
   ],
   authors: [{ name: "Maldonite Team", url: "https://www.maldonite.com" }],

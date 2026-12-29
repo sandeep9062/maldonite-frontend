@@ -456,17 +456,11 @@ export default function CareersPageClient() {
         <div className="absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-gradient-to-br from-white via-gray-50 to-gray-100 dark:from-navy dark:via-navy dark:to-navy" />
           {/* Floating Orb 1 */}
-          <div
-            className="absolute top-20 left-[10%] w-64 h-64 rounded-full bg-gold/5 dark:bg-gold/10 blur-3xl"
-          />
+          <div className="absolute top-20 left-[10%] w-64 h-64 rounded-full bg-gold/5 dark:bg-gold/10 blur-3xl" />
           {/* Floating Orb 2 */}
-          <div
-            className="absolute bottom-10 right-[10%] w-80 h-80 rounded-full bg-purple-500/5 dark:bg-purple-500/10 blur-3xl"
-          />
+          <div className="absolute bottom-10 right-[10%] w-80 h-80 rounded-full bg-purple-500/5 dark:bg-purple-500/10 blur-3xl" />
           {/* Floating Orb 3 */}
-          <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-accent-blue/5 dark:bg-accent-blue/8 blur-3xl"
-          />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-accent-blue/5 dark:bg-accent-blue/8 blur-3xl" />
           {/* Grid Pattern Overlay */}
           <div
             className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
@@ -674,149 +668,147 @@ export default function CareersPageClient() {
 
         {/* Job Cards */}
         <div key={activeTab} className="space-y-5 sm:space-y-6">
-            {filteredJobs.length > 0 ? (
-              filteredJobs.map((job, index) => {
-                const isExpanded = expandedJob === job.id;
-                return (
-                  <div key={job.id}>
-                    <div className="group relative bg-white dark:bg-darkbg2 border border-gray-200 dark:border-gray-700 hover:border-gold/50 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-gold/5 transition-all duration-400">
-                      {/* Gold accent line at top */}
-                      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold/0 via-gold to-gold/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          {filteredJobs.length > 0 ? (
+            filteredJobs.map((job, index) => {
+              const isExpanded = expandedJob === job.id;
+              return (
+                <div key={job.id}>
+                  <div className="group relative bg-white dark:bg-darkbg2 border border-gray-200 dark:border-gray-700 hover:border-gold/50 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-gold/5 transition-all duration-400">
+                    {/* Gold accent line at top */}
+                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold/0 via-gold to-gold/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                      <div className="p-5 sm:p-7 md:p-8">
-                        {/* Job Header */}
-                        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 mb-4 sm:mb-5">
-                          <div className="flex-1">
-                            <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
-                              <span
-                                className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-lg border ${
-                                  job.department === "Engineering"
-                                    ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-400"
-                                    : "bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800/50 text-sky-700 dark:text-sky-400"
-                                }`}
-                              >
-                                {job.department === "Engineering" ? (
-                                  <FaCode className="w-3 h-3" />
-                                ) : (
-                                  <FaBriefcase className="w-3 h-3" />
-                                )}
-                                {job.department}
-                              </span>
-                              <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-lg bg-gold/10 text-gold border border-gold/20">
-                                <FaStar className="w-3 h-3" />
-                                Featured
-                              </span>
-                            </div>
-                            <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-navy dark:text-white group-hover:text-gold transition-colors duration-300">
-                              {job.title}
-                            </h3>
-                          </div>
-
-                          <div className="flex flex-wrap gap-2 text-xs sm:text-sm text-gray-500 dark:text-gray-400 shrink-0">
-                            <span className="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800/80 px-3 py-1.5 rounded-lg font-medium">
-                              <FaClock className="w-3 h-3 text-gold" />
-                              {job.type}
-                            </span>
-                            <span className="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800/80 px-3 py-1.5 rounded-lg font-medium">
-                              <FaMapMarkerAlt className="w-3 h-3 text-gold" />
-                              {job.location}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Description */}
-                        <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed mb-5 sm:mb-6">
-                          {job.description}
-                        </p>
-
-                        {/* Highlights */}
-                        <div className="flex flex-wrap gap-2 sm:gap-2.5 mb-5 sm:mb-6">
-                          {job.highlights.map((highlight, i) => (
+                    <div className="p-5 sm:p-7 md:p-8">
+                      {/* Job Header */}
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 mb-4 sm:mb-5">
+                        <div className="flex-1">
+                          <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
                             <span
-                              key={i}
-                              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-gold/80 dark:text-gold/70 bg-gold/5 dark:bg-gold/10 px-3 py-1.5 rounded-lg border border-gold/10"
+                              className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-lg border ${
+                                job.department === "Engineering"
+                                  ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-400"
+                                  : "bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800/50 text-sky-700 dark:text-sky-400"
+                              }`}
                             >
-                              <FaCheckCircle className="w-3 h-3" />
-                              {highlight}
+                              {job.department === "Engineering" ? (
+                                <FaCode className="w-3 h-3" />
+                              ) : (
+                                <FaBriefcase className="w-3 h-3" />
+                              )}
+                              {job.department}
                             </span>
-                          ))}
+                            <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-lg bg-gold/10 text-gold border border-gold/20">
+                              <FaStar className="w-3 h-3" />
+                              Featured
+                            </span>
+                          </div>
+                          <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-navy dark:text-white group-hover:text-gold transition-colors duration-300">
+                            {job.title}
+                          </h3>
                         </div>
 
-                        {/* Requirements — Expandable */}
-                        <div className="border-t border-gray-100 dark:border-gray-700/60 pt-4 sm:pt-5">
-                          <button
-                            onClick={() =>
-                              setExpandedJob(isExpanded ? null : job.id)
-                            }
-                            className="flex items-center justify-between w-full mb-3 sm:mb-4 group/btn"
+                        <div className="flex flex-wrap gap-2 text-xs sm:text-sm text-gray-500 dark:text-gray-400 shrink-0">
+                          <span className="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800/80 px-3 py-1.5 rounded-lg font-medium">
+                            <FaClock className="w-3 h-3 text-gold" />
+                            {job.type}
+                          </span>
+                          <span className="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800/80 px-3 py-1.5 rounded-lg font-medium">
+                            <FaMapMarkerAlt className="w-3 h-3 text-gold" />
+                            {job.location}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Description */}
+                      <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed mb-5 sm:mb-6">
+                        {job.description}
+                      </p>
+
+                      {/* Highlights */}
+                      <div className="flex flex-wrap gap-2 sm:gap-2.5 mb-5 sm:mb-6">
+                        {job.highlights.map((highlight, i) => (
+                          <span
+                            key={i}
+                            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-gold/80 dark:text-gold/70 bg-gold/5 dark:bg-gold/10 px-3 py-1.5 rounded-lg border border-gold/10"
                           >
-                            <h4 className="text-xs sm:text-sm font-semibold text-navy dark:text-gray-200 uppercase tracking-wider">
-                              Requirements & Skills
-                            </h4>
-                            <div className="flex items-center gap-1.5 text-xs text-gold font-medium">
-                              {isExpanded ? "Hide" : "Show"}
-                              {isExpanded ? (
-                                <FaChevronUp className="w-3 h-3" />
-                              ) : (
-                                <FaChevronDown className="w-3 h-3" />
-                              )}
-                            </div>
-                          </button>
+                            <FaCheckCircle className="w-3 h-3" />
+                            {highlight}
+                          </span>
+                        ))}
+                      </div>
 
-                          {isExpanded && (
-                            <div className="overflow-hidden">
-                              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pb-2">
-                                {job.requirements.map((req, i) => (
-                                  <li
-                                    key={i}
-                                    className="flex gap-2.5 items-start text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/50 rounded-xl p-3"
-                                  >
-                                    <FaCheckCircle className="text-gold w-4 h-4 mt-0.5 shrink-0" />
-                                    <span className="leading-relaxed">
-                                      {req}
-                                    </span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-
-                          {/* Always visible apply button */}
-                          <div className="flex items-center gap-3 pt-3 sm:pt-4 border-t border-gray-100 dark:border-gray-700/40">
-                            <a
-                              href={`https://wa.me/919034009062?text=Hi%20Maldonite%2C%20I%20would%20like%20to%20apply%20for%20${encodeURIComponent(job.title)}.%20Here%20is%20my%20profile%3A%0AName%3A%0ALinkedIn%3A%0AGitHub%3A`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 px-5 py-2.5 bg-gold text-white text-sm font-semibold rounded-xl shadow-md shadow-gold/20 hover:shadow-lg hover:shadow-gold/30 hover:bg-gold/90 transition-all duration-300"
-                            >
-                              Apply via WhatsApp
-                              <FaPaperPlane className="w-3.5 h-3.5" />
-                            </a>
-                            <a
-                              href={`mailto:maldonitesolutions@gmail.com?subject=Application for ${encodeURIComponent(job.title)}`}
-                              className="inline-flex items-center gap-2 px-5 py-2.5 border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-600 dark:text-gray-400 rounded-xl hover:border-gold/50 hover:text-gold transition-all duration-300"
-                            >
-                              Apply via Email
-                            </a>
+                      {/* Requirements — Expandable */}
+                      <div className="border-t border-gray-100 dark:border-gray-700/60 pt-4 sm:pt-5">
+                        <button
+                          onClick={() =>
+                            setExpandedJob(isExpanded ? null : job.id)
+                          }
+                          className="flex items-center justify-between w-full mb-3 sm:mb-4 group/btn"
+                        >
+                          <h4 className="text-xs sm:text-sm font-semibold text-navy dark:text-gray-200 uppercase tracking-wider">
+                            Requirements & Skills
+                          </h4>
+                          <div className="flex items-center gap-1.5 text-xs text-gold font-medium">
+                            {isExpanded ? "Hide" : "Show"}
+                            {isExpanded ? (
+                              <FaChevronUp className="w-3 h-3" />
+                            ) : (
+                              <FaChevronDown className="w-3 h-3" />
+                            )}
                           </div>
+                        </button>
+
+                        {isExpanded && (
+                          <div className="overflow-hidden">
+                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pb-2">
+                              {job.requirements.map((req, i) => (
+                                <li
+                                  key={i}
+                                  className="flex gap-2.5 items-start text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/50 rounded-xl p-3"
+                                >
+                                  <FaCheckCircle className="text-gold w-4 h-4 mt-0.5 shrink-0" />
+                                  <span className="leading-relaxed">{req}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+
+                        {/* Always visible apply button */}
+                        <div className="flex items-center gap-3 pt-3 sm:pt-4 border-t border-gray-100 dark:border-gray-700/40">
+                          <a
+                            href={`https://wa.me/919034009062?text=Hi%20Maldonite%2C%20I%20would%20like%20to%20apply%20for%20${encodeURIComponent(job.title)}.%20Here%20is%20my%20profile%3A%0AName%3A%0ALinkedIn%3A%0AGitHub%3A`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-gold text-white text-sm font-semibold rounded-xl shadow-md shadow-gold/20 hover:shadow-lg hover:shadow-gold/30 hover:bg-gold/90 transition-all duration-300"
+                          >
+                            Apply via WhatsApp
+                            <FaPaperPlane className="w-3.5 h-3.5" />
+                          </a>
+                          <a
+                            href={`mailto:maldonitesolutions@gmail.com?subject=Application for ${encodeURIComponent(job.title)}`}
+                            className="inline-flex items-center gap-2 px-5 py-2.5 border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-600 dark:text-gray-400 rounded-xl hover:border-gold/50 hover:text-gold transition-all duration-300"
+                          >
+                            Apply via Email
+                          </a>
                         </div>
                       </div>
                     </div>
                   </div>
-                );
-              })
-            ) : (
-              <div className="text-center py-16 sm:py-20 bg-gray-50 dark:bg-darkbg2 rounded-2xl sm:rounded-3xl border border-dashed border-gray-300 dark:border-gray-700">
-                <FaBriefcase className="w-12 h-12 sm:w-14 sm:h-14 text-gray-300 dark:text-gray-600 mx-auto mb-4 sm:mb-5" />
-                <p className="text-base sm:text-lg font-semibold text-gray-500 dark:text-gray-400 mb-1 sm:mb-2">
-                  No positions open in this department right now.
-                </p>
-                <p className="text-sm text-gray-400 dark:text-gray-500">
-                  Check back soon or send us your profile anyway!
-                </p>
-              </div>
-            )}
-          </div>
+                </div>
+              );
+            })
+          ) : (
+            <div className="text-center py-16 sm:py-20 bg-gray-50 dark:bg-darkbg2 rounded-2xl sm:rounded-3xl border border-dashed border-gray-300 dark:border-gray-700">
+              <FaBriefcase className="w-12 h-12 sm:w-14 sm:h-14 text-gray-300 dark:text-gray-600 mx-auto mb-4 sm:mb-5" />
+              <p className="text-base sm:text-lg font-semibold text-gray-500 dark:text-gray-400 mb-1 sm:mb-2">
+                No positions open in this department right now.
+              </p>
+              <p className="text-sm text-gray-400 dark:text-gray-500">
+                Check back soon or send us your profile anyway!
+              </p>
+            </div>
+          )}
+        </div>
       </section>
 
       <Separator className="my-0 max-w-7xl mx-auto" />
@@ -944,9 +936,9 @@ export default function CareersPageClient() {
               title: job.title,
               description: job.description,
               datePosted: new Date().toISOString().split("T")[0],
-              validThrough: new Date(
-                Date.now() + 30 * 24 * 60 * 60 * 1000
-              ).toISOString().split("T")[0],
+              validThrough: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
+                .toISOString()
+                .split("T")[0],
               employmentType: job.type.includes("Full-Time")
                 ? "FULL_TIME"
                 : job.type.includes("Internship")
@@ -978,7 +970,6 @@ export default function CareersPageClient() {
         }}
       />
 
-      {/* CTA With Form */}
       <CTAWithForm />
     </main>
   );
