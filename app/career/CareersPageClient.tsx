@@ -327,6 +327,45 @@ export default function CareersPageClient() {
       ],
     },
     {
+      id: "mobile-app-intern",
+      title: "Mobile App Developer Intern",
+      type: "Internship",
+      location: "Panchkula / Hybrid",
+      department: "Engineering",
+      description:
+        "Develop and maintain mobile applications, build intuitive user interfaces, and integrate backend APIs into mobile experiences.",
+      requirements: [
+        "Good knowledge of mobile app development concepts",
+        "Understanding of mobile UI/UX principles",
+        "Familiarity with cross-platform frameworks (Flutter or React Native) is a plus",
+      ],
+      highlights: [
+        "Build real mobile applications from scratch",
+        "Experience the full mobile development lifecycle",
+        "Contribute to high-quality user experiences",
+      ],
+    },
+    {
+      id: "flutter-intern",
+      title: "Flutter Developer Intern",
+      type: "Internship",
+      location: "Panchkula / Hybrid",
+      department: "Engineering",
+      description:
+        "Build cross-platform mobile applications using Flutter, create engaging and responsive UIs, and integrate APIs into mobile apps.",
+      requirements: [
+        "Good knowledge of Dart and Flutter framework",
+        "Experience in building UI components in Flutter",
+        "Understanding of state management and API integration",
+      ],
+      highlights: [
+        "Build high-performance Flutter applications",
+        "Work on cross-platform mobile solutions",
+        "Improve your skills in mobile development and Dart",
+      ],
+    },
+
+    {
       id: "hr-intern",
       title: "HR Intern",
       type: "Internship",
