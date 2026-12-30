@@ -77,6 +77,8 @@ export const siteSettingsApi = createApi({
   endpoints: (builder) => ({
     getSiteSettings: builder.query<SiteSettings, void>({
       query: () => "/",
+      transformResponse: (response: { success: boolean; settings: SiteSettings }) =>
+        response.settings,
       providesTags: ["SiteSettings"],
     }),
     // ✅ Change body type to FormData
