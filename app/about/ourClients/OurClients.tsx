@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { getClientsAction } from "@/app/actions/client";
+import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import { motion } from "framer-motion";
 import "swiper/css";
 import Image from "next/image";
-import { useGetClientsQuery } from "@/services/clientApi";
 
 // 🖼️ Hybrid: hide broken CMS logos instead of showing a broken image
 const ClientLogo = ({ src, name }: { src?: string; name: string }) => {
@@ -25,7 +25,27 @@ const ClientLogo = ({ src, name }: { src?: string; name: string }) => {
 };
 
 const OurClients = () => {
-  const { data: clients, isLoading, isError } = useGetClientsQuery();
+  const [clients, setClients] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+
+  useEffect(() => {
+    async function fetchClients() {
+      try {
+        const result = await getClientsAction();
+        if (result.success) {
+          setClients(result.clients);
+        } else {
+          setIsError(true);
+        }
+      } catch (error) {
+        setIsError(true);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchClients();
+  }, []);
 
   if (isLoading) {
     return (
@@ -51,7 +71,7 @@ const OurClients = () => {
     );
   }
 
-  if (isError || !clients || !clients.data || clients.data.length === 0) {
+  if (isError || !clients || clients.length === 0) {
     return null; // or show a fallback message
   }
 
@@ -85,7 +105,7 @@ const OurClients = () => {
             1024: { slidesPerView: 5, spaceBetween: 24 },
           }}
         >
-          {clients?.data.map((client, i) => (
+          {clients?.map((client: any, i: number) => (
             <SwiperSlide key={client._id ?? i}>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}

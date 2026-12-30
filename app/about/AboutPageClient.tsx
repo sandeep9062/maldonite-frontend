@@ -15,9 +15,8 @@ import OurClients from "./ourClients/OurClients";
 import OurStory from "./ourStory/OurStory";
 import CTAWithForm from "../../components/CTAWithForm";
 
-import { useGetSiteSettingsQuery } from "@/services/siteSettingsApi";
-
-import { useGetWebsiteImageByContextQuery } from "@/services/websiteImagesApi";
+import { getSiteSettingsAction } from "@/app/actions/siteSettings";
+import { getWebsiteImageByContext } from "@/app/actions/websiteImages";
 
 const missionPoints = [
   "Full-stack development using MERN & Next.js",
@@ -40,20 +39,28 @@ const FALLBACK_WHAT_WE_DO = {
 };
 
 export default function AboutPageClient() {
-  // ✅ site settings query
-  const { data: siteSettings } = useGetSiteSettingsQuery();
+  const [siteSettings, setSiteSettings] = useState<any>(null);
+  const [missionImage, setMissionImage] = useState<any>(null);
+  const [whatWeDoImage, setWhatWeDoImage] = useState<any>(null);
 
-  // ✅ mission image query
-  const { data: missionImage } = useGetWebsiteImageByContextQuery("mission");
-
-  // ✅ what we do image query
-  const { data: whatWeDoImage } =
-    useGetWebsiteImageByContextQuery("what-we-do");
+  useEffect(() => {
+    async function fetchData() {
+      const [settingsRes, missionRes, whatWeDoRes] = await Promise.all([
+        getSiteSettingsAction(),
+        getWebsiteImageByContext("mission"),
+        getWebsiteImageByContext("what-we-do"),
+      ]);
+      if (settingsRes.success) setSiteSettings(settingsRes.settings);
+      setMissionImage(missionRes);
+      setWhatWeDoImage(whatWeDoRes);
+    }
+    fetchData();
+  }, []);
 
   // 🖼️ Hybrid: prefer CMS images, fall back to local assets on error/missing URL
   const logoUrl = siteSettings?.logoUrl;
-  const missionUrl = missionImage?.data?.url;
-  const whatWeDoUrl = whatWeDoImage?.data?.url;
+  const missionUrl = missionImage?.url;
+  const whatWeDoUrl = whatWeDoImage?.url;
   const [logoFailed, setLogoFailed] = useState(false);
   const [missionFailed, setMissionFailed] = useState(false);
   const [whatWeDoFailed, setWhatWeDoFailed] = useState(false);
@@ -69,13 +76,13 @@ export default function AboutPageClient() {
   const missionAlt =
     !missionUrl || missionFailed
       ? FALLBACK_MISSION.alt
-      : missionImage?.data?.altText || FALLBACK_MISSION.alt;
+      : missionImage?.altText || FALLBACK_MISSION.alt;
   const whatWeDoSrc =
     !whatWeDoUrl || whatWeDoFailed ? FALLBACK_WHAT_WE_DO.src : whatWeDoUrl;
   const whatWeDoAlt =
     !whatWeDoUrl || whatWeDoFailed
       ? FALLBACK_WHAT_WE_DO.alt
-      : whatWeDoImage?.data?.altText || FALLBACK_WHAT_WE_DO.alt;
+      : whatWeDoImage?.altText || FALLBACK_WHAT_WE_DO.alt;
 
   const aboutStats = [
     {

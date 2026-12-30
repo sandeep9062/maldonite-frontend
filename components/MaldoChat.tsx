@@ -3,7 +3,8 @@
 import { useState, useEffect, useRef, FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { useSendMessageToMaldoMutation } from "@/services/maldoApi";
+
+import { maldoChatAction } from "@/app/actions/specialEntities";
 import { v4 as uuidv4 } from "uuid";
 
 interface Message {
@@ -18,8 +19,9 @@ export default function MaldoChat() {
   const [sessionId, setSessionId] = useState("");
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [showAssistant, setShowAssistant] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const [sendMessage, { isLoading }] = useSendMessageToMaldoMutation();
+
   const chatBodyRef = useRef<HTMLDivElement>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -47,9 +49,13 @@ export default function MaldoChat() {
     const userMessage: Message = { sender: "user", text: input };
     setMessages((prev) => [...prev, userMessage]);
     setInput("");
+    setIsLoading(true);
 
     try {
-      const response = await sendMessage({ sessionId, message: input }).unwrap();
+      const response = await maldoChatAction({
+        sessionId,
+        message: input,
+      });
       const botMessage: Message = { sender: "bot", text: response.reply };
       setMessages((prev) => [...prev, botMessage]);
     } catch (error) {
@@ -58,6 +64,8 @@ export default function MaldoChat() {
         text: "Sorry, something went wrong. Please try again.",
       };
       setMessages((prev) => [...prev, errorMessage]);
+    } finally {
+      setIsLoading(false);
     }
   };
 

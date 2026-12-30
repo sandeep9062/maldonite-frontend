@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-import { useGetWebsiteImageByContextQuery } from "@/services/websiteImagesApi";
+import { getWebsiteImageByContext } from "@/app/actions/websiteImages";
 
 // 🖼️ Hybrid: CMS image first, bundled asset as safety net
 const FALLBACK_IMAGE = {
@@ -13,10 +13,17 @@ const FALLBACK_IMAGE = {
 };
 
 export default function OurStory() {
-  const { data: teamMaldoniteImage } =
-    useGetWebsiteImageByContextQuery("team-maldonite");
+  const [teamMaldoniteImage, setTeamMaldoniteImage] = useState<any>(null);
 
-  const teamUrl = teamMaldoniteImage?.data?.url;
+  useEffect(() => {
+    async function fetchImage() {
+      const image = await getWebsiteImageByContext("team-maldonite");
+      setTeamMaldoniteImage(image);
+    }
+    fetchImage();
+  }, []);
+
+  const teamUrl = teamMaldoniteImage?.url;
   const [teamFailed, setTeamFailed] = useState(false);
 
   // Reset the failed flag whenever a new CMS URL arrives
@@ -38,7 +45,7 @@ export default function OurStory() {
             alt={
               !teamUrl || teamFailed
                 ? FALLBACK_IMAGE.alt
-                : teamMaldoniteImage?.data?.altText || FALLBACK_IMAGE.alt
+                : teamMaldoniteImage?.altText || FALLBACK_IMAGE.alt
             }
             width={600}
             height={400}

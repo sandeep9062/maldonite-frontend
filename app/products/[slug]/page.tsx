@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { getProductBySlug } from "../../../services/serverServices";
+import { getProductBySlugAction } from "@/app/actions/products";
 import ProductDetailClient from "./ProductDetailClient";
 import { notFound } from "next/navigation";
 import { getProductImageBySlug } from "../productImages";
@@ -10,7 +10,8 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = await getProductBySlug(slug);
+  const product = await getProductBySlugAction(slug);
+
 
   if (!product) {
     return {
@@ -48,8 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
-  const product = await getProductBySlug(slug);
-
+  const product = await getProductBySlugAction(slug);
   if (!product) {
     notFound();
   }

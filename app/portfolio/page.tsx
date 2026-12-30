@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import PortfolioPageClient from "./PortfolioPageClient";
+import { getProjects } from "@/app/actions/projects";
+import { getProducts } from "@/app/actions/products";
+import { getSiteSettingsAction } from "@/app/actions/siteSettings";
 
 export const metadata: Metadata = {
   title: "Portfolio | Maldonite",
@@ -21,6 +24,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PortfolioPage() {
-  return <PortfolioPageClient />;
+export default async function PortfolioPage() {
+  const [projects, products, settingsResult] = await Promise.all([
+    getProjects(),
+    getProducts(),
+    getSiteSettingsAction(),
+  ]);
+  console.log("Projects:", projects);
+
+  return (
+    <PortfolioPageClient
+      initialProjects={projects}
+      products={products}
+      siteSettings={settingsResult.success ? settingsResult.settings : null}
+    />
+  );
 }
+
+

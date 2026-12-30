@@ -1,12 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useGetServicesQuery } from "@/services/servicesApi";
+import { useState, useEffect } from "react";
 import * as Icon from "react-icons/fa";
+import { getServices } from "@/app/actions/services";
 
 const Services = () => {
-  // Use the RTK Query hook to fetch data
-  const { data: services = [], isLoading, isError } = useGetServicesQuery();
+  const [services, setServices] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const data = await getServices();
+        setServices(data);
+      } catch (error) {
+        console.error("Failed to fetch services:", error);
+        setIsError(true);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchData();
+  }, []);
 
   // Handle loading and error states
   if (isLoading) {

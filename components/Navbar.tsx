@@ -17,6 +17,7 @@ import {
   FaCloud,
   FaCogs,
 } from "react-icons/fa";
+import { getNavbarData } from "@/app/actions/navbarData";
 
 const iconMap: Record<
   string,
@@ -32,9 +33,6 @@ const iconMap: Record<
   FaCogs,
 };
 
-import { useGetServicesQuery } from "@/services/servicesApi";
-import SocialMediaLinks from "@/app/contact/SocialLinks/SocialMediaLinks";
-import { useGetSiteSettingsQuery } from "@/services/siteSettingsApi";
 const navLinks = [
   { name: "About Us", href: "/about" },
   { name: "Services", href: "/services" },
@@ -55,9 +53,24 @@ const navLinks = [
 const NAVBAR_DROPDOWN_CLOSE_DELAY_MS = 300;
 
 export default function Navbar() {
-  const { data: services = [] } = useGetServicesQuery();
-  const { data: siteSettings } = useGetSiteSettingsQuery();
+  const [navbarData, setNavbarData] = useState<{siteSettings: any, services: any[]}>({siteSettings: null, services: []});
+  const [isLoading, setIsLoading] = useState(true);
 
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const data = await getNavbarData();
+        setNavbarData(data);
+      } catch (error) {
+        console.error("Failed to fetch navbar data:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchData();
+  }, []);
+
+  const { siteSettings, services } = navbarData;
   // 🖼️ Hybrid: CMS logo first, local public asset as safety net
   const logoUrl = siteSettings?.logoUrl;
   const [logoFailed, setLogoFailed] = useState(false);

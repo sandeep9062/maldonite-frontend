@@ -4,7 +4,49 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { ExternalLink, ArrowUpRight } from "lucide-react";
-import { useGetProjectsQuery } from "../../services/projectsApi";
+interface Project {
+  _id: string;
+  slug: string;
+  title: string;
+  description: string;
+  type: string;
+  image: string | string[]; // ✅ allow string or array
+}
+
+interface ProjectsPageClientProps {
+  initialProjects: Project[];
+}
+
+const PROJECTS_PER_PAGE = 9;
+
+const ProjectsPageClient = ({ initialProjects = [] }: ProjectsPageClientProps) => {
+  const projects = initialProjects || [];
+  const [active, setActive] = useState("All");
+  const [currentPage, setCurrentPage] = useState(1);
+  // A helper to normalize category names for comparison
+  const normalizeCat = (cat: string) => cat.toLowerCase().replace(/\s+/g, "");
+
+  const filtered =
+    active === "All"
+      ? projects
+      : projects.filter((p) => normalizeCat(p.type) === normalizeCat(active));
+
+  console.log("Initial projects:", initialProjects);
+  console.log("Projects state:", projects);
+  console.log("Filtered projects:", filtered);
+
+  const totalPages = Math.ceil((filtered?.length || 0) / PROJECTS_PER_PAGE);
+  const startIndex = (currentPage - 1) * PROJECTS_PER_PAGE;
+  const paginatedProjects = filtered.slice(
+    startIndex,
+    startIndex + PROJECTS_PER_PAGE,
+  );
+
+  const handleCategoryChange = (cat: string) => {
+    setActive(cat);
+    setCurrentPage(1);
+  };
+
 
 // 🖼️ Hybrid: CMS image first, bundled asset as safety net
 const PROJECT_FALLBACK = "/images/maldonite.png";
@@ -23,15 +65,6 @@ const ProjectCoverImage = ({ src, alt }: { src?: string; alt: string }) => {
   );
 };
 
-// ✅ Define project type with image as array
-interface Project {
-  _id: string;
-  slug: string;
-  title: string;
-  description: string;
-  type: string;
-  image: string[]; // ✅ array of images
-}
 
 // ✅ Corrected category names to match database format
 const categories = [
@@ -43,45 +76,8 @@ const categories = [
   "AI",
   "OTHER",
 ];
-const PROJECTS_PER_PAGE = 9;
 
-const ProjectsPageClient = () => {
-  const { data: projects = [], isLoading, isError } = useGetProjectsQuery();
 
-  const [active, setActive] = useState("All");
-  const [currentPage, setCurrentPage] = useState(1);
-
-  // A helper to normalize category names for comparison
-  const normalizeCat = (cat: string) => cat.replace(/\s+/g, "");
-
-  const filtered =
-    active === "All"
-      ? projects
-      : projects.filter((p) => normalizeCat(p.type) === normalizeCat(active));
-
-  const totalPages = Math.ceil(filtered.length / PROJECTS_PER_PAGE);
-  const startIndex = (currentPage - 1) * PROJECTS_PER_PAGE;
-  const paginatedProjects = filtered.slice(
-    startIndex,
-    startIndex + PROJECTS_PER_PAGE,
-  );
-
-  if (isLoading) {
-    return <div className="text-center py-20">Loading...</div>;
-  }
-
-  if (isError) {
-    return (
-      <div className="text-center py-20 text-red-500">
-        Error fetching projects.
-      </div>
-    );
-  }
-
-  const handleCategoryChange = (cat: string) => {
-    setActive(cat);
-    setCurrentPage(1);
-  };
 
   return (
     <section className="min-h-screen bg-white dark:bg-darkbg1 pt-28 sm:pt-36 pb-10 sm:pb-20 px-3 sm:px-6 md:px-10">
@@ -114,12 +110,14 @@ const ProjectsPageClient = () => {
         </div>
 
         {/* Projects Grid */}
+        <div className="text-sm text-gray-500 mb-4">
+          All project types: {projects.map(p => p.type).join(", ")}
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 md:gap-8">
           {paginatedProjects.map((project, index) => {
-            const coverImage =
-              project.image && project.image.length > 0
-                ? project.image[0]
-                : PROJECT_FALLBACK; // ✅ fallback if no image
+            const coverImage = Array.isArray(project.image)
+              ? project.image[0]
+              : project.image || PROJECT_FALLBACK;
 
             return (
               <motion.div

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,10 +18,20 @@ import {
   CheckCircle,
   Sparkles,
 } from "lucide-react";
-import { useGetSiteSettingsQuery } from "@/services/siteSettingsApi";
+import { getSiteSettingsAction } from "@/app/actions/siteSettings";
 
 const DeveloperSection = () => {
-  const { data: siteSettings } = useGetSiteSettingsQuery();
+  const [siteSettings, setSiteSettings] = useState<any>(null);
+
+  useEffect(() => {
+    async function fetchData() {
+      const res = await getSiteSettingsAction();
+      if (res.success) {
+        setSiteSettings(res.settings);
+      }
+    }
+    fetchData();
+  }, []);
 
   const skills = [
     {

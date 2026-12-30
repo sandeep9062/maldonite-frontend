@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 
-import { useGetProductBySlugQuery } from "../../../services/productsApi";
+import { getProductBySlugAction } from "@/app/actions/products";
+import { useEffect, useState } from "react";
 import { getProductImageBySlug } from "../productImages";
 
 // 🖼️ Hybrid: bundled asset (by slug) first, safety net as final fallback
@@ -32,13 +32,33 @@ export default function ProductDetailClient({
   const params = useParams();
   const slug = params.slug as string;
 
-  const {
-    data: product,
-    isLoading,
-    isError,
-  } = useGetProductBySlugQuery(slug, {
-    skip: !slug,
-  });
+  const [product, setProduct] = useState<ProductData | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        if (!slug) return;
+        setIsLoading(true);
+        const data = await getProductBySlugAction(slug);
+        if (data) {
+          setProduct(data);
+        } else {
+          setIsError(true);
+        }
+      } catch (err) {
+        setIsError(true);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    if (!initialProduct) {
+      fetchData();
+    } else {
+      setIsLoading(false);
+    }
+  }, [slug, initialProduct]);
 
   const currentProduct = product || initialProduct;
 
@@ -127,9 +147,7 @@ export default function ProductDetailClient({
             >
               <Image
                 src={
-                  imageFailed
-                    ? PRODUCT_FALLBACK
-                    : getProductImageBySlug(slug)
+                  imageFailed ? PRODUCT_FALLBACK : getProductImageBySlug(slug)
                 }
                 alt={currentProduct.name}
                 fill

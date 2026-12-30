@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import axios from "axios";
+import { useState } from "react";
 import toast from "react-hot-toast";
 import {
   GoogleReCaptchaProvider,
   useGoogleReCaptcha,
 } from "react-google-recaptcha-v3";
+import { addLeadAction } from "@/app/actions/lead";
 
 const LeadFormContent = ({
   onSubmit,
@@ -18,12 +18,15 @@ const LeadFormContent = ({
 
   const { executeRecaptcha } = useGoogleReCaptcha();
 
-  const handleChange = (e: any) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   const handleSend = async () => {
-    if (!form.name || !form.email || !form.query) return;
+    if (!form.name || !form.email || !form.query) {
+      toast.error("Please fill in all fields.");
+      return;
+    }
 
     setIsLoading(true);
 
@@ -37,19 +40,23 @@ const LeadFormContent = ({
 
       const token = await executeRecaptcha("submit_lead_form");
 
-      // Send form data with reCAPTCHA token
-      const payload = {
+      // Send form data with reCAPTCHA token using Server Action
+      const result = await addLeadAction({
         ...form,
         recaptchaToken: token,
-      };
+      });
 
-      await axios.post("/api/lead", payload);
-      onSubmit(form.query);
-      setForm({ name: "", email: "", query: "" });
-    } catch (error) {
+      if (result.success) {
+        toast.success(result.message);
+        onSubmit(form.query);
+        setForm({ name: "", email: "", query: "" });
+      } else {
+        throw new Error(result.message);
+      }
+    } catch (error: any) {
       console.error("Lead form submission error:", error);
       toast.error(
-        "An error occurred while submitting the form. Please try again.",
+        error.message || "An error occurred while submitting the form. Please try again.",
       );
     } finally {
       setIsLoading(false);

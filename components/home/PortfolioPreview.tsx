@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { useGetProjectsQuery } from "@/services/projectsApi";
+import { getProjects } from "@/app/actions/projects";
 
 // 🖼️ Hybrid: CMS image first, bundled asset as safety net
 const PROJECT_FALLBACK = "/images/maldonite.png";
@@ -24,7 +24,25 @@ const ProjectImage = ({ src, alt }: { src?: string; alt: string }) => {
 };
 
 const PortfolioPreview = () => {
-  const { data: projects = [], isLoading, isError } = useGetProjectsQuery();
+  const [projects, setProjects] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const data = await getProjects();
+        setProjects(data);
+      } catch (error) {
+        console.error("Failed to fetch projects:", error);
+        setIsError(true);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchData();
+  }, []);
+
 
   const sorted = [...projects]
     .sort(

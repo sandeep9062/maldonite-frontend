@@ -1,4 +1,4 @@
-import { getBlogBySlug } from "../../../services/serverServices";
+import { getBlogBySlugAction } from "@/app/actions/blog";
 import BlogDetails from "./BlogDetails";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
@@ -6,12 +6,13 @@ import { Metadata } from "next";
 export const revalidate = 60;
 
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const blog = await getBlogBySlug(slug);
+  const result = await getBlogBySlugAction(slug);
+  const blog = result.success ? result.blog : null;
 
   if (!blog) {
     return {
@@ -62,14 +63,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const blog = await getBlogBySlug(slug);
+  const result = await getBlogBySlugAction(slug);
 
-  if (!blog) {
+  if (!result.success || !result.blog) {
     notFound();
   }
 
-  return <BlogDetails blog={blog} />;
+  return <BlogDetails blog={result.blog} />;
 }

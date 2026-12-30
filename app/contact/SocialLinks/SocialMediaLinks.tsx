@@ -7,11 +7,21 @@ import {
   FaTwitter,
   FaGithub,
 } from "react-icons/fa";
-
-import { useGetSiteSettingsQuery } from "@/services/siteSettingsApi";
+import { useState, useEffect } from "react";
+import { getSiteSettingsAction } from "@/app/actions/siteSettings";
 
 export default function SocialMediaLinks() {
-  const { data: siteSettings } = useGetSiteSettingsQuery();
+  const [siteSettings, setSiteSettings] = useState<any>(null);
+
+  useEffect(() => {
+    async function fetchData() {
+      const res = await getSiteSettingsAction();
+      if (res.success) {
+        setSiteSettings(res.settings);
+      }
+    }
+    fetchData();
+  }, []);
 
   const socialLinks = [
     {
@@ -51,7 +61,7 @@ export default function SocialMediaLinks() {
         {socialLinks.map((item, i) => (
           <a
             key={i}
-            href={item.href}
+            href={item.href || "#"}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={item.label}

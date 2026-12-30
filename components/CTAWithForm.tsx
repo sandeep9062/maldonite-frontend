@@ -8,9 +8,7 @@ import {
   GoogleReCaptchaProvider,
   useGoogleReCaptcha,
 } from "react-google-recaptcha-v3";
-import { useEffect } from "react";
-
-import { useAddContactMutation } from "@/services/contactApi";
+import { addContactAction } from "@/app/actions/contact";
 
 const ContactForm = () => {
   const [form, setForm] = useState({
@@ -21,22 +19,8 @@ const ContactForm = () => {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
-  const [recaptchaToken, setRecaptchaToken] = useState("");
-  const [isRecaptchaReady, setIsRecaptchaReady] = useState(false);
-
-  const [addContact, { isLoading }] = useAddContactMutation();
+  const [isLoading, setIsLoading] = useState(false);
   const { executeRecaptcha } = useGoogleReCaptcha();
-
-  // Check if reCAPTCHA is ready
-  useEffect(() => {
-    if (executeRecaptcha) {
-      setIsRecaptchaReady(true);
-      console.log("reCAPTCHA is ready");
-    } else {
-      setIsRecaptchaReady(false);
-      console.log("reCAPTCHA is not ready yet");
-    }
-  }, [executeRecaptcha]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -50,48 +34,46 @@ const ContactForm = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
 
     try {
-      // ✅ Get reCAPTCHA token
       if (!executeRecaptcha) {
         toast.error("reCAPTCHA is not ready yet. Please try again.");
+        setIsLoading(false);
         return;
       }
 
-      console.log("Generating reCAPTCHA token...");
       const token = await executeRecaptcha("submit_contact_form");
-      console.log("reCAPTCHA token generated:", token);
 
       if (!token) {
         toast.error("Failed to generate reCAPTCHA token. Please try again.");
+        setIsLoading(false);
         return;
       }
 
-      setRecaptchaToken(token);
-
-      // ✅ Send JSON with reCAPTCHA token
-      const payload = {
+      const result = await addContactAction({
         ...form,
         recaptchaToken: token,
-      };
-
-      console.log("Sending contact form with payload:", payload);
-
-      await addContact(payload).unwrap();
-
-      toast.success("Message sent successfully!");
-      setSubmitted(true);
-      setForm({
-        name: "",
-        email: "",
-        phone: "",
-        subject: "",
-        message: "",
       });
+
+      if (result.success) {
+        toast.success(result.message || "Message sent successfully!");
+        setSubmitted(true);
+        setForm({
+          name: "",
+          email: "",
+          phone: "",
+          subject: "",
+          message: "",
+        });
+      } else {
+        toast.error(result.message || "Something went wrong!");
+      }
     } catch (error) {
       console.error("Contact form submission error:", error);
-      const err = error as { data?: { message?: string } };
-      toast.error(err.data?.message || "Something went wrong!");
+      toast.error("Something went wrong!");
+    } finally {
+      setIsLoading(false);
     }
   };
 

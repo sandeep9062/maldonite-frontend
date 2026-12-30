@@ -1,10 +1,20 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { useGetSiteSettingsQuery } from "@/services/siteSettingsApi";
+import { getSiteSettingsAction } from "@/app/actions/siteSettings";
 
 const MaldoniteSpinner = () => {
-  const { data: siteSettings } = useGetSiteSettingsQuery();
+  const [siteSettings, setSiteSettings] = useState<any>(null);
+
+  useEffect(() => {
+    async function fetchData() {
+      const res = await getSiteSettingsAction();
+      if (res.success) {
+        setSiteSettings(res.settings);
+      }
+    }
+    fetchData();
+  }, []);
 
   // 🖼️ Hybrid: CMS logo first, local public asset as safety net
   const logoUrl = siteSettings?.logoUrl;

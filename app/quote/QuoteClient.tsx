@@ -46,12 +46,11 @@ import {
   GoogleReCaptchaProvider,
   useGoogleReCaptcha,
 } from "react-google-recaptcha-v3";
-import { useAddQuoteRequestMutation } from "@/services/quoteRequestApi";
+import { getServices } from "@/app/actions/services";
+import { getSiteSettingsAction } from "@/app/actions/siteSettings";
+import { createQuoteRequestAction } from "@/app/actions/quoteRequests";
 import { generateProjectBriefPDF } from "@/components/PdfGenerator";
 
-// Services + Site Settings
-import { useGetServicesQuery } from "@/services/servicesApi";
-import { useGetSiteSettingsQuery } from "@/services/siteSettingsApi";
 
 // ── Step definitions for the progress indicator ──
 const STEPS = [
@@ -61,10 +60,23 @@ const STEPS = [
 ];
 
 const QuoteFormContent = () => {
-  const { data: services = [] } = useGetServicesQuery();
-  const { data: siteSettings } = useGetSiteSettingsQuery();
+  const [services, setServices] = useState<any[]>([]);
+  const [siteSettings, setSiteSettings] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const [addQuoteRequest, { isLoading }] = useAddQuoteRequestMutation();
+  useEffect(() => {
+    async function fetchData() {
+      const [servicesRes, settingsRes] = await Promise.all([
+        getServices(),
+        getSiteSettingsAction(),
+      ]);
+      setServices(servicesRes || []);
+      if (settingsRes.success) {
+        setSiteSettings(settingsRes.settings);
+      }
+    }
+    fetchData();
+  }, []);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -164,6 +176,7 @@ const QuoteFormContent = () => {
     }
 
     try {
+      setIsLoading(true);
       const formDataToSend = new FormData();
       Object.entries(formData).forEach(([key, value]) => {
         if (key !== "files") formDataToSend.append(key, value as string);
@@ -175,7 +188,9 @@ const QuoteFormContent = () => {
         formDataToSend.append("files", file);
       });
 
-      await addQuoteRequest(formDataToSend).unwrap();
+      const res = await createQuoteRequestAction(formDataToSend);
+      if (!res.success) throw new Error(res.message);
+      setIsLoading(false);
       toast.success("Quote request submitted successfully!");
       setFormData({
         name: "",

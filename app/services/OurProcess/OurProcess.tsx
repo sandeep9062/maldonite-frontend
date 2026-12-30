@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
-
-import { useGetWebsiteImageByContextQuery } from "@/services/websiteImagesApi";
+import { useState, useEffect } from "react";
+import { getProcessBackgroundImage } from "@/app/actions/websiteImages";
 
 const steps = [
   {
@@ -27,18 +27,22 @@ const steps = [
 ];
 
 const ServiceTimeline = () => {
-  // ✅ mission image query
-  const { data: processBackgroundImage } =
-    useGetWebsiteImageByContextQuery("process-background");
+  const [backgroundUrl, setBackgroundUrl] = useState("/images/service-bg.jpg");
 
-  // 🖼️ Hybrid: CMS image first, bundled asset as safety net
-  const backgroundUrl =
-    processBackgroundImage?.data?.url || "/images/service-bg.jpg";
+  useEffect(() => {
+    async function fetchImage() {
+      const image = await getProcessBackgroundImage();
+      if (image?.url) {
+        setBackgroundUrl(image.url);
+      }
+    }
+    fetchImage();
+  }, []);
 
   return (
     <section
       className="relative bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: `url(${backgroundUrl || ""})` }}
+      style={{ backgroundImage: `url(${backgroundUrl})` }}
     >
       {/* Overlay */}
       <div className="absolute inset-0 bg-black/60" />

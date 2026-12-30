@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Sparkles, Link2 } from "lucide-react";
 import * as FaIcon from "react-icons/fa";
-import { useGetServicesQuery } from "@/services/servicesApi";
+import { getServices } from "@/app/actions/services";
 
 // Resolve a service's dynamic icon name to a react-icons/fa component.
 // Same pattern as components/Services.tsx & app/service/page.tsx.
@@ -21,8 +22,24 @@ const cardVariants = {
 };
 
 const QuickLinks = () => {
-  // Fetch ALL services (not just a slice) so every service link is shown.
-  const { data: services = [], isLoading, isError } = useGetServicesQuery();
+  const [services, setServices] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const data = await getServices();
+        setServices(data);
+      } catch (error) {
+        console.error("Failed to fetch services:", error);
+        setIsError(true);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchData();
+  }, []);
 
   const hasServices = services.length > 0;
 

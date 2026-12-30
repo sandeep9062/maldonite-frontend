@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  SiteSettings,
-  useGetSiteSettingsQuery,
-} from "@/services/siteSettingsApi";
-
-const ContactInfoSection = () => {
-  // ✅ site settings query
-  const { data: siteSettings } = useGetSiteSettingsQuery();
-
+const ContactInfoSection = ({ siteSettings }: { siteSettings: any }) => {
   // 🖼️ Location image served from the local public folder
   const bgImage = "/images/maldonite-location.jpg";
 

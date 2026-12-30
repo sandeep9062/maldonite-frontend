@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { getServiceBySlug } from "../../../services/serverServices";
+import { getServiceBySlug } from "@/app/actions/services";
 import ServiceDetailClient from "./ServiceDetailClient";
 import { notFound } from "next/navigation";
 import { getServiceImageBySlug } from "./serviceImages";

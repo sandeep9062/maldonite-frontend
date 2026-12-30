@@ -9,7 +9,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import Image from "next/image";
-import { useGetWebsiteImageByContextQuery } from "@/services/websiteImagesApi";
+import { getWebsiteImageByContext } from "@/app/actions/websiteImages";
 
 // 🖼️ Hybrid image strategy: CMS/API image first, bundled asset as safety net
 const FALLBACK_IMAGE = {
@@ -45,15 +45,26 @@ const points = [
 ];
 
 const WhyUs = () => {
-  const {
-    data: imageData,
-    isLoading,
-    isError,
-  } = useGetWebsiteImageByContextQuery("why-us");
+  const [imageData, setImageData] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [remoteFailed, setRemoteFailed] = useState(false);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const data = await getWebsiteImageByContext("why-us");
+        setImageData(data);
+      } catch (error) {
+        console.error("Failed to fetch image data:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchData();
+  }, []);
 
   // 🖼️ Hybrid: prefer CMS image, fall back to local asset on error/missing URL
-  const apiImageUrl = isError ? undefined : imageData?.data?.url;
-  const [remoteFailed, setRemoteFailed] = useState(false);
+  const apiImageUrl = imageData?.url;
 
   // Reset the failed flag whenever a new CMS URL arrives
   useEffect(() => {

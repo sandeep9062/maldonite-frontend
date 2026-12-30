@@ -7,7 +7,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import Image from "next/image";
 import { UserCheck2, Quote } from "lucide-react";
-import { useGetTestimonialsQuery } from "@/services/testimonialsApi";
+import { getTestimonials } from "@/app/actions/testimonials";
 import { FaStar, FaStarHalfAlt, FaRegStar } from "react-icons/fa";
 
 const renderStars = (rating: number) => {
@@ -118,8 +118,25 @@ const logos = [
 ];
 
 const Testimonials = () => {
-  const { data, isLoading, isError } = useGetTestimonialsQuery();
-  const testimonials: Testimonial[] = data?.testimonials || [];
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const data = await getTestimonials();
+        setTestimonials(data);
+      } catch (error) {
+        console.error("Failed to fetch testimonials:", error);
+        setIsError(true);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchData();
+  }, []);
+
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {

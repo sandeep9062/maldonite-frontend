@@ -2,6 +2,8 @@ import { Metadata } from "next";
 import BottomCTA from "../services/BottomCTA/BottomCTA";
 import Newsletter from "@/components/NewsLetter";
 import BlogList from "./BlogList";
+import { getBlogsAction } from "@/app/actions/blog";
+
 
 export const metadata: Metadata = {
   title: "Blog | Maldonite",
@@ -10,15 +12,11 @@ export const metadata: Metadata = {
 };
 
 async function getBlogs() {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/v1/blogs`,
-    { cache: "no-store" },
-  );
-  if (!res.ok) {
-    throw new Error("Failed to fetch blogs");
+  const result = await getBlogsAction();
+  if (!result.success) {
+    throw new Error(result.message || "Failed to fetch blogs");
   }
-  const data = await res.json();
-  return data.blogs;
+  return result.blogs;
 }
 
 export default async function BlogPage() {

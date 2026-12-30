@@ -7,7 +7,7 @@ import {
   GoogleReCaptchaProvider,
   useGoogleReCaptcha,
 } from "react-google-recaptcha-v3";
-import { useSubscribeToNewsletterMutation } from "@/services/newsLetterApi";
+import { subscribeToNewsletterAction } from "@/app/actions/newsletter";
 import toast from "react-hot-toast";
 
 const NewsletterContent = () => {
@@ -15,8 +15,6 @@ const NewsletterContent = () => {
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  // Use the Redux Toolkit Query mutation hook
-  const [subscribeToNewsletter] = useSubscribeToNewsletterMutation();
   const { executeRecaptcha } = useGoogleReCaptcha();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -33,17 +31,21 @@ const NewsletterContent = () => {
 
       const recaptchaToken = await executeRecaptcha("subscribe_newsletter");
 
-      // Call the mutation function with the email and reCAPTCHA token
-      await subscribeToNewsletter({ email, recaptchaToken }).unwrap();
-      toast.success(
-        "Thank you for subscribing! Check your email for a confirmation.",
-      );
-      setEmail(""); // Clear the input field on success
+      // Call the server action with the email and reCAPTCHA token
+      const result = await subscribeToNewsletterAction({ email, recaptchaToken });
+      
+      if (result.success) {
+        toast.success(
+          "Thank you for subscribing! Check your email for a confirmation.",
+        );
+        setEmail(""); // Clear the input field on success
+      } else {
+        toast.error(result.message || "Something went wrong. Please try again.");
+        console.error("Subscription failed:", result.message);
+      }
     } catch (err: any) {
-      const errorMessage =
-        err?.data?.message || "Something went wrong. Please try again.";
-      toast.error(errorMessage);
-      console.error("Subscription failed:", err);
+      toast.error("Something went wrong. Please try again.");
+      console.error("Subscription error:", err);
     } finally {
       setIsLoading(false);
     }

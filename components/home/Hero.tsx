@@ -3,9 +3,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { useGetSiteSettingsQuery } from "@/services/siteSettingsApi";
+import { useState, useEffect } from "react";
+import { getSiteSettingsAction } from "@/app/actions/siteSettings";
+
 const Hero = () => {
-  const { data: siteSettings } = useGetSiteSettingsQuery();
+  const [siteSettings, setSiteSettings] = useState<any>(null);
+
+  useEffect(() => {
+    async function fetchData() {
+      const res = await getSiteSettingsAction();
+      if (res.success) {
+        setSiteSettings(res.settings);
+      }
+    }
+    fetchData();
+  }, []);
 
   return (
     <section className="relative text-center pt-30 sm:pt-48 pb-12 sm:pb-18 overflow-hidden">
@@ -77,7 +89,7 @@ const Hero = () => {
         <div className="grid grid-cols-3 gap-2 sm:gap-6 text-slate-600 dark:text-gray-400">
           <div className="flex flex-col items-center">
             <div className="text-sm sm:text-lg font-bold text-navy dark:text-gray-400">
-              {siteSettings?.clientsServed} +
+              {siteSettings?.clientsServed || 0} +
             </div>
             <div className="mt-0.5 sm:mt-1 text-[9px] sm:text-xs uppercase tracking-wide">
               Happy Clients
@@ -85,7 +97,7 @@ const Hero = () => {
           </div>
           <div className="flex flex-col items-center">
             <div className="text-sm sm:text-lg font-bold text-navy dark:text-gray-400">
-              {siteSettings?.projectsCompleted}+
+              {siteSettings?.projectsCompleted || 0}+
             </div>
             <div className="mt-0.5 sm:mt-1 text-[9px] sm:text-xs uppercase tracking-wide">
               Projects Delivered

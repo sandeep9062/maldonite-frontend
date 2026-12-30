@@ -1,5 +1,5 @@
 "use client";
-
+import { likeService } from "@/app/actions/services";
 import { useState } from "react";
 import { useParams } from "next/navigation";
 import { motion, Variants } from "framer-motion";
@@ -18,8 +18,8 @@ import {
   Star,
   Tag,
   Award,
+  Heart,
 } from "lucide-react";
-import { useGetServiceBySlugQuery } from "@/services/servicesApi";
 import { getServiceImageBySlug } from "./serviceImages";
 
 // 🖼️ Hybrid: CMS image first, bundled asset as safety net
@@ -41,6 +41,7 @@ interface ServiceData {
   whyChooseUs?: string;
   tags?: string[];
   keywords?: string[];
+  likes?: number;
   cta?: string;
 }
 
@@ -52,15 +53,19 @@ export default function ServiceDetailClient({
   const params = useParams();
   const slug = params.slug as string;
 
-  const {
-    data: service,
-    isLoading,
-    isError,
-  } = useGetServiceBySlugQuery(slug, {
-    skip: !slug,
-  });
+  const currentService = initialService;
+  const [likes, setLikes] = useState(currentService?.likes || 0);
 
-  const currentService = service || initialService;
+  const handleLike = async () => {
+    try {
+      const updatedService = await likeService(slug);
+      if (updatedService) {
+        setLikes(updatedService.likes);
+      }
+    } catch (error) {
+      console.error("Error liking service:", error);
+    }
+  };
 
   const [serviceImageFailed, setServiceImageFailed] = useState(false);
 
@@ -72,17 +77,7 @@ export default function ServiceDetailClient({
   const ACCENT_COLOR = "var(--color-gold)"; // Gold
   const ACCENT_TEXT_COLOR = "text-gray-900 dark:text-gray-100";
 
-  if (isLoading && !initialService) {
-    return (
-      <main className="flex items-center justify-center min-h-screen bg-gray-50 dark:bg-gray-900">
-        <p className="text-xl font-medium text-gray-700 dark:text-gray-300 animate-pulse">
-          Loading service details...
-        </p>
-      </main>
-    );
-  }
-
-  if (isError || !currentService) {
+  if (!currentService) {
     return (
       <main className="flex items-center justify-center min-h-screen bg-gray-50 dark:bg-gray-900">
         <p className="text-xl font-medium text-gray-700 dark:text-gray-300">
@@ -132,29 +127,38 @@ export default function ServiceDetailClient({
           variants={sectionVariants}
           className="flex flex-col gap-4 pb-6 border-b border-gray-200 dark:border-gray-800"
         >
-          <div className="flex items-center gap-6">
-            <div
-              className={`w-16 h-16 flex-shrink-0 flex items-center justify-center rounded-xl shadow-lg bg-amber-100 dark:bg-gray-800`}
+          <div className="flex items-center gap-6 justify-between w-full">
+            <div className="flex items-center gap-6">
+              <div
+                className={`w-16 h-16 flex-shrink-0 flex items-center justify-center rounded-xl shadow-lg bg-amber-100 dark:bg-gray-800`}
+              >
+                {ServiceIcon && (
+                  <ServiceIcon
+                    className="text-3xl"
+                    style={{ color: ACCENT_COLOR }}
+                  />
+                )}
+              </div>
+              <div>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                  {currentService.title}
+                </h1>
+                {currentService.category && (
+                  <span
+                    className={`text-xl font-semibold mt-1 block ${ACCENT_TEXT_COLOR}`}
+                  >
+                    {currentService.category}
+                  </span>
+                )}
+              </div>
+            </div>
+            <button
+              onClick={handleLike}
+              className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full hover:bg-amber-400 hover:text-black transition-colors"
             >
-              {ServiceIcon && (
-                <ServiceIcon
-                  className="text-3xl"
-                  style={{ color: ACCENT_COLOR }}
-                />
-              )}
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-                {currentService.title}
-              </h1>
-              {currentService.category && (
-                <span
-                  className={`text-xl font-semibold mt-1 block ${ACCENT_TEXT_COLOR}`}
-                >
-                  {currentService.category}
-                </span>
-              )}
-            </div>
+              <Heart size={20} />
+              <span className="font-semibold">{likes}</span>
+            </button>
           </div>
         </motion.header>
 

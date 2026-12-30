@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { getProjectBySlug } from '../../../services/serverServices';
+import { getProjectBySlug } from '@/app/actions/projects';
 import ProjectDetailsClient from './ProjectDetailsClient';
 import { notFound } from 'next/navigation';
 

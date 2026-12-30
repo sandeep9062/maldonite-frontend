@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Script from "next/script";
 
 import { Separator } from "@/components/ui/separator";
@@ -26,7 +26,7 @@ import {
   FaChartLine,
 } from "react-icons/fa";
 import CTAWithForm from "@/components/CTAWithForm";
-import { useGetCareersQuery } from "@/services/careerApi";
+import { getCareersAction } from "@/app/actions/moreEntities";
 
 // Types for Job Listings
 interface Job {
@@ -131,8 +131,16 @@ export default function CareersPageClient() {
   >("All");
   const [expandedJob, setExpandedJob] = useState<string | null>(null);
 
+  const [apiData, setApiData] = useState<any>(null);
+
   // Fetch jobs from API
-  const { data: apiData } = useGetCareersQuery();
+  useEffect(() => {
+    async function fetchData() {
+      const data = await getCareersAction();
+      setApiData(data);
+    }
+    fetchData();
+  }, []);
 
   // Fallback hardcoded jobs (used when API is unavailable)
   const fallbackJobs: Job[] = [

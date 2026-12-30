@@ -1,12 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
-//import ContactPage from "../components/ContactPage/page";
 import ContactHeader from "./ContactHeader/ContactHeader";
 import ContactInfoSection from "./ContactInfoSection/ContactInfoSection";
 import SocialMediaLinks from "./SocialLinks/SocialMediaLinks";
 import CTAWithForm from "@/components/CTAWithForm";
-
 import BusinessStats from "@/components/BusinessStats";
+import { getSiteSettingsAction } from "@/app/actions/siteSettings";
 
 export const metadata: Metadata = {
   title: "Contact | Maldonite",
@@ -28,16 +27,18 @@ export const metadata: Metadata = {
   },
 };
 
-const Contact = () => {
+export default async function Contact() {
+  const settingsResult = await getSiteSettingsAction();
+  const siteSettings = settingsResult.success ? settingsResult.settings : null;
+
   return (
     <>
       <ContactHeader />
       <CTAWithForm />
-      <BusinessStats />
+      <BusinessStats siteSettings={siteSettings} />
       <SocialMediaLinks />
-      <ContactInfoSection />
+      <ContactInfoSection siteSettings={siteSettings} />
     </>
   );
-};
+}
 
-export default Contact;

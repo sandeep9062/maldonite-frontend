@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ProductsPageClient from "./ProductsPageClient";
+import { getProducts } from "@/app/actions/products";
 
 export const metadata: Metadata = {
   title: "SaaS Products | Maldonite",
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ProductsPage() {
-  return <ProductsPageClient />;
+export default async function ProductsPage() {
+  const products = await getProducts();
+  return <ProductsPageClient products={products} />;
 }

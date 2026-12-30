@@ -5,12 +5,12 @@ import IndustriesServed from "./IndustriesServed/IndustriesServed";
 import TechStack from "./TechStack/TeckStack";
 import ServiceFAQ from "./FAQ/ServiceFAQ";
 import BottomCTA from "./BottomCTA/BottomCTA";
-import ServicesGrid from "../service/page";
+import ServicesGridClient from "../service/ServicesGridClient";
 
-export default function ServicesPageClient() {
+export default function ServicesPageClient({ services }: { services: any[] }) {
   return (
     <>
-      <ServicesGrid />
+      <ServicesGridClient services={services} />
       <OurProcess />
       <IndustriesServed />
       <TechStack />

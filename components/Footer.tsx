@@ -6,8 +6,7 @@ import { MapPin, Mail, Phone, ArrowUpRight, ArrowUp } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import { motion, type Variants } from "framer-motion";
 import SocialMediaLinks from "../app/contact/SocialLinks/SocialMediaLinks";
-import { useGetSiteSettingsQuery } from "@/services/siteSettingsApi";
-import { useGetServicesQuery } from "@/services/servicesApi";
+import { getFooterData } from "@/app/actions/footerData";
 
 type FooterLink = { name: string; href: string };
 
@@ -94,8 +93,27 @@ const SkeletonLine = ({ width }: { width: string }) => (
 
 const Footer: React.FC = () => {
   const currentYear: number = new Date().getFullYear();
-  const { data: siteSettings, isLoading, isError } = useGetSiteSettingsQuery();
-  const { data: services = [] } = useGetServicesQuery();
+  const [footerData, setFooterData] = useState<{siteSettings: any, services: any[]}>({siteSettings: null, services: []});
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const data = await getFooterData();
+        setFooterData(data);
+      } catch (error) {
+        console.error("Failed to fetch footer data:", error);
+        setIsError(true);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchData();
+  }, []);
+
+  const { siteSettings, services } = footerData;
+
   const featuredServices = services.slice(0, 6);
 
   // 🖼️ Hybrid: CMS logo first, local public asset as safety net

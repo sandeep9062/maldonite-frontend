@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { getServices } from "@/app/actions/services";
 import ServicesPageClient from "./ServicesPageClient";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: "Services | Maldonite",
@@ -21,6 +25,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ServicesPage() {
-  return <ServicesPageClient />;
+export default async function ServicesPage() {
+  const services = await getServices();
+  return <ServicesPageClient services={services} />;
 }

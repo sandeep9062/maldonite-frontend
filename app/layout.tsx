@@ -4,7 +4,7 @@ import "./globals.css";
 import Script from "next/script";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ClientProvider from "./ClientProvider";
+import { Toaster } from "react-hot-toast";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -131,8 +131,8 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
       </head>
       <body className="bg-white dark:bg-black">
-        <ClientProvider>
-          <SmoothScroll>
+        <SmoothScroll>
+            <Toaster position="bottom-center" />
             <Script
               id="organization-schema"
               type="application/ld+json"
@@ -145,7 +145,6 @@ export default function RootLayout({
             <WhatsAppWidget />
             <ScrollToTopButton />
           </SmoothScroll>
-        </ClientProvider>
       </body>
     </html>
   );

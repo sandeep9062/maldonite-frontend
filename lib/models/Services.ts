@@ -271,6 +271,11 @@ const serviceSchema = new mongoose.Schema(
     // PERFORMANCE & KPI
     // =============================
 
+    likes: {
+      type: Number,
+      default: 0,
+    },
+
     expectedResults: [String],
     performanceMetrics: [String],
     kpis: [

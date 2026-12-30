@@ -3,11 +3,8 @@
 import { FaUsers, FaGlobe, FaCode, FaCalendarCheck } from "react-icons/fa";
 import { motion } from "framer-motion";
 import CountUp from "react-countup";
-import { useGetSiteSettingsQuery } from "@/services/siteSettingsApi";
 
-export default function Milestones() {
-  const { data: siteSettings } = useGetSiteSettingsQuery();
-
+export default function Milestones({ siteSettings }: { siteSettings: any }) {
   const milestones = [
     {
       icon: <FaCalendarCheck size={28} />,
@@ -70,7 +67,11 @@ export default function Milestones() {
                 {item.icon}
               </div>
               <h3 className="text-base sm:text-2xl font-semibold mb-1">
-                <CountUp end={item.value ?? 0} duration={2} />
+                {item.value !== undefined ? (
+                  <CountUp end={Number(item.value) ?? 0} duration={2} />
+                ) : (
+                  "0"
+                )}
                 {item.suffix}
               </h3>
               <p className="text-xs sm:text-md font-medium text-gray-800 dark:text-gray-300 mb-1">
