@@ -3,14 +3,16 @@
 import connectDB from "@/lib/db";
 import NewsLetter from "@/lib/models/NewsLetter";
 import { revalidatePath } from "next/cache";
+import { verifyRecaptcha } from "./recaptcha";
 
 export async function subscribeToNewsletterAction(data: { email: string; recaptchaToken: string }) {
   try {
+    const isVerified = await verifyRecaptcha(data.recaptchaToken);
+    if (!isVerified) {
+      return { success: false, message: "Failed reCAPTCHA verification" };
+    }
+
     await connectDB();
-    
-    // In a real app, you'd verify the reCAPTCHA token here.
-    // For now, keeping the logic as it was in the API route.
-    
     const subscription = await NewsLetter.create({ email: data.email });
     
     return { success: true, subscription: JSON.parse(JSON.stringify(subscription)) };
