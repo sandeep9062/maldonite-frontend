@@ -1,6 +1,5 @@
 "use client";
 
-import Script from "next/script";
 import { usePathname } from "next/navigation";
 
 const breadcrumbMap: Record<string, { name: string; path: string }[]> = {
@@ -8,6 +7,26 @@ const breadcrumbMap: Record<string, { name: string; path: string }[]> = {
   "/career": [
     { name: "Home", path: "/" },
     { name: "Careers", path: "/career" },
+  ],
+  "/industries": [
+    { name: "Home", path: "/" },
+    { name: "Industries", path: "/industries" },
+  ],
+  "/maldo": [
+    { name: "Home", path: "/" },
+    { name: "Maldo AI Guide", path: "/maldo" },
+  ],
+  "/pricing": [
+    { name: "Home", path: "/" },
+    { name: "Pricing", path: "/pricing" },
+  ],
+  "/privacy-policy": [
+    { name: "Home", path: "/" },
+    { name: "Privacy Policy", path: "/privacy-policy" },
+  ],
+  "/terms": [
+    { name: "Home", path: "/" },
+    { name: "Terms of Service", path: "/terms" },
   ],
   "/about": [
     { name: "Home", path: "/" },
@@ -48,7 +67,7 @@ export default function BreadcrumbSchema() {
 
   // Check if this is a known static page
   const staticBreadcrumb = breadcrumbMap[pathname];
-  if (staticBreadcrumb) {
+  if (staticBreadcrumb && staticBreadcrumb.length > 1) {
     const breadcrumbSchema = {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -61,10 +80,12 @@ export default function BreadcrumbSchema() {
     };
 
     return (
-      <Script
+      <script
         id="breadcrumb-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
+        }}
       />
     );
   }
@@ -99,10 +120,12 @@ export default function BreadcrumbSchema() {
     };
 
     return (
-      <Script
+      <script
         id="breadcrumb-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
+        }}
       />
     );
   }

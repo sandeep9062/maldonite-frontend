@@ -1,27 +1,14 @@
-import type { Metadata } from "next";
+import { createSeoMetadata } from "@/lib/seo";
 import ProjectsPageClient from "./ProjectsPageClient";
 import connectDB from "@/lib/db";
 import Project from "@/lib/models/Projects";
 
-export const metadata: Metadata = {
-  title: "Featured Projects | Maldonite",
+export const metadata = createSeoMetadata({
+  path: "/projects",
+  title: "Software Development Projects | Maldonite",
   description:
-    "Explore Maldonite's portfolio of featured projects. From web development and SaaS platforms to AI solutions and mobile apps, see how we build digital excellence.",
-  openGraph: {
-    title: "Featured Projects | Maldonite",
-    description:
-      "Discover Maldonite's project portfolio — web, SaaS, AI, mobile, and digital marketing solutions crafted for startups and enterprises.",
-    url: "https://www.maldonite.com/projects",
-    images: [
-      {
-        url: "https://www.maldonite.com/images/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Maldonite Featured Projects Portfolio",
-      },
-    ],
-  },
-};
+    "Explore software projects built by Maldonite across web apps, SaaS, AI, and mobile—see the problem, approach, and details behind each delivery.",
+});
 
 async function getProjects() {
   await connectDB();

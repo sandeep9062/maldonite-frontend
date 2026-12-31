@@ -17,7 +17,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import BottomCTA from "@/app/services/BottomCTA/BottomCTA";
-import Head from "next/head";
+import { absoluteSiteUrl } from "@/lib/seo";
 
 // 🖼️ Hybrid: CMS image first, bundled asset as safety net
 const PROJECT_FALLBACK = "/images/maldonite.png";
@@ -90,38 +90,32 @@ export default function ProjectDetailsClient({ project }: { project: Project }) 
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "CreativeWork",
     name: project.title,
-    applicationCategory: "SoftwareDevelopment",
     description: project.description,
-    operatingSystem: "WEB",
-    url: `https://www.maldonite.com/projects/${project.slug}`,
-    image: project.image && project.image.length > 0 ? project.image[0] : '/images/maldonite.png',
-    author: {
+    url: absoluteSiteUrl(`/projects/${project.slug}`),
+    mainEntityOfPage: absoluteSiteUrl(`/projects/${project.slug}`),
+    image: absoluteSiteUrl(
+      project.image && project.image.length > 0
+        ? project.image[0]
+        : PROJECT_FALLBACK,
+    ),
+    creator: {
       "@type": "Organization",
       name: "Maldonite",
-      url: "https://www.maldonite.com"
+      url: "https://www.maldonite.com",
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "5",
-      "reviewCount": "15"
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": project.cost,
-      "priceCurrency": "INR"
-    }
   };
 
   return (
     <>
-      <Head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </Head>
+      <script
+        id={`project-schema-${project.slug}`}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <motion.main
         variants={containerVariants}
         initial="hidden"

@@ -1,104 +1,87 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Maldonite | Full-Stack Development, AI, and Digital Solutions";
-export const size = {
-  width: 1200,
-  height: 630,
-};
+  "Maldonite — websites, web apps, SaaS products, and AI-powered software";
+export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function Image() {
+export default function Image() {
   return new ImageResponse(
     <div
       style={{
-        background:
-          "linear-gradient(135deg, #0D1321 0%, #1a1a2e 50%, #0D1321 100%)",
+        background: "#F7F4ED",
+        color: "#0E0C09",
         width: "100%",
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        position: "relative",
-        overflow: "hidden",
+        justifyContent: "space-between",
+        padding: "58px 72px",
       }}
     >
-      {/* Gold accent line */}
-      <div
-        style={{
-          display: "flex",
-          width: "80px",
-          height: "4px",
-          background: "#D4AF37",
-          borderRadius: "2px",
-          marginBottom: "30px",
-        }}
-      />
-
-      {/* Brand name */}
-      <div
-        style={{
-          display: "flex",
-          fontSize: "72px",
-          fontWeight: "bold",
-          color: "#ffffff",
-          letterSpacing: "-1px",
-        }}
-      >
-        Maldon
-        <span style={{ display: "flex", color: "#D4AF37" }}>i</span>
-        te
+      <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+        <div
+          style={{
+            display: "flex",
+            width: 12,
+            height: 54,
+            borderRadius: 8,
+            background: "#D6A549",
+          }}
+        />
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: 36, fontWeight: 700, letterSpacing: -1 }}>
+            Maldonite
+          </div>
+          <div
+            style={{
+              marginTop: 2,
+              fontSize: 13,
+              letterSpacing: 3.2,
+              color: "#5A544B",
+            }}
+          >
+            SHAPING DIGITAL GOLD
+          </div>
+        </div>
       </div>
-
-      {/* Tagline */}
-      <div
-        style={{
-          display: "flex",
-          fontSize: "28px",
-          color: "#c0c0c0",
-          marginTop: "16px",
-          letterSpacing: "2px",
-          textTransform: "uppercase",
-        }}
-      >
-        Shaping Digital Gold
+      <div style={{ display: "flex", flexDirection: "column", maxWidth: 950 }}>
+        <div
+          style={{
+            color: "#5A544B",
+            fontSize: 18,
+            fontWeight: 600,
+            letterSpacing: 4,
+            textTransform: "uppercase",
+          }}
+        >
+          Software studio · Product partner
+        </div>
+        <div
+          style={{
+            marginTop: 18,
+            fontSize: 70,
+            lineHeight: 1.02,
+            letterSpacing: -3,
+            fontWeight: 700,
+          }}
+        >
+          Digital products built for what’s next.
+        </div>
       </div>
-
-      {/* Description */}
       <div
         style={{
           display: "flex",
-          fontSize: "22px",
-          color: "#9ca3af",
-          marginTop: "24px",
-          textAlign: "center",
-          maxWidth: "700px",
-          lineHeight: "1.4",
+          borderTop: "1px solid #E8E2D4",
+          paddingTop: 18,
+          color: "#5A544B",
+          fontSize: 17,
+          letterSpacing: 0.5,
         }}
       >
-        Full-Stack Development · AI Integration · UI/UX Design · Digital
-        Marketing
-      </div>
-
-      {/* Bottom text */}
-      <div
-        style={{
-          display: "flex",
-          position: "absolute",
-          bottom: "40px",
-          fontSize: "16px",
-          color: "#D4AF37",
-          letterSpacing: "3px",
-          textTransform: "uppercase",
-          opacity: 0.6,
-        }}
-      >
-        maldonite.com
+        Websites · Web apps · SaaS · AI-powered software
       </div>
     </div>,
-    {
-      ...size,
-    },
+    size,
   );
 }

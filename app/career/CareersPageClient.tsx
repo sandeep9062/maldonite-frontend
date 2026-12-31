@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
-import Script from "next/script";
 
 import { Separator } from "@/components/ui/separator";
 import {
@@ -883,53 +882,6 @@ export default function CareersPageClient() {
           </div>
         </div>
       </section>
-
-      {/* JobPosting Structured Data (Google for Jobs rich results) */}
-      <Script
-        id="jobposting-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            itemListElement: jobs.map((job) => ({
-              "@type": "JobPosting",
-              title: job.title,
-              description: job.description,
-              datePosted: new Date().toISOString().split("T")[0],
-              validThrough: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
-                .toISOString()
-                .split("T")[0],
-              employmentType: job.type.includes("Full-Time")
-                ? "FULL_TIME"
-                : job.type.includes("Internship")
-                  ? "INTERN"
-                  : "PART_TIME",
-              jobLocation: {
-                "@type": "Place",
-                address: {
-                  "@type": "PostalAddress",
-                  addressLocality: job.location,
-                  addressCountry: "IN",
-                },
-              },
-              hiringOrganization: {
-                "@type": "Organization",
-                name: "Maldonite",
-                url: "https://www.maldonite.com",
-                logo: "https://www.maldonite.com/images/logo.png",
-                sameAs: [
-                  "https://twitter.com/maldoniteHQ",
-                  "https://www.linkedin.com/company/maldonite",
-                ],
-              },
-              applicantRequirements: job.requirements.join(". "),
-              qualifications: job.requirements.join(". "),
-              experienceRequirements: "Varies by role",
-            })),
-          }),
-        }}
-      />
 
       <CTAWithForm />
     </main>

@@ -1,18 +1,19 @@
-import { Metadata } from "next";
+import { createSeoMetadata } from "@/lib/seo";
 import BottomCTA from "../services/BottomCTA/BottomCTA";
 import Newsletter from "@/components/NewsLetter";
 import BlogList from "./BlogList";
 import { getBlogsAction } from "@/app/actions/blog";
 
 
-export const metadata: Metadata = {
-  title: "Blog | Maldonite",
+export const metadata = createSeoMetadata({
+  path: "/blog",
+  title: "Maldonite Journal | Software & Product Insights",
   description:
-    "Deep dives on SaaS, SEO, AI, UI/UX, dev tools and startup growth.",
-};
+    "Read Maldonite’s journal for practical perspectives on software, product design, SaaS, web development, AI, and building digital products.",
+});
 
 async function getBlogs() {
-  const result = await getBlogsAction();
+  const result = await getBlogsAction(1, 1000);
   if (!result.success) {
     throw new Error(result.message || "Failed to fetch blogs");
   }

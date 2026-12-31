@@ -9,8 +9,8 @@ export async function getBlogsAction(page = 1, limit = 10) {
     await connectDB();
     const skip = (page - 1) * limit;
     const [blogs, total] = await Promise.all([
-      Blog.find({}).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
-      Blog.countDocuments({}),
+      Blog.find({ status: "published" }).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+      Blog.countDocuments({ status: "published" }),
     ]);
     return { success: true, blogs: JSON.parse(JSON.stringify(blogs)), total };
   } catch (error: any) {
@@ -31,7 +31,7 @@ export async function getBlogByIdAction(id: string) {
 export async function getBlogBySlugAction(slug: string) {
   try {
     await connectDB();
-    const blog = await Blog.findOne({ slug }).lean();
+    const blog = await Blog.findOne({ slug, status: "published" }).lean();
     if (!blog) return { success: false, message: "Blog not found" };
     return { success: true, blog: JSON.parse(JSON.stringify(blog)) };
   } catch (error: any) {

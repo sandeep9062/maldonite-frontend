@@ -1,7 +1,7 @@
 import { getBlogBySlugAction } from "@/app/actions/blog";
 import BlogDetails from "./BlogDetails";
 import { notFound } from "next/navigation";
-import { Metadata } from "next";
+import { createSeoMetadata, toSeoText } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -9,55 +9,36 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const result = await getBlogBySlugAction(slug);
   const blog = result.success ? result.blog : null;
 
   if (!blog) {
-    return {
-      title: "Blog Post Not Found",
-    };
+    return createSeoMetadata({
+      path: `/blog/${slug}`,
+      title: "Story Not Found | Maldonite Journal",
+      description: "This Maldonite Journal story could not be found.",
+      noIndex: true,
+    });
   }
 
-  return {
-    title: blog.seoMetaTitle || blog.title,
-    description:
-      blog.seoMetaDescription ||
-      blog.excerpt ||
-      (blog.content
-        ? blog.content.substring(0, 160).replace(/<[^>]*>/g, "")
-        : ""),
-    openGraph: {
-      title: blog.seoMetaTitle || blog.title,
-      description:
-        blog.seoMetaDescription ||
-        blog.excerpt ||
-        (blog.content
-          ? blog.content.substring(0, 160).replace(/<[^>]*>/g, "")
-          : ""),
-      url: `https://www.maldonite.com/blog/${blog.slug}`,
-      images: [
-        {
-          url: blog.image || "/default-image.jpg",
-          width: 1200,
-          height: 630,
-          alt: blog.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: blog.seoMetaTitle || blog.title,
-      description:
-        blog.seoMetaDescription ||
-        blog.excerpt ||
-        (blog.content
-          ? blog.content.substring(0, 160).replace(/<[^>]*>/g, "")
-          : ""),
-      images: [blog.image || "/default-image.jpg"],
-    },
-  };
+  const authoredTitle = toSeoText(blog.seoMetaTitle || blog.title, 70);
+  const title = /maldonite/i.test(authoredTitle)
+    ? authoredTitle
+    : `${toSeoText(authoredTitle, 46)} | Maldonite Journal`;
+  const description = toSeoText(
+    blog.seoMetaDescription || blog.desc || blog.content,
+    160,
+  );
+  return createSeoMetadata({
+    path: `/blog/${blog.slug}`,
+    title,
+    description,
+    image: blog.image || undefined,
+    imageAlt: blog.title,
+    type: "article",
+  });
 }
 
 export default async function BlogDetailPage({

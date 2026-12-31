@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { createSeoMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,11 +10,14 @@ import {
   MoveUpRight,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Meet Maldo, Maldonite’s AI Project Guide",
+export const metadata = createSeoMetadata({
+  path: "/maldo",
+  title: "Meet Maldo | Maldonite AI Project Guide",
   description:
-    "Meet Maldo, Maldonite’s AI guide for exploring services, shaping an early project idea, and finding the right next step.",
-};
+    "Meet Maldo, Maldonite’s AI project guide. Explore software services, shape an early product idea, and find a useful next step without a polished brief.",
+  image: "/maldo/hero.png",
+  imageAlt: "Maldo, Maldonite’s AI project guide",
+});
 
 const helpTopics = [
   {

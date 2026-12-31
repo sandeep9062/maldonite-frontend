@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
-import Script from "next/script";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Toaster } from "react-hot-toast";
@@ -28,47 +27,25 @@ const figtree = Figtree({
 
 export const metadata: Metadata = {
   title: {
-    default: "Maldonite | Full-Stack Development, AI, and Digital Solutions",
+    default: "Maldonite | Websites, Web Apps & SaaS Products",
     template: "%s | Maldonite",
   },
   metadataBase: new URL("https://www.maldonite.com"),
   description:
-    "Maldonite specializes in crafting scalable software and digital products for startups and enterprises. We offer full-stack development (Next.js, MERN), UI/UX design, AI integration, and growth-focused digital marketing to help your business innovate and grow.",
-  keywords: [
-    "Maldonite",
-    "Maldonite.com",
-    "software development agency",
-    "full-stack development",
-    "Next.js development",
-    "website development",
-    "MERN stack",
-    "AI integration",
-    "SaaS development",
-    "web design",
-    "digital marketing",
-    "marketing",
-    "SEO services",
-    "startup tech partner",
-  ],
+    "Maldonite designs and builds websites, web apps, SaaS products, and AI-powered software for ambitious teams.",
   authors: [{ name: "Maldonite Team" }],
   openGraph: {
-    title: "Maldonite | Full-Stack Development, AI, and Digital Solutions",
+    title: "Maldonite | Websites, Web Apps & SaaS Products",
     description:
-      "Maldonite specializes in crafting scalable software and digital products for startups and enterprises. We offer full-stack development (Next.js, MERN), UI/UX design, AI integration, and growth-focused digital marketing.",
-    url: "https://www.maldonite.com",
+      "Maldonite designs and builds websites, web apps, SaaS products, and AI-powered software for ambitious teams.",
+    url: "/",
     siteName: "Maldonite",
     images: [
       {
-        url: "https://www.maldonite.com/images/og-image.jpg",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Maldonite | Igniting Innovation with Scalable Code",
-      },
-      {
-        url: "https://www.maldonite.com/images/og-image-alt.jpg",
-        width: 1080,
-        height: 1080,
-        alt: "Maldonite - Building the Future of Web",
+        alt: "Maldonite — websites, web apps, SaaS products, and software",
       },
     ],
     locale: "en_US",
@@ -76,15 +53,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@maldoniteHQ",
-    creator: "@maldoniteHQ",
-    title: "Maldonite | Full-Stack Development, AI, and Digital Solutions",
+    title: "Maldonite | Websites, Web Apps & SaaS Products",
     description:
-      "Maldonite specializes in crafting scalable software and digital products for startups and enterprises.",
-    images: ["https://www.maldonite.com/images/twitter-card.jpg"],
-  },
-  alternates: {
-    canonical: "https://www.maldonite.com",
+      "Maldonite designs and builds websites, web apps, SaaS products, and AI-powered software for ambitious teams.",
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -134,15 +106,19 @@ export default function RootLayout({
       <body className="bg-white dark:bg-black">
         <SmoothScroll>
             <Toaster position="bottom-center" />
-            <Script
+            <script
               id="organization-schema"
               type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+              }}
             />
-            <Script
+            <script
               id="website-schema"
               type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c"),
+              }}
             />
             <BreadcrumbSchema />
             <Navbar />

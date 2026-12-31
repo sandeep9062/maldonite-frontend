@@ -16,6 +16,7 @@ import { useEffect, useState } from "react";
 
 import { getProductBySlugAction } from "@/app/actions/products";
 import { getProductImageBySlug } from "../productImages";
+import { absoluteSiteUrl } from "@/lib/seo";
 
 const PRODUCT_FALLBACK = "/images/maldonite.png";
 
@@ -96,8 +97,31 @@ export default function ProductDetailClient({
     : currentProduct.image || getProductImageBySlug(slug);
   const features = currentProduct.features || [];
   const technologies = currentProduct.technologies || [];
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: currentProduct.name,
+    description: currentProduct.description,
+    applicationCategory: currentProduct.category,
+    operatingSystem: "Web",
+    url: absoluteSiteUrl(`/products/${currentProduct.slug}`),
+    image: absoluteSiteUrl(image),
+    publisher: {
+      "@type": "Organization",
+      name: "Maldonite",
+      url: "https://www.maldonite.com",
+    },
+  };
 
   return (
+    <>
+    <script
+      id={`product-schema-${currentProduct.slug}`}
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(productSchema).replace(/</g, "\\u003c"),
+      }}
+    />
     <main className="bg-white text-dark dark:bg-ink dark:text-text-on-dark transition-colors duration-300">
       <section className="bg-cream px-5 pb-12 pt-32 dark:bg-black sm:px-8 sm:pb-16 sm:pt-36 lg:px-12">
         <div className="mx-auto max-w-7xl">
@@ -231,5 +255,6 @@ export default function ProductDetailClient({
         </div>
       </section>
     </main>
+    </>
   );
 }

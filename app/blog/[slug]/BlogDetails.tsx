@@ -11,6 +11,7 @@ import {
   User,
 } from "lucide-react";
 import Newsletter from "../../../components/NewsLetter";
+import { absoluteSiteUrl } from "@/lib/seo";
 
 interface Comment {
   name: string;
@@ -70,7 +71,8 @@ export default function BlogDetails({ blog }: { blog: Blog }) {
     "@type": "BlogPosting",
     headline: title,
     description: seoMetaDescription || desc,
-    image: image || "/images/maldonite.png",
+    image: absoluteSiteUrl(image || "/images/maldonite.png"),
+    mainEntityOfPage: absoluteSiteUrl(`/blog/${blog.slug}`),
     author: {
       "@type": "Person",
       name: author,
@@ -80,18 +82,20 @@ export default function BlogDetails({ blog }: { blog: Blog }) {
       name: "Maldonite",
       logo: {
         "@type": "ImageObject",
-        url: "/images/maldonite.png",
+        url: absoluteSiteUrl("/ignot-logo.png"),
       },
     },
     datePublished: date,
-    dateModified: blog.updatedAt,
+    dateModified: blog.updatedAt || date,
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <section className="min-h-screen bg-cream px-4 pb-16 pt-28 text-dark dark:bg-black dark:text-text-on-dark sm:px-6 sm:pt-36 lg:pb-24">
         <div className="mx-auto max-w-7xl">

@@ -1,58 +1,37 @@
-import { Metadata } from "next";
 import { getServiceBySlug } from "@/app/actions/services";
 import ServiceDetailClient from "./ServiceDetailClient";
 import { notFound } from "next/navigation";
 import { getServiceImageBySlug } from "./serviceImages";
+import { createSeoMetadata, toSeoText } from "@/lib/seo";
 
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
 
   if (!service) {
-    return {
-      title: "Service Not Found",
-    };
+    return createSeoMetadata({
+      path: `/service/${slug}`,
+      title: "Service Not Found | Maldonite",
+      description: "The Maldonite service you requested could not be found.",
+      noIndex: true,
+    });
   }
 
-  // 🖼️ Public image resolved from the service slug (absolute URL for social sharing)
-  const imageUrl = `https://www.maldonite.com${getServiceImageBySlug(slug)}`;
-
-  return {
-    title: `${service.title} | Maldonite Services`,
-    description:
-      service.desc || `${service.title} - Service offered by Maldonite`,
-    keywords: service.keywords || [],
-    alternates: {
-      canonical: `https://www.maldonite.com/services/${service.slug}`,
-    },
-    openGraph: {
-      title: `${service.title} | Maldonite Services`,
-      description:
-        service.desc ||
-        `${service.title} - Full-stack development service by Maldonite`,
-      url: `https://www.maldonite.com/service/${service.slug}`,
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: service.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${service.title} | Maldonite Services`,
-      description:
-        service.desc ||
-        `${service.title} - Full-stack development service by Maldonite`,
-      images: [imageUrl],
-    },
-  };
+  const description = toSeoText(
+    service.desc || `${service.title} from Maldonite.`,
+    160,
+  );
+  return createSeoMetadata({
+    path: `/service/${service.slug}`,
+    title: `${toSeoText(service.title, 45)} | Maldonite`,
+    description,
+    image: getServiceImageBySlug(slug),
+    imageAlt: service.title,
+  });
 }
 
 export default async function ServiceDetailPage({ params }: Props) {

@@ -1,50 +1,36 @@
-import { Metadata } from 'next';
 import { getProjectBySlug } from '@/app/actions/projects';
 import ProjectDetailsClient from './ProjectDetailsClient';
 import { notFound } from 'next/navigation';
+import { createSeoMetadata, toSeoText } from '@/lib/seo';
 
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
 
   if (!project) {
-    return {
-      title: 'Project Not Found',
-      description: 'The project you are looking for does not exist.',
-    };
+    return createSeoMetadata({
+      path: `/projects/${slug}`,
+      title: 'Project Not Found | Maldonite',
+      description: 'The Maldonite project you requested could not be found.',
+      noIndex: true,
+    });
   }
 
-  const firstImage = project.image && project.image.length > 0 ? project.image[0] : '/images/maldonite.png';
+  const firstImage = project.image?.[0] || undefined;
+  const description = toSeoText(project.description, 160);
 
-  return {
-    title: `${project.title} | Maldonite`,
-    description: project.description,
-    keywords: project.technologiesUsed,
-    openGraph: {
-      title: project.title,
-      description: project.description,
-      url: `https://www.maldonite.com/projects/${project.slug}`,
-      images: [
-        {
-          url: firstImage,
-          width: 1200,
-          height: 630,
-          alt: project.title,
-        },
-      ],
-      type: 'article',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: project.title,
-      description: project.description,
-      images: [firstImage],
-    },
-  };
+  return createSeoMetadata({
+    path: `/projects/${project.slug}`,
+    title: `${toSeoText(project.title, 48)} | Maldonite`,
+    description,
+    image: firstImage,
+    imageAlt: project.title,
+    type: 'article',
+  });
 }
 
 export default async function ProjectDetailPage({ params }: Props) {

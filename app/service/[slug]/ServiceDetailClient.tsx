@@ -20,6 +20,7 @@ import {
   Heart,
 } from "lucide-react";
 import { getServiceImageBySlug } from "./serviceImages";
+import { absoluteSiteUrl } from "@/lib/seo";
 
 // 🖼️ Hybrid: CMS image first, bundled asset as safety net
 const SERVICE_FALLBACK = "/images/maldonite.png";
@@ -97,8 +98,32 @@ export default function ServiceDetailClient({
   const ServiceIcon = currentService.icon
     ? getIconComponent(currentService.icon)
     : null;
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: currentService.title,
+    description: currentService.desc,
+    serviceType: currentService.category,
+    url: absoluteSiteUrl(`/service/${slug}`),
+    image: absoluteSiteUrl(
+      currentService.serviceImage || getServiceImageBySlug(slug),
+    ),
+    provider: {
+      "@type": "Organization",
+      name: "Maldonite",
+      url: "https://www.maldonite.com",
+    },
+  };
 
   return (
+    <>
+    <script
+      id={`service-schema-${slug}`}
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c"),
+      }}
+    />
     <main className="min-h-screen bg-white px-4 pb-20 pt-28 text-dark dark:bg-black dark:text-text-on-dark sm:px-6 sm:pt-36 lg:px-8">
       <motion.div
         initial="hidden"
@@ -204,5 +229,6 @@ export default function ServiceDetailClient({
         )}
       </motion.div>
     </main>
+    </>
   );
 }

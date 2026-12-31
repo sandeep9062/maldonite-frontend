@@ -1,7 +1,6 @@
-import { getServices } from "@/app/actions/services";
-import ServicesGridClient from "./ServicesGridClient";
+import { permanentRedirect } from "next/navigation";
 
-export default async function ServicePage() {
-  const services = await getServices();
-  return <ServicesGridClient services={services} />;
+// Keep the legacy singular service index from competing with /services.
+export default function LegacyServiceIndexPage() {
+  permanentRedirect("/services");
 }

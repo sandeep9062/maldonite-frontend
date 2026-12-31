@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { createSeoMetadata } from "@/lib/seo";
 import PricingClient from "./PricingClient";
 
-export const metadata: Metadata = {
-  title: "Pricing — Maldonite",
+export const metadata = createSeoMetadata({
+  path: "/pricing",
+  title: "Website Packages & Pricing | Maldonite",
   description:
-    "Four website packages, priced in INR with short USD equivalents. Fifty percent advance, the balance on go-live, and every deliverable committed to in writing.",
-};
+    "Compare Maldonite’s website packages, pricing, and deliverables. Find a starting point for your project and request a tailored estimate when you need more.",
+});
 
 export default function PricingPage() {
   return <PricingClient />;
