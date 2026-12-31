@@ -29,6 +29,7 @@ import {
 import toast from "react-hot-toast";
 import { getFooterData } from "@/app/actions/footerData";
 import { subscribeToNewsletterAction } from "@/app/actions/newsletter";
+import { scrollToTop } from "@/lib/smooth-scroll";
 
 type FooterLink = { name: string; href: string };
 
@@ -220,8 +221,6 @@ const Footer: React.FC = () => {
       href: undefined,
     },
   ].filter(Boolean) as { label: string; address: string; href?: string }[];
-
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
     <footer className="relative overflow-hidden bg-black text-white">
