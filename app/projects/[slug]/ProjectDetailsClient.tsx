@@ -3,7 +3,14 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, Variants } from "framer-motion";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarDays,
+  Check,
+  ExternalLink,
+  MapPin,
+} from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -81,9 +88,6 @@ export default function ProjectDetailsClient({ project }: { project: Project }) 
       ? project.image
       : [PROJECT_FALLBACK];
 
-  // 🌟 The gold color is now defined as a Tailwind utility class for better consistency
-  const accentColor = "bg-yellow-500 text-gray-900"; // A brighter, more modern gold/yellow
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -118,211 +122,72 @@ export default function ProjectDetailsClient({ project }: { project: Project }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </Head>
-      <motion.section
+      <motion.main
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="min-h-screen bg-white dark:bg-darkbg1 pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 md:px-8"
+        className="min-h-screen bg-white px-4 pb-16 pt-28 text-dark dark:bg-black dark:text-text-on-dark sm:px-6 sm:pb-24 sm:pt-36 lg:px-8"
       >
-        <div className="max-w-6xl mx-auto">
-          {/* Back to Portfolio Button */}
+        <div className="mx-auto max-w-7xl">
           <motion.div variants={itemVariants} className="mb-8">
-            <Link
-              href="/portfolio"
-              className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
-            >
-              <ArrowLeft size={20} />
-              <span className="font-medium">Back to Portfolio</span>
+            <Link href="/portfolio" className="group inline-flex items-center gap-3 text-sm font-semibold text-[#000000] transition hover:text-gold-text dark:text-text-on-dark/75 dark:hover:text-gold">
+              <span className="grid h-10 w-10 place-items-center rounded-full border border-border-warm transition group-hover:border-gold group-hover:bg-cream dark:border-white/15 dark:group-hover:bg-ink"><ArrowLeft size={17} /></span>
+              Back to portfolio
             </Link>
           </motion.div>
 
-          {/* Title & Type */}
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 sm:mb-12">
-            <motion.h1
-              variants={itemVariants}
-              className="text-4xl md:text-5xl font-extrabold text-gray-800 dark:text-white mb-4 sm:mb-0"
-            >
-              {project.title}
-            </motion.h1>
+          <motion.header variants={itemVariants} className="grid gap-8 border-b border-border-warm pb-8 dark:border-white/15 sm:pb-10 lg:grid-cols-[1fr_300px] lg:items-end">
+            <div className="max-w-4xl">
+              <div className="mb-5 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#000000] dark:text-text-on-dark/75">
+                <span className="h-px w-8 bg-gold" />
+                <span>Selected work</span>
+                {project.type && <><span className="text-gold">/</span><span>{project.type}</span></>}
+              </div>
+              <h1 className="font-heading text-4xl font-bold leading-[0.98] tracking-[-0.055em] sm:text-6xl lg:text-7xl">{project.title}</h1>
+              {project.description && <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#000000]/75 dark:text-text-on-dark/80 sm:text-xl">{project.description}</p>}
+            </div>
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              {project.live && <Link href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-dark transition hover:bg-pale-marigold">View live project <ExternalLink size={15} /></Link>}
+              {project.github && <Link href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border-warm px-5 py-3 text-sm font-semibold text-dark transition hover:border-gold hover:bg-cream dark:border-white/15 dark:text-text-on-dark dark:hover:bg-ink">Source code <ExternalLink size={15} /></Link>}
+            </div>
+          </motion.header>
 
-            {/* Type Badge */}
-            {project.type && (
-              <motion.span
-                variants={itemVariants}
-                className={`px-4 py-1 text-sm rounded-full font-bold uppercase tracking-wider ${accentColor}`}
-              >
-                {project.type}
-              </motion.span>
-            )}
+          {galleryImages.length > 0 && <motion.div variants={itemVariants} className="mt-8 overflow-hidden rounded-[24px] border border-border-warm bg-cream dark:border-white/10 dark:bg-ink sm:mt-10 sm:rounded-[28px]">
+            <Swiper modules={[Navigation, Pagination, Autoplay]} navigation pagination={{ clickable: true }} autoplay={{ delay: 4000, disableOnInteraction: false }} loop={galleryImages.length > 1} className="swiper-container-custom group overflow-hidden">
+              {galleryImages.map((img: string, i: number) => <SwiperSlide key={i}><div className="relative aspect-[16/10] w-full sm:aspect-[16/8]"><ProjectGalleryImage src={img} alt={`${project.title} image ${i + 1}`} /></div></SwiperSlide>)}
+            </Swiper>
+          </motion.div>}
+
+          <motion.section variants={itemVariants} className="my-12 grid gap-8 border-b border-border-warm pb-12 dark:border-white/15 sm:my-16 sm:pb-16 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+            <div><p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-gold-text dark:text-gold">Project snapshot</p><h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">The brief, at a glance.</h2></div>
+            <div className="grid gap-px overflow-hidden rounded-[20px] border border-border-warm bg-border-warm dark:border-white/15 dark:bg-white/15 sm:grid-cols-2">
+              {[
+                { label: "Client", value: project.clientName },
+                { label: "Location", value: project.place, icon: MapPin },
+                { label: "Timeline", value: project.timeDuration, icon: CalendarDays },
+                { label: "Investment", value: project.cost ? `₹${new Intl.NumberFormat("en-IN").format(project.cost)}` : "" },
+                { label: "Pages", value: project.numberOfPages ? `${project.numberOfPages} pages` : "" },
+                { label: "Deployment", value: project.deployment },
+              ].filter((item) => item.value).map((item) => {
+                const DetailIcon = item.icon;
+                return <div key={item.label} className="bg-white p-5 dark:bg-black sm:p-6"><div className="mb-4 flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-[0.16em] text-[#000000]/65 dark:text-text-on-dark/70">{item.label}</span>{DetailIcon && <DetailIcon size={16} className="text-gold-text dark:text-gold" />}</div><p className="text-sm font-semibold leading-relaxed sm:text-base">{item.value}</p></div>;
+              })}
+            </div>
+          </motion.section>
+
+          {project.specialFeature && <motion.section variants={itemVariants} className="mb-12 grid gap-5 rounded-[24px] bg-dark p-6 text-text-on-dark dark:bg-ink sm:mb-16 sm:grid-cols-[180px_1fr] sm:items-start sm:p-9"><p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">Standout detail</p><p className="font-heading text-xl font-semibold leading-relaxed sm:text-2xl">{project.specialFeature}</p></motion.section>}
+
+          <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+            {project.features?.length > 0 && <motion.section variants={itemVariants}><p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-gold-text dark:text-gold">What it does</p><h2 className="mb-7 font-heading text-3xl font-bold tracking-tight sm:text-4xl">Key features</h2><ul className="divide-y divide-border-warm dark:divide-white/15">{project.features.map((feature, i) => <li key={i} className="flex items-start gap-4 py-4"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-pale-marigold text-dark"><Check size={14} strokeWidth={2.5} /></span><span className="pt-0.5 text-base leading-relaxed">{feature}</span></li>)}</ul></motion.section>}
+            {project.technologiesUsed?.length > 0 && <motion.section variants={itemVariants} className="lg:border-l lg:border-border-warm lg:pl-10 dark:lg:border-white/15"><p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-gold-text dark:text-gold">Built with</p><h2 className="mb-7 font-heading text-3xl font-bold tracking-tight sm:text-4xl">Technology</h2><div className="flex flex-wrap gap-2.5">{project.technologiesUsed.map((tech, i) => <span key={i} className="rounded-full border border-border-warm bg-white px-4 py-2.5 text-sm font-medium dark:border-white/15 dark:bg-ink">{tech}</span>)}</div></motion.section>}
           </div>
 
-          {/* Images Carousel - Improved Styling */}
-          {galleryImages.length > 0 && (
-            <motion.div variants={itemVariants} className="mb-12">
-              <Swiper
-                modules={[Navigation, Pagination, Autoplay]}
-                navigation
-                pagination={{ clickable: true }}
-                autoplay={{ delay: 4000, disableOnInteraction: false }}
-                loop
-                // Use a group class to enable group-hover effects for navigation
-                className="rounded-xl shadow-2xl overflow-hidden swiper-container-custom group"
-              >
-                {galleryImages.map((img: string, i: number) => (
-                  <SwiperSlide key={i}>
-                    <div className="relative w-full h-[400px] md:h-[550px] lg:h-[650px]">
-                      <ProjectGalleryImage
-                        src={img}
-                        alt={`${project.title} image ${i + 1}`}
-                      />
-                      {/* Add a subtle dark overlay to help navigation/pagination stand out */}
-                      <div className="absolute inset-0 bg-black opacity-10"></div>
-                    </div>
-                  </SwiperSlide>
-                ))}
-              </Swiper>
-            </motion.div>
-          )}
-
-          {/* Description */}
-          {project.description && (
-            <motion.p
-              variants={itemVariants}
-              className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed mb-12 border-l-4 border-gold pl-4 py-2 italic"
-            >
-              {project.description}
-            </motion.p>
-          )}
-
-          {/* Details & Info Section */}
-          <motion.div variants={containerVariants} className="mb-12">
-            <h2 className="text-2xl font-bold mb-4 text-gray-800 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-2">
-              Project Overview
-            </h2>
-            <motion.div
-              variants={itemVariants}
-              className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 text-gray-700 dark:text-gray-300"
-            >
-              {project.clientName && (
-                <p>
-                  <b>Client:</b> {project.clientName}
-                </p>
-              )}
-              {project.place && (
-                <p>
-                  <b>Place:</b> {project.place}
-                </p>
-              )}
-              {project.timeDuration && (
-                <p>
-                  <b>Duration:</b> {project.timeDuration}
-                </p>
-              )}
-              {project.cost && (
-                <p>
-                  <b>Cost:</b> Rs. {project.cost}
-                </p>
-              )}
-              {project.numberOfPages && (
-                <p>
-                  <b>Pages:</b> {project.numberOfPages}
-                </p>
-              )}
-              {project.specialFeature && (
-                <p>
-                  <b>Special Feature:</b> {project.specialFeature}
-                </p>
-              )}
-            </motion.div>
-          </motion.div>
-
-          {/* Technologies */}
-          {project.technologiesUsed?.length > 0 && (
-            <motion.div variants={containerVariants} className="mb-12">
-              <h3 className="text-2xl font-bold mb-4 text-gray-800 dark:text-white">
-                Core Technologies
-              </h3>
-              <motion.ul variants={itemVariants} className="flex flex-wrap gap-3">
-                {project.technologiesUsed.map((tech: string, i: number) => (
-                  <li
-                    key={i}
-                    className="px-4 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm font-medium border border-gray-200 dark:border-gray-600 shadow-sm"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </motion.ul>
-            </motion.div>
-          )}
-
-          {/* Features */}
-          {project.features?.length > 0 && (
-            <motion.div variants={containerVariants} className="mb-12">
-              <h3 className="text-2xl font-bold mb-4 text-gray-800 dark:text-white">
-                Key Features
-              </h3>
-              <motion.ul
-                variants={itemVariants}
-                className="list-none pl-0 space-y-3"
-              >
-                {project.features.map((f: string, i: number) => (
-                  <li
-                    key={i}
-                    className="flex items-start text-gray-700 dark:text-gray-300"
-                  >
-                    <span className="text-gold mr-3 mt-1 text-lg">
-                      &bull;
-                    </span>
-                    {f}
-                  </li>
-                ))}
-              </motion.ul>
-            </motion.div>
-          )}
-
-          {/* Links */}
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-wrap gap-4 pt-4 border-t border-gray-200 dark:border-gray-700"
-          >
-            {project.github && (
-              <Link
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-6 py-3 bg-gray-800 text-white rounded-lg font-medium transition duration-300 hover:bg-yellow-500 hover:text-gray-900 shadow-md"
-              >
-                <span className="truncate">View Code on GitHub</span>{" "}
-                <ExternalLink size={18} />
-              </Link>
-            )}
-
-            {project.live && (
-              <Link
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-6 py-3 border border-yellow-500 text-yellow-500 rounded-lg font-medium transition duration-300 hover:bg-yellow-500 hover:text-gray-900 shadow-md"
-              >
-                <span className="truncate">Live Demo</span>{" "}
-                <ExternalLink size={18} />
-              </Link>
-            )}
-
-            {project.deployment && (
-              <Link
-                href={project.deployment}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg font-medium transition duration-300 hover:bg-gray-100 dark:hover:bg-gray-700 shadow-sm"
-              >
-                <span className="truncate">Deployment Details</span>{" "}
-                <ExternalLink size={18} />
-              </Link>
-            )}
+          <motion.div variants={itemVariants} className="mt-14 flex flex-col gap-5 border-t border-border-warm pt-7 dark:border-white/15 sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
+            <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-text dark:text-gold">Have a similar challenge?</p><p className="mt-2 font-heading text-xl font-bold">Let’s make the next one yours.</p></div>
+            <Link href="/quote" className="inline-flex w-fit items-center gap-3 rounded-full bg-dark px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-ink dark:bg-gold dark:text-dark dark:hover:bg-pale-marigold">Start a project <ArrowRight size={16} /></Link>
           </motion.div>
         </div>
-      </motion.section>
+      </motion.main>
 
       <BottomCTA />
     </>
