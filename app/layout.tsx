@@ -109,17 +109,18 @@ export default function RootLayout({
     "@type": "Organization",
     name: "Maldonite",
     url: "https://www.maldonite.com",
-    logo: "https://www.maldonite.com/images/logo.png",
-    sameAs: [
-      "https://twitter.com/maldoniteHQ",
-      "https://www.linkedin.com/company/maldonite",
-    ],
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "+1-555-555-5555",
-      contactType: "customer service",
-      areaServed: "US",
-      availableLanguage: "en",
+    logo: "https://www.maldonite.com/ignot-logo.png",
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Maldonite",
+    url: "https://www.maldonite.com",
+    publisher: {
+      "@type": "Organization",
+      name: "Maldonite",
+      url: "https://www.maldonite.com",
     },
   };
 
@@ -137,6 +138,11 @@ export default function RootLayout({
               id="organization-schema"
               type="application/ld+json"
               dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+            />
+            <Script
+              id="website-schema"
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
             />
             <BreadcrumbSchema />
             <Navbar />

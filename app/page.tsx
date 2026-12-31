@@ -9,22 +9,48 @@ import HomeTestimonials from "@/components/home/HomeTestimonials";
 import HomeFAQ from "@/components/home/HomeFAQ";
 
 export const metadata: Metadata = {
-  title: "Maldonite | Web Apps, SaaS & AI Product Development",
+  title: {
+    absolute: "Maldonite | Software, Web Apps & SaaS Development",
+  },
   description:
-    "Maldonite is a full-stack development agency specializing in Next.js, MERN, AI integration, UI/UX design, and SaaS development. Build high-performing, modern projects with a team that treats your vision like gold-accent.",
+    "Maldonite designs and builds websites, web apps, SaaS products, and AI-powered software for ambitious teams—from product strategy and UX through launch.",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Maldonite | Web Apps, SaaS & AI Product Development",
+    title: "Maldonite | Software, Web Apps & SaaS Development",
     description:
-      "Maldonite is a full-stack development agency specializing in Next.js, MERN, AI integration, UI/UX design, and SaaS development.",
-    url: "https://www.maldonite.com",
+      "Websites, web apps, SaaS products, and AI-powered software—designed and built with Maldonite, from product strategy through launch.",
+    url: "/",
+    siteName: "Maldonite",
+    locale: "en_US",
+    type: "website",
     images: [
       {
-        url: "https://www.maldonite.com/images/og-image.jpg",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Maldonite - Full-Stack Development Agency",
+        alt: "Maldonite — shaping digital products, web apps, and software",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Maldonite | Software, Web Apps & SaaS Development",
+    description:
+      "Websites, web apps, SaaS products, and AI-powered software—designed and built with Maldonite, from product strategy through launch.",
+    images: ["/opengraph-image"],
   },
 };
 
