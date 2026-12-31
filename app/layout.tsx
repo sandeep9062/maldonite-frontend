@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import Navbar from "@/components/Navbar";
@@ -10,18 +10,18 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
 
-// Heading font — Space Grotesk (weights 500, 700)
-const spaceGrotesk = Space_Grotesk({
+// Heading font — Bricolage Grotesque (bold)
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["500", "700"],
+  weight: ["700"],
   variable: "--font-heading",
   display: "swap",
 });
 
-// Body font — Inter (weights 400, 500, 600)
-const inter = Inter({
+// Body font — Figtree
+const figtree = Figtree({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-body",
   display: "swap",
 });
@@ -124,7 +124,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${figtree.variable}`}>
       <head>
         {/* Preconnect to critical origins for faster resource loading */}
         <link rel="preconnect" href="https://res.cloudinary.com" />

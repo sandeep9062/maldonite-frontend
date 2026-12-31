@@ -118,7 +118,7 @@ function AnimatedCounter({ value, label }: { value: string; label: string }) {
       <div className="text-3xl sm:text-4xl md:text-5xl font-[var(--font-heading)] font-extrabold golden-shine mb-1">
         {value}
       </div>
-      <div className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wider">
+      <div className="text-xs sm:text-sm text-muted-warm dark:text-text-on-dark font-medium uppercase tracking-wider">
         {label}
       </div>
     </div>
@@ -455,76 +455,29 @@ export default function CareersPageClient() {
       : jobs.filter((job) => job.department === activeTab);
 
   return (
-    <main className="min-h-screen text-gray-800 dark:text-gray-100 bg-white dark:bg-darkbg1 transition-colors duration-300 overflow-hidden">
-      {/* ═══════════════════════════════════════════════════════════
-          HERO SECTION — Immersive gradient mesh with floating orbs
-      ═══════════════════════════════════════════════════════════ */}
-      <section className="relative text-center pt-28 sm:pt-36 pb-16 sm:pb-20 md:pb-28 px-4 overflow-hidden">
-        {/* Background Gradient Mesh */}
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-gradient-to-br from-white via-gray-50 to-gray-100 dark:from-navy dark:via-navy dark:to-navy" />
-          {/* Floating Orb 1 */}
-          <div className="absolute top-20 left-[10%] w-64 h-64 rounded-full bg-gold/5 dark:bg-gold/10 blur-3xl" />
-          {/* Floating Orb 2 */}
-          <div className="absolute bottom-10 right-[10%] w-80 h-80 rounded-full bg-purple-500/5 dark:bg-purple-500/10 blur-3xl" />
-          {/* Floating Orb 3 */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-accent-blue/5 dark:bg-accent-blue/8 blur-3xl" />
-          {/* Grid Pattern Overlay */}
-          <div
-            className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
-            style={{
-              backgroundImage: `radial-gradient(circle, currentColor 1px, transparent 1px)`,
-              backgroundSize: "32px 32px",
-            }}
-          />
-        </div>
-
-        <div className="max-w-4xl mx-auto relative">
-          {/* Badge */}
-          <div>
-            <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wider uppercase px-4 sm:px-5 py-2 bg-gold/10 text-gold-text dark:text-gold rounded-full border border-gold/20 backdrop-blur-sm mb-6 sm:mb-8 shadow-lg shadow-gold/5">
-              <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
-              We're Hiring
-            </span>
-          </div>
-
-          {/* Headline */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-navy dark:text-white mb-5 sm:mb-6 md:mb-8 leading-[1.1] tracking-tight">
-            Code the Future.
-            <br />
-            <span className="golden-shine">Build the Extraordinary.</span>
-          </h1>
-
-          {/* Subheadline */}
-          <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl mx-auto mb-8 sm:mb-10">
-            We don't do cookie-cutter websites or boilerplate templates. We
-            architect, build, and scale{" "}
-            <span className="text-navy dark:text-white font-semibold">
-              high-performance custom engines
-            </span>{" "}
-            and{" "}
-            <span className="text-navy dark:text-white font-semibold">
-              intelligent AI systems
-            </span>
-            .
+    <main className="career-page min-h-screen text-dark dark:text-text-on-dark bg-white dark:bg-black transition-colors duration-300 overflow-hidden">
+      <section className="border-b border-border-warm bg-cream dark:border-white/15 dark:bg-black px-4 pt-32 pb-14 sm:pt-40 sm:pb-20">
+        <div className="mx-auto max-w-7xl">
+          <p className="mb-7 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-warm dark:text-text-on-dark">
+            <span className="h-px w-8 bg-marigold" /> Maldonite <span className="text-marigold">/</span> Careers
           </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-            <a
-              href="#openings"
-              className="group relative inline-flex items-center gap-2 px-7 py-3.5 bg-gold text-white font-semibold rounded-xl shadow-lg shadow-gold/25 hover:shadow-xl hover:shadow-gold/30 hover:bg-gold/90 transition-all duration-300 text-sm sm:text-base"
-            >
-              View Open Positions
-              <FaArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-            </a>
-            <a
-              href="#apply"
-              className="inline-flex items-center gap-2 px-7 py-3.5 border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold rounded-xl hover:border-gold/50 hover:text-gold dark:hover:text-gold transition-all duration-300 text-sm sm:text-base backdrop-blur-sm"
-            >
-              Apply Now
-              <FaPaperPlane className="w-4 h-4" />
-            </a>
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+            <h1 className="max-w-4xl font-heading text-5xl font-bold leading-[0.98] tracking-[-0.05em] text-dark dark:text-text-on-dark sm:text-7xl lg:text-[6rem]">
+              Build what <span className="text-marigold">comes next.</span>
+            </h1>
+            <div className="max-w-md lg:justify-self-end">
+              <p className="text-lg leading-relaxed text-muted-warm dark:text-text-on-dark">
+                Do meaningful work with a team that values skill, initiative, and outcomes over credentials.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a href="#openings" className="inline-flex items-center gap-2 rounded-full bg-marigold px-6 py-3 text-sm font-semibold text-dark transition-colors hover:bg-marigold/90">
+                  View open positions <FaArrowRight className="h-4 w-4" />
+                </a>
+                <a href="#apply" className="inline-flex items-center gap-2 rounded-full border border-border-warm px-6 py-3 text-sm font-semibold text-dark transition-colors hover:bg-white dark:border-white/15 dark:text-text-on-dark dark:hover:bg-white/10">
+                  Apply now <FaPaperPlane className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -534,7 +487,7 @@ export default function CareersPageClient() {
       ═══════════════════════════════════════════════════════════ */}
       <section className="relative -mt-2 sm:mt-0 z-10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="bg-white dark:bg-darkbg2 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl shadow-black/5 dark:shadow-black/20 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+          <div className="bg-white dark:bg-dark border border-border-warm dark:border-white/15 rounded-2xl  p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
             {stats.map((stat, i) => (
               <AnimatedCounter key={i} value={stat.number} label={stat.label} />
             ))}
@@ -547,13 +500,13 @@ export default function CareersPageClient() {
       ═══════════════════════════════════════════════════════════ */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24">
         <div className="text-center mb-12 sm:mb-16">
-          <span className="inline-block text-xs sm:text-sm font-semibold tracking-wider uppercase text-gold-text dark:text-gold mb-3 sm:mb-4">
+          <span className="inline-block text-xs sm:text-sm font-semibold tracking-wider uppercase text-marigold mb-3 sm:mb-4">
             Our DNA
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-navy dark:text-white mb-3 sm:mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-dark dark:text-text-on-dark mb-3 sm:mb-4">
             Why Work at Maldonite?
           </h2>
-          <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
+          <p className="text-sm sm:text-base text-muted-warm dark:text-text-on-dark max-w-xl mx-auto">
             We're building something different — here's what defines us.
           </p>
         </div>
@@ -566,22 +519,22 @@ export default function CareersPageClient() {
                 <div
                   className={`absolute -inset-0.5 bg-gradient-to-r ${card.accent} rounded-2xl opacity-0 group-hover:opacity-100 blur-sm transition-opacity duration-500`}
                 />
-                <div className="relative h-full bg-white dark:bg-darkbg2 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 sm:p-7 md:p-8 transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-1">
+                <div className="relative h-full bg-white dark:bg-dark border border-border-warm dark:border-white/15 rounded-2xl p-6 sm:p-7 md:p-8 transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-1">
                   {/* Icon + Number */}
                   <div className="flex items-center justify-between mb-5 sm:mb-6">
-                    <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br from-gold/10 to-gold/5 text-gold group-hover:scale-110 transition-transform duration-300 shadow-inner">
+                    <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-pill bg-gradient-to-br from-gold/10 to-gold/5 text-gold group-hover:scale-110 transition-transform duration-300 shadow-inner">
                       <card.icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
-                    <span className="text-3xl sm:text-4xl font-black text-gray-100 dark:text-gray-800 select-none">
+                    <span className="text-3xl sm:text-4xl font-black text-border-warm dark:text-white/15 select-none">
                       {card.number}
                     </span>
                   </div>
 
                   {/* Content */}
-                  <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white mb-2 sm:mb-3">
+                  <h3 className="text-lg sm:text-xl font-bold text-dark dark:text-text-on-dark mb-2 sm:mb-3">
                     {card.title}
                   </h3>
-                  <p className="text-sm sm:text-[0.9rem] text-gray-600 dark:text-gray-400 leading-relaxed">
+                  <p className="text-sm sm:text-[0.9rem] text-muted-warm dark:text-text-on-dark leading-relaxed">
                     {card.description}
                   </p>
                 </div>
@@ -598,13 +551,13 @@ export default function CareersPageClient() {
       ═══════════════════════════════════════════════════════════ */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24">
         <div className="text-center mb-12 sm:mb-16">
-          <span className="inline-block text-xs sm:text-sm font-semibold tracking-wider uppercase text-gold-text dark:text-gold mb-3 sm:mb-4">
+          <span className="inline-block text-xs sm:text-sm font-semibold tracking-wider uppercase text-marigold mb-3 sm:mb-4">
             Perks & Benefits
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-navy dark:text-white mb-3 sm:mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-dark dark:text-text-on-dark mb-3 sm:mb-4">
             What You Get
           </h2>
-          <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
+          <p className="text-sm sm:text-base text-muted-warm dark:text-text-on-dark max-w-xl mx-auto">
             Beyond just a paycheck — here's how we invest in you.
           </p>
         </div>
@@ -613,17 +566,17 @@ export default function CareersPageClient() {
           {benefits.map((benefit, index) => (
             <div
               key={index}
-              className="group relative p-5 sm:p-6 rounded-xl sm:rounded-2xl bg-gray-50 dark:bg-darkbg2 border border-gray-100 dark:border-gray-700/50 hover:border-gold/30 dark:hover:border-gold/30 hover:bg-white dark:hover:bg-darkbg2 transition-all duration-300 hover:shadow-lg hover:shadow-gold/5 hover:-translate-y-0.5"
+              className="group relative p-5 sm:p-6 rounded-pill sm:rounded-2xl bg-cream dark:bg-dark border border-gray-100 dark:border-gray-700/50 hover:border-gold/30 dark:hover:border-gold/30 hover:bg-white dark:hover:bg-darkbg2 transition-all duration-300 hover:shadow-lg hover:shadow-gold/5 hover:-translate-y-0.5"
             >
               <div className="flex items-start gap-4">
-                <div className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-gold/10 text-gold shrink-0 group-hover:scale-110 transition-transform duration-300">
+                <div className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-pale-marigold text-dark shrink-0 group-hover:scale-110 transition-transform duration-300">
                   <benefit.icon className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm sm:text-base font-bold text-navy dark:text-white mb-1">
+                  <h3 className="text-sm sm:text-base font-bold text-dark dark:text-text-on-dark mb-1">
                     {benefit.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-muted-warm dark:text-text-on-dark leading-relaxed">
                     {benefit.description}
                   </p>
                 </div>
@@ -645,27 +598,27 @@ export default function CareersPageClient() {
         {/* Section Header & Filters */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6 mb-10 sm:mb-12">
           <div>
-            <span className="inline-block text-xs sm:text-sm font-semibold tracking-wider uppercase text-gold-text dark:text-gold mb-2 sm:mb-3">
+            <span className="inline-block text-xs sm:text-sm font-semibold tracking-wider uppercase text-marigold mb-2 sm:mb-3">
               Join the Team
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-navy dark:text-white">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-dark dark:text-text-on-dark">
               Current Openings
             </h2>
-            <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 mt-1 sm:mt-2">
+            <p className="text-sm sm:text-base text-muted-warm dark:text-text-on-dark mt-1 sm:mt-2">
               Find your perfect role and grow with us
             </p>
           </div>
 
           {/* Department Filter Tabs */}
-          <div className="flex space-x-1 bg-gray-100 dark:bg-darkbg2 p-1 rounded-xl border border-gray-200 dark:border-gray-700">
+          <div className="flex space-x-1 bg-cream dark:bg-black p-1 rounded-pill border border-border-warm dark:border-white/15">
             {(["All", "Business & Ops", "Engineering"] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={`relative px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium rounded-lg transition-all duration-300 ${
                   activeTab === tab
-                    ? "bg-gold text-white shadow-md shadow-gold/20"
-                    : "text-gray-500 dark:text-gray-400 hover:text-navy dark:hover:text-white"
+                    ? "bg-marigold text-dark shadow-md shadow-gold/20"
+                    : "text-muted-warm dark:text-text-on-dark hover:text-navy dark:hover:text-white"
                 }`}
               >
                 {tab}
@@ -681,7 +634,7 @@ export default function CareersPageClient() {
               const isExpanded = expandedJob === job.id;
               return (
                 <div key={job.id}>
-                  <div className="group relative bg-white dark:bg-darkbg2 border border-gray-200 dark:border-gray-700 hover:border-gold/50 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-gold/5 transition-all duration-400">
+                  <div className="group relative bg-white dark:bg-dark border border-border-warm dark:border-white/15 hover:border-gold/50 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm  transition-all duration-400">
                     {/* Gold accent line at top */}
                     <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold/0 via-gold to-gold/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
@@ -693,8 +646,8 @@ export default function CareersPageClient() {
                             <span
                               className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-lg border ${
                                 job.department === "Engineering"
-                                  ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-400"
-                                  : "bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800/50 text-sky-700 dark:text-sky-400"
+                                  ? "bg-cream dark:bg-black border-border-warm dark:border-white/15 text-dark dark:text-text-on-dark"
+                                  : "bg-cream dark:bg-black border-border-warm dark:border-white/15 text-dark dark:text-text-on-dark"
                               }`}
                             >
                               {job.department === "Engineering" ? (
@@ -704,22 +657,22 @@ export default function CareersPageClient() {
                               )}
                               {job.department}
                             </span>
-                            <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-lg bg-gold/10 text-gold border border-gold/20">
+                            <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-lg bg-pale-marigold text-dark border border-border-warm">
                               <FaStar className="w-3 h-3" />
                               Featured
                             </span>
                           </div>
-                          <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-navy dark:text-white group-hover:text-gold transition-colors duration-300">
+                          <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-dark dark:text-text-on-dark group-hover:text-gold transition-colors duration-300">
                             {job.title}
                           </h3>
                         </div>
 
-                        <div className="flex flex-wrap gap-2 text-xs sm:text-sm text-gray-500 dark:text-gray-400 shrink-0">
-                          <span className="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800/80 px-3 py-1.5 rounded-lg font-medium">
+                        <div className="flex flex-wrap gap-2 text-xs sm:text-sm text-muted-warm dark:text-text-on-dark shrink-0">
+                          <span className="flex items-center gap-1.5 bg-cream dark:bg-black px-3 py-1.5 rounded-lg font-medium">
                             <FaClock className="w-3 h-3 text-gold" />
                             {job.type}
                           </span>
-                          <span className="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800/80 px-3 py-1.5 rounded-lg font-medium">
+                          <span className="flex items-center gap-1.5 bg-cream dark:bg-black px-3 py-1.5 rounded-lg font-medium">
                             <FaMapMarkerAlt className="w-3 h-3 text-gold" />
                             {job.location}
                           </span>
@@ -727,7 +680,7 @@ export default function CareersPageClient() {
                       </div>
 
                       {/* Description */}
-                      <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed mb-5 sm:mb-6">
+                      <p className="text-sm sm:text-base text-muted-warm dark:text-text-on-dark leading-relaxed mb-5 sm:mb-6">
                         {job.description}
                       </p>
 
@@ -736,7 +689,7 @@ export default function CareersPageClient() {
                         {job.highlights.map((highlight, i) => (
                           <span
                             key={i}
-                            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-gold/80 dark:text-gold/70 bg-gold/5 dark:bg-gold/10 px-3 py-1.5 rounded-lg border border-gold/10"
+                            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-dark dark:text-text-on-dark bg-cream dark:bg-black px-3 py-1.5 rounded-pill border border-border-warm dark:border-white/15"
                           >
                             <FaCheckCircle className="w-3 h-3" />
                             {highlight}
@@ -745,14 +698,14 @@ export default function CareersPageClient() {
                       </div>
 
                       {/* Requirements — Expandable */}
-                      <div className="border-t border-gray-100 dark:border-gray-700/60 pt-4 sm:pt-5">
+                      <div className="border-t border-border-warm dark:border-white/15 pt-4 sm:pt-5">
                         <button
                           onClick={() =>
                             setExpandedJob(isExpanded ? null : job.id)
                           }
                           className="flex items-center justify-between w-full mb-3 sm:mb-4 group/btn"
                         >
-                          <h4 className="text-xs sm:text-sm font-semibold text-navy dark:text-gray-200 uppercase tracking-wider">
+                          <h4 className="text-xs sm:text-sm font-semibold text-navy dark:text-muted-warm uppercase tracking-wider">
                             Requirements & Skills
                           </h4>
                           <div className="flex items-center gap-1.5 text-xs text-gold font-medium">
@@ -771,7 +724,7 @@ export default function CareersPageClient() {
                               {job.requirements.map((req, i) => (
                                 <li
                                   key={i}
-                                  className="flex gap-2.5 items-start text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/50 rounded-xl p-3"
+                                  className="flex gap-2.5 items-start text-sm text-muted-warm dark:text-text-on-dark bg-cream dark:bg-gray-800/50 rounded-pill p-3"
                                 >
                                   <FaCheckCircle className="text-gold w-4 h-4 mt-0.5 shrink-0" />
                                   <span className="leading-relaxed">{req}</span>
@@ -782,19 +735,19 @@ export default function CareersPageClient() {
                         )}
 
                         {/* Always visible apply button */}
-                        <div className="flex items-center gap-3 pt-3 sm:pt-4 border-t border-gray-100 dark:border-gray-700/40">
+                        <div className="flex items-center gap-3 pt-3 sm:pt-4 border-t border-border-warm dark:border-white/15">
                           <a
                             href={`https://wa.me/919034009062?text=Hi%20Maldonite%2C%20I%20would%20like%20to%20apply%20for%20${encodeURIComponent(job.title)}.%20Here%20is%20my%20profile%3A%0AName%3A%0ALinkedIn%3A%0AGitHub%3A`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-gold text-white text-sm font-semibold rounded-xl shadow-md shadow-gold/20 hover:shadow-lg hover:shadow-gold/30 hover:bg-gold/90 transition-all duration-300"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-marigold text-dark text-sm font-semibold rounded-pill shadow-md shadow-gold/20 hover:shadow-lg hover:shadow-gold/30 hover:bg-gold/90 transition-all duration-300"
                           >
                             Apply via WhatsApp
                             <FaPaperPlane className="w-3.5 h-3.5" />
                           </a>
                           <a
                             href={`mailto:maldonitesolutions@gmail.com?subject=Application for ${encodeURIComponent(job.title)}`}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-600 dark:text-gray-400 rounded-xl hover:border-gold/50 hover:text-gold transition-all duration-300"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 border border-border-warm dark:border-white/15 text-sm font-medium text-muted-warm dark:text-text-on-dark rounded-pill hover:border-gold/50 hover:text-gold transition-all duration-300"
                           >
                             Apply via Email
                           </a>
@@ -806,12 +759,12 @@ export default function CareersPageClient() {
               );
             })
           ) : (
-            <div className="text-center py-16 sm:py-20 bg-gray-50 dark:bg-darkbg2 rounded-2xl sm:rounded-3xl border border-dashed border-gray-300 dark:border-gray-700">
-              <FaBriefcase className="w-12 h-12 sm:w-14 sm:h-14 text-gray-300 dark:text-gray-600 mx-auto mb-4 sm:mb-5" />
-              <p className="text-base sm:text-lg font-semibold text-gray-500 dark:text-gray-400 mb-1 sm:mb-2">
+            <div className="text-center py-16 sm:py-20 bg-cream dark:bg-dark rounded-2xl sm:rounded-3xl border border-dashed border-border-warm dark:border-white/15">
+              <FaBriefcase className="w-12 h-12 sm:w-14 sm:h-14 text-muted-warm dark:text-text-on-dark mx-auto mb-4 sm:mb-5" />
+              <p className="text-base sm:text-lg font-semibold text-muted-warm dark:text-text-on-dark mb-1 sm:mb-2">
                 No positions open in this department right now.
               </p>
-              <p className="text-sm text-gray-400 dark:text-gray-500">
+              <p className="text-sm text-muted-warm dark:text-text-on-dark">
                 Check back soon or send us your profile anyway!
               </p>
             </div>
@@ -837,17 +790,17 @@ export default function CareersPageClient() {
         <div className="max-w-5xl mx-auto">
           {/* Top Copy */}
           <div className="text-center mb-10 sm:mb-14">
-            <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gold/10 mb-5 sm:mb-6 shadow-lg shadow-gold/10">
+            <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gold/10 mb-5 sm:mb-6 ">
               <FaLightbulb className="w-6 h-6 sm:w-7 sm:h-7 text-gold" />
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-navy dark:text-white mb-3 sm:mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-dark dark:text-text-on-dark mb-3 sm:mb-4">
               Ready to Build With Us?
             </h2>
-            <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-400 mb-2 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base md:text-lg text-muted-warm dark:text-text-on-dark mb-2 max-w-2xl mx-auto leading-relaxed">
               We don't prioritize legacy degrees. We value raw competence, deep
               focus, and fast execution.
             </p>
-            <p className="text-sm sm:text-base text-gray-500 dark:text-gray-500">
+            <p className="text-sm sm:text-base text-muted-warm dark:text-muted-warm">
               Drop your profile and let's create something functional.
             </p>
           </div>
@@ -860,23 +813,23 @@ export default function CareersPageClient() {
                 href="https://wa.me/919034009062?text=Hi%20Maldonite%2C%20I%20would%20like%20to%20apply%20for%20a%20position.%20Here%20is%20my%20profile%3A%0AName%3A%0ALinkedIn%3A%0AGitHub%3A%0APortfolio%3A"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative block h-full p-6 sm:p-7 bg-white dark:bg-darkbg2 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gold/50 shadow-sm hover:shadow-xl hover:shadow-gold/5 transition-all duration-300 hover:-translate-y-1"
+                className="group relative block h-full p-6 sm:p-7 bg-white dark:bg-dark border border-border-warm dark:border-white/15 rounded-2xl hover:border-gold/50 shadow-sm  transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-green-400 to-emerald-500 rounded-t-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-green-50 dark:bg-green-950/40 text-green-600 group-hover:scale-110 transition-transform duration-300">
+                  <div className="flex items-center justify-center w-12 h-12 rounded-pill bg-cream dark:bg-black text-marigold group-hover:scale-110 transition-transform duration-300">
                     <span className="text-2xl">💬</span>
                   </div>
                   <div>
-                    <h3 className="text-base sm:text-lg font-bold text-navy dark:text-white">
+                    <h3 className="text-base sm:text-lg font-bold text-dark dark:text-text-on-dark">
                       WhatsApp CV
                     </h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-muted-warm dark:text-text-on-dark">
                       +91 9034009062
                     </p>
                   </div>
                 </div>
-                <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                <p className="text-xs sm:text-sm text-muted-warm dark:text-text-on-dark leading-relaxed">
                   Send your profile directly. We respond within 24 hours on
                   working days.
                 </p>
@@ -891,23 +844,23 @@ export default function CareersPageClient() {
             <div>
               <a
                 href="mailto:maldonitesolutions@gmail.com"
-                className="group relative block h-full p-6 sm:p-7 bg-white dark:bg-darkbg2 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gold/50 shadow-sm hover:shadow-xl hover:shadow-gold/5 transition-all duration-300 hover:-translate-y-1"
+                className="group relative block h-full p-6 sm:p-7 bg-white dark:bg-dark border border-border-warm dark:border-white/15 rounded-2xl hover:border-gold/50 shadow-sm  transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-t-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 group-hover:scale-110 transition-transform duration-300">
+                  <div className="flex items-center justify-center w-12 h-12 rounded-pill bg-cream dark:bg-black text-marigold group-hover:scale-110 transition-transform duration-300">
                     <span className="text-2xl">✉️</span>
                   </div>
                   <div>
-                    <h3 className="text-base sm:text-lg font-bold text-navy dark:text-white">
+                    <h3 className="text-base sm:text-lg font-bold text-dark dark:text-text-on-dark">
                       Email Application
                     </h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-muted-warm dark:text-text-on-dark">
                       maldonitesolutions@gmail.com
                     </p>
                   </div>
                 </div>
-                <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                <p className="text-xs sm:text-sm text-muted-warm dark:text-text-on-dark leading-relaxed">
                   Attach your resume and portfolio. We review every application
                   personally.
                 </p>
@@ -921,9 +874,9 @@ export default function CareersPageClient() {
 
           {/* Subject line hint */}
           <div className="text-center mt-6 sm:mt-8">
-            <p className="text-xs sm:text-sm text-gray-400 dark:text-gray-500">
+            <p className="text-xs sm:text-sm text-muted-warm dark:text-text-on-dark">
               Subject line format:{" "}
-              <code className="inline-block bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-lg text-gold font-semibold text-xs sm:text-sm">
+              <code className="inline-block bg-cream dark:bg-black px-3 py-1 rounded-lg text-gold font-semibold text-xs sm:text-sm">
                 Application for [Position Name]
               </code>
             </p>

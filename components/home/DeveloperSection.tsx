@@ -16,7 +16,6 @@ import {
   Award,
   Users,
   CheckCircle,
-  Sparkles,
 } from "lucide-react";
 import { getSiteSettingsAction } from "@/app/actions/siteSettings";
 

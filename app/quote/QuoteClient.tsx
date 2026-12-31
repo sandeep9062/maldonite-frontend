@@ -31,7 +31,6 @@ import {
   DollarSign,
   FileCode,
   ChevronRight,
-  Sparkles,
   X,
   AlertCircle,
   ArrowRight,
@@ -291,7 +290,7 @@ const QuoteFormContent = () => {
                       ? "var(--color-gold)"
                       : isActive
                         ? "var(--color-gold)"
-                        : "rgb(55, 65, 81)",
+                        : "var(--color-border-warm)",
                     color: "var(--color-white)",
                   }}
                 >
@@ -313,7 +312,7 @@ const QuoteFormContent = () => {
               </div>
               {idx < STEPS.length - 1 && (
                 <div className="flex-1 h-0.5 mx-4 relative mt-[-1.5rem]">
-                  <div className="absolute inset-0 bg-gray-700 rounded" />
+                  <div className="absolute inset-0 rounded bg-border-warm dark:bg-white/15" />
                   <div
                     className={`absolute inset-0 bg-gold rounded transition-all duration-500 ${
                       isCompleted ? "w-full" : "w-0"
@@ -634,7 +633,7 @@ const QuoteFormContent = () => {
             {/* Summary card */}
             <div className="bg-gray-50 dark:bg-gray-800/40 rounded-2xl p-6 space-y-4">
               <h3 className="font-semibold text-lg flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-gold" />
+                <FileText className="w-5 h-5 text-gold" />
                 Review Your Request
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
@@ -730,34 +729,31 @@ const QuoteFormContent = () => {
   };
 
   return (
-    <div className="bg-white dark:bg-navy text-black dark:text-white min-h-screen transition-colors duration-300 relative overflow-hidden">
-      {/* ── Background decorative elements ── */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-gold/5 rounded-full blur-3xl" />
-        <div className="absolute top-40 right-10 w-96 h-96 bg-gold/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 left-1/3 w-80 h-80 bg-yellow-500/5 rounded-full blur-3xl" />
-      </div>
-
-      <div className="container mx-auto px-4 pb-8 relative z-10">
-        {/* ── Hero Section ── */}
-        <div className="text-center pt-28 sm:pt-36 mb-10">
-          <h1 className="text-4xl md:text-6xl font-bold mb-4 leading-tight">
-            Get Your <span className="text-gold">Custom Quote</span>
-          </h1>
-          <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-            Tell us about your project and we'll provide you with a detailed,
-            tailored quote within 24 hours.
+    <div className="quote-page bg-white dark:bg-black text-dark dark:text-text-on-dark min-h-screen transition-colors duration-300 relative">
+      <section className="border-b border-border-warm bg-cream dark:border-white/15 dark:bg-black px-4 pt-32 pb-12 sm:pt-40 sm:pb-16">
+        <div className="mx-auto max-w-7xl">
+          <p className="mb-7 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-warm dark:text-text-on-dark">
+            <span className="h-px w-8 bg-marigold" /> Maldonite <span className="text-marigold">/</span> Project inquiry
           </p>
+          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+            <h1 className="max-w-4xl font-heading text-5xl font-bold leading-[0.98] tracking-[-0.05em] text-dark dark:text-text-on-dark sm:text-7xl lg:text-[6rem]">
+              Let&rsquo;s scope your <span className="text-marigold">next move.</span>
+            </h1>
+            <p className="max-w-md text-lg leading-relaxed text-muted-warm dark:text-text-on-dark lg:justify-self-end">
+              Share a few details and we&rsquo;ll send a tailored quote within 24 hours. No commitment required.
+            </p>
+          </div>
         </div>
+      </section>
 
+      <div className="quote-content mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
         {/* ── Step Progress Indicator ── */}
         {renderStepIndicator()}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12 items-start">
           {/* ── Form Card ── */}
           <div className="lg:col-span-2">
-            <Card className="bg-white dark:bg-darkbg2 backdrop-blur-sm border-gray-200 dark:border-gray-700 shadow-xl shadow-black/5 dark:shadow-black/20 rounded-2xl overflow-hidden transition-all duration-300">
-              <div className="h-1.5 bg-gradient-to-r from-gold via-yellow-400 to-gold" />
+            <Card className="border border-border-warm bg-white dark:border-white/15 dark:bg-dark rounded-[28px] overflow-hidden transition-colors duration-300">
               <CardHeader>
                 <CardTitle className="text-2xl flex items-center gap-2">
                   {currentStep === 0 && "Contact Information"}
@@ -786,11 +782,10 @@ const QuoteFormContent = () => {
           {/* ── Sidebar ── */}
           <div className="space-y-6">
             {/* What You Get */}
-            <Card className="dark:bg-darkbg2 backdrop-blur-sm border-gray-200 dark:border-gray-700 shadow-lg rounded-2xl overflow-hidden group hover:shadow-xl transition-all duration-300">
-              <div className="h-1 bg-gradient-to-r from-gold via-yellow-400 to-gold" />
+            <Card className="border border-border-warm bg-white dark:border-white/15 dark:bg-dark rounded-[20px] overflow-hidden transition-colors duration-300">
               <CardHeader>
                 <CardTitle className="flex items-center text-lg">
-                  <Sparkles className="h-5 w-5 mr-2 text-gold" />
+                  <CheckCircle className="h-5 w-5 mr-2 text-gold" />
                   What You Get
                 </CardTitle>
               </CardHeader>
@@ -807,7 +802,7 @@ const QuoteFormContent = () => {
             </Card>
 
             {/* Quick Response */}
-            <Card className="relative dark:bg-darkbg2 backdrop-blur-sm border-gray-200 dark:border-gray-700 shadow-lg rounded-2xl overflow-hidden group hover:shadow-xl transition-all duration-300">
+            <Card className="relative border border-border-warm bg-white dark:border-white/15 dark:bg-dark rounded-[20px] overflow-hidden transition-colors duration-300">
               <div className="absolute inset-0 bg-gradient-to-br from-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <CardHeader>
                 <CardTitle className="flex items-center text-lg">

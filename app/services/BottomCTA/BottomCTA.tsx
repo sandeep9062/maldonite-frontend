@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const BottomCTA = () => {
   return (
-    <section className="bg-gold dark:bg-gold text-black py-16 sm:py-20">
+    <section className="bg-marigold text-dark py-16 sm:py-20">
       <div className="max-w-4xl mx-auto text-center px-4 sm:px-6">
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
@@ -19,7 +19,7 @@ const BottomCTA = () => {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="text-gray-800 text-sm sm:text-base md:text-lg mb-6 sm:mb-8"
+          className="text-dark text-sm sm:text-base md:text-lg mb-6 sm:mb-8"
         >
           Partner with Maldonite Solutions to bring your product to life with
           powerful, scalable web technology.
@@ -28,7 +28,7 @@ const BottomCTA = () => {
         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
           <Link
             href="/contact"
-            className="inline-block px-5 sm:px-6 py-2.5 sm:py-3 rounded bg-black text-white text-sm sm:text-base font-semibold hover:bg-gray-800 transition"
+            className="inline-block px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-black text-white text-sm sm:text-base font-semibold hover:bg-black/90 transition"
           >
             Get in Touch
           </Link>

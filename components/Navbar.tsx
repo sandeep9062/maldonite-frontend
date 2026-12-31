@@ -21,7 +21,6 @@ import {
   Workflow,
   Users,
   Newspaper,
-  Sparkles,
   Bot,
 } from "lucide-react";
 import {
@@ -207,7 +206,7 @@ export default function Navbar() {
     return Icon ? (
       <Icon size={15} className="text-gold-text dark:text-gold" />
     ) : (
-      <Sparkles size={15} className="text-gold-text dark:text-gold" />
+      <ArrowUpRight size={15} className="text-gold-text dark:text-gold" />
     );
   };
 
@@ -221,7 +220,7 @@ export default function Navbar() {
     }`;
 
   const panelClass =
-    "absolute top-full mt-3 overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-[0_30px_70px_-25px_rgba(13,19,33,0.4)] z-(--z-dropdown) dark:border-white/10 dark:bg-darkbg2";
+    "absolute top-full mt-3 overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-[0_30px_70px_-25px_rgba(13,19,33,0.4)] z-(--z-dropdown) dark:border-white/10 dark:bg-black";
 
   const panelMotion = {
     initial: { opacity: 0, y: -6, scale: 0.98 },
@@ -271,7 +270,7 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 w-full z-(--z-navbar)">
       {/* ── Utility bar (desktop, collapses on scroll) ──────────── */}
       <div
-        className={`hidden lg:block overflow-hidden bg-navy text-white transition-all duration-300 ${
+        className={`hidden lg:block overflow-hidden bg-black text-white transition-all duration-300 ${
           scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100"
         }`}
       >
@@ -326,7 +325,7 @@ export default function Navbar() {
         <div
           className={`mx-auto flex items-center justify-between transition-all duration-300 ${
             scrolled
-              ? "max-w-6xl h-16 rounded-2xl border border-navy/10 bg-white/80 px-4 sm:px-5 shadow-[0_16px_40px_-20px_rgba(13,19,33,0.35)] backdrop-blur-xl dark:border-white/10 dark:bg-navy/80"
+              ? "max-w-6xl h-16 rounded-2xl border border-navy/10 bg-white/80 px-4 sm:px-5 shadow-[0_16px_40px_-20px_rgba(13,19,33,0.35)] backdrop-blur-xl dark:border-white/10 dark:bg-black/90"
               : "max-w-7xl h-20 border border-transparent bg-transparent px-5 sm:px-8"
           }`}
         >
@@ -461,7 +460,7 @@ export default function Navbar() {
                           />
                           <div className="relative">
                             <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-gold">
-                              <Sparkles size={11} />
+                              <ArrowRight size={11} />
                               Free estimate
                             </span>
                             <p className="mt-4 text-lg font-semibold leading-snug">
@@ -599,7 +598,7 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 260, damping: 30 }}
-              className="lg:hidden fixed top-0 right-0 bottom-0 w-full max-w-sm flex flex-col bg-white dark:bg-navy shadow-2xl z-(--z-drawer)"
+              className="lg:hidden fixed top-0 right-0 bottom-0 w-full max-w-sm flex flex-col bg-white dark:bg-black shadow-2xl z-(--z-drawer)"
               aria-label="Mobile menu"
             >
               <div className="flex items-center justify-between px-5 h-16 border-b border-navy/10 dark:border-white/10">

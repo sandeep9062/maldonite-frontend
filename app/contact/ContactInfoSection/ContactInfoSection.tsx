@@ -19,14 +19,14 @@ const ContactInfoSection = ({ siteSettings }: { siteSettings: any }) => {
           Find Us on the Map
         </h1>
 
-        <p className="mb-6 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-gray-200 px-2">
+        <p className="mb-6 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-text-on-dark px-2">
           Scan the QR code or use the interactive map below to locate our
           office.
         </p>
 
         <div className="items-center">
           {/* Google Map */}
-          <div className="rounded-xl overflow-hidden shadow-lg border border-gray-300 dark:border-gray-700 h-[280px] sm:h-[400px] w-full">
+          <div className="rounded-xl overflow-hidden shadow-lg border border-border-warm dark:border-white/15 h-[280px] sm:h-[400px] w-full">
             <iframe
               title="Google Map"
               src={siteSettings?.googleMapImbededUrl}

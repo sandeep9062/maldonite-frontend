@@ -10,11 +10,11 @@ export default function BusinessStats({ siteSettings }: { siteSettings: any }) {
     : "#";
 
   return (
-    <section className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 py-12 sm:py-16 px-4 sm:px-6">
+    <section className="bg-white dark:bg-ink-black text-dark dark:text-text-on-dark py-12 sm:py-16 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
         {/* --- Main Heading --- */}
         <div className="text-center mb-8 sm:mb-12">
-          <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto px-2">
+          <p className="text-sm sm:text-base md:text-lg text-muted-warm dark:text-text-on-dark max-w-2xl mx-auto px-2">
             We're here to help! Choose the best way to contact us below.
           </p>
         </div>
@@ -23,7 +23,7 @@ export default function BusinessStats({ siteSettings }: { siteSettings: any }) {
           {/* --- Left Column --- */}
           <div className="lg:col-span-2 space-y-4 sm:space-y-6">
             {/* Card: Visit Our Studio */}
-            <Card className="bg-white dark:bg-gray-800 hover:border-gold border border-gray-200 dark:border-gray-700 p-3 sm:p-5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+            <Card className="bg-white dark:bg-black hover:border-marigold border border-border-warm dark:border-white/15 p-3 sm:p-5 transition-colors">
               <CardHeader className="p-0 mb-3 flex-row items-center gap-3 sm:gap-4">
                 <MapPin className="text-gold h-5 w-5 shrink-0" />
                 <CardTitle className="text-sm sm:text-lg md:text-xl font-semibold">
@@ -31,7 +31,7 @@ export default function BusinessStats({ siteSettings }: { siteSettings: any }) {
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-0">
-                <address className="not-italic text-xs sm:text-sm text-gray-600 dark:text-gray-400 break-words">
+                <address className="not-italic text-xs sm:text-sm text-muted-warm dark:text-text-on-dark break-words">
                   {siteSettings?.mainOffice}
                 </address>
                 <a
@@ -46,7 +46,7 @@ export default function BusinessStats({ siteSettings }: { siteSettings: any }) {
             </Card>
 
             {/* Card: Call Us */}
-            <Card className="bg-white dark:bg-gray-800 hover:border-gold border border-gray-200 dark:border-gray-700 p-3 sm:p-5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+            <Card className="bg-white dark:bg-black hover:border-marigold border border-border-warm dark:border-white/15 p-3 sm:p-5 transition-colors">
               <CardHeader className="p-0 mb-3 flex-row items-center gap-3 sm:gap-4">
                 <Phone className="text-gold h-5 w-5 shrink-0" />
                 <CardTitle className="text-sm sm:text-lg md:text-xl font-semibold">
@@ -54,10 +54,10 @@ export default function BusinessStats({ siteSettings }: { siteSettings: any }) {
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-0">
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 break-words">
+                <p className="text-xs sm:text-sm text-muted-warm dark:text-text-on-dark break-words">
                   +91 {siteSettings?.contactNo1}
                 </p>
-                <p className="text-xs text-gray-500 dark:text-gray-500">
+                <p className="text-xs text-muted-warm dark:text-text-on-dark">
                   Mon-Fri: 9AM-6PM EST
                 </p>
                 <a
@@ -70,7 +70,7 @@ export default function BusinessStats({ siteSettings }: { siteSettings: any }) {
             </Card>
 
             {/* Card: Email Us */}
-            <Card className="bg-white dark:bg-gray-800 hover:border-gold border border-gray-200 dark:border-gray-700 p-3 sm:p-5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+            <Card className="bg-white dark:bg-black hover:border-marigold border border-border-warm dark:border-white/15 p-3 sm:p-5 transition-colors">
               <CardHeader className="p-0 mb-3 flex-row items-center gap-3 sm:gap-4">
                 <Mail className="text-gold h-5 w-5 shrink-0" />
                 <CardTitle className="text-sm sm:text-lg md:text-xl font-semibold">
@@ -78,10 +78,10 @@ export default function BusinessStats({ siteSettings }: { siteSettings: any }) {
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-0">
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 break-words">
+                <p className="text-xs sm:text-sm text-muted-warm dark:text-text-on-dark break-words">
                   {siteSettings?.email}
                 </p>
-                <p className="text-xs text-gray-500 dark:text-gray-500">
+                <p className="text-xs text-muted-warm dark:text-text-on-dark">
                   Support available 24/7
                 </p>
                 <a
@@ -97,7 +97,7 @@ export default function BusinessStats({ siteSettings }: { siteSettings: any }) {
           {/* --- Right Column --- */}
           <div className="lg:col-span-1 space-y-4 sm:space-y-6">
             {/* Card: Quick Actions */}
-            <Card className="bg-white dark:bg-gray-800 hover:border-gold border border-gray-200 dark:border-gray-700 p-3 sm:p-6 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+            <Card className="bg-white dark:bg-black hover:border-marigold border border-border-warm dark:border-white/15 p-3 sm:p-6 transition-colors">
               <CardHeader className="p-0 mb-3 sm:mb-4 flex-row items-center gap-3 sm:gap-4">
                 <CardTitle className="text-base sm:text-xl md:text-2xl font-semibold">
                   Quick Actions
@@ -106,28 +106,28 @@ export default function BusinessStats({ siteSettings }: { siteSettings: any }) {
               <CardContent className="p-0 space-y-2 sm:space-y-3">
                 <a
                   href={`tel:+91${siteSettings?.contactNo1}`}
-                  className="flex items-center gap-3 p-2.5 sm:p-3 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gold/10 dark:hover:bg-gold/10 transition-colors duration-200"
+                  className="flex items-center gap-3 p-2.5 sm:p-3 rounded-input bg-cream dark:bg-ink-black hover:bg-pale-marigold/40 dark:hover:bg-white/10 transition-colors duration-200"
                 >
                   <Phone className="h-5 w-5 text-gold shrink-0" />
-                  <span className="font-medium text-sm sm:text-base text-gray-800 dark:text-gray-200">
+                  <span className="font-medium text-sm sm:text-base text-dark dark:text-text-on-dark">
                     Schedule a Call
                   </span>
                 </a>
                 <a
                   href="/quote"
-                  className="flex items-center gap-3 p-2.5 sm:p-3 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gold/10 dark:hover:bg-gold/10 transition-colors duration-200"
+                  className="flex items-center gap-3 p-2.5 sm:p-3 rounded-input bg-cream dark:bg-ink-black hover:bg-pale-marigold/40 dark:hover:bg-white/10 transition-colors duration-200"
                 >
                   <Mail className="h-5 w-5 text-gold shrink-0" />
-                  <span className="font-medium text-sm sm:text-base text-gray-800 dark:text-gray-200">
+                  <span className="font-medium text-sm sm:text-base text-dark dark:text-text-on-dark">
                     Request Quote
                   </span>
                 </a>
                 <Button
                   onClick={() => window.open(whatsappLink, "_blank")}
-                  className="flex items-center w-full gap-3 p-2.5 sm:p-3 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gold/10 dark:hover:bg-gold/10 transition-colors duration-200 justify-start h-auto"
+                  className="flex items-center w-full gap-3 p-2.5 sm:p-3 rounded-input bg-cream dark:bg-ink-black hover:bg-pale-marigold/40 dark:hover:bg-white/10 transition-colors duration-200 justify-start h-auto"
                 >
                   <MessageCircle className="h-5 w-5 text-gold shrink-0" />
-                  <span className="font-medium text-sm sm:text-base text-gray-800 dark:text-gray-200">
+                  <span className="font-medium text-sm sm:text-base text-dark dark:text-text-on-dark">
                     Chat on WhatsApp
                   </span>
                 </Button>
@@ -135,7 +135,7 @@ export default function BusinessStats({ siteSettings }: { siteSettings: any }) {
             </Card>
 
             {/* Card: Business Hours */}
-            <Card className="bg-white dark:bg-gray-800 hover:border-gold border border-gray-200 dark:border-gray-700 p-3 sm:p-6 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+            <Card className="bg-white dark:bg-black hover:border-marigold border border-border-warm dark:border-white/15 p-3 sm:p-6 transition-colors">
               <CardHeader className="p-0 mb-3 sm:mb-4 flex-row items-center gap-3 sm:gap-4">
                 <Clock className="text-gold h-6 w-6 shrink-0" />
                 <CardTitle className="text-base sm:text-xl md:text-2xl font-semibold">
@@ -143,21 +143,21 @@ export default function BusinessStats({ siteSettings }: { siteSettings: any }) {
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-0">
-                <div className="text-xs sm:text-base text-gray-700 dark:text-gray-300">
-                  <div className="flex justify-between py-1.5 sm:py-1 border-b border-gray-100 dark:border-gray-700">
+                <div className="text-xs sm:text-base text-dark dark:text-text-on-dark">
+                  <div className="flex justify-between py-1.5 sm:py-1 border-b border-border-warm dark:border-white/15">
                     <span>Mon - Fri</span>
                     <span className="text-right">9:00 AM - 6:00 PM</span>
                   </div>
-                  <div className="flex justify-between py-1.5 sm:py-1 border-b border-gray-100 dark:border-gray-700">
+                  <div className="flex justify-between py-1.5 sm:py-1 border-b border-border-warm dark:border-white/15">
                     <span>Sat</span>
                     <span className="text-right">10:00 AM - 4:00 PM</span>
                   </div>
                   <div className="flex justify-between py-1.5 sm:py-1">
                     <span>Sun</span>
-                    <span className="italic text-gray-500">Closed</span>
+                    <span className="italic text-muted-warm dark:text-text-on-dark">Closed</span>
                   </div>
                 </div>
-                <div className="mt-3 sm:mt-4 p-2.5 sm:p-3 rounded-lg bg-gray-100 dark:bg-gray-700 text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+                <div className="mt-3 sm:mt-4 p-2.5 sm:p-3 rounded-input bg-cream dark:bg-black text-xs sm:text-sm text-muted-warm dark:text-text-on-dark">
                   <p>Emergency support available 24/7 via email</p>
                 </div>
               </CardContent>

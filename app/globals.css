@@ -61,56 +61,39 @@ html.lenis {
      `font-sans` and Tailwind's default font both resolve to Inter. */
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
-  /* --- Gold family (single source of truth) --- */
-  --color-gold: #d4af37;        /* Primary brand gold — logo, CTAs, borders, .bttn */
-  --color-gold-shine: #ffd700;  /* Bright highlight — shine/shimmer gradients only */
-  --color-gold-light: #fff6c5;  /* Palest highlight — midpoint of shine gradients */
-  --color-gold-cream: #fdf4e3;  /* Warm cream — light-mode hero background start */
-  --color-gold-glow: #fef3c7;   /* Soft amber tint — subtle radial glows behind headers */
+  /* --- Maldonite warm neutral palette --- */
+  --color-ink: #0e0c09;          /* Dark panels */
+  --color-dark: #17140f;         /* Text and buttons */
+  --color-marigold: #d6a549;     /* Brand accent */
+  --color-pale-marigold: #f3e4c2;
+  --color-cream: #f7f4ed;
+  --color-black: #000000;
+  --color-border-warm: #e8e2d4;
+  --color-muted-warm: #000000;
+  --color-text-on-dark: #dcd6c8;
 
-  /* --- Gold TEXT variant (WCAG remediation — Task 5) ---
-     Darker antique gold for gold-colored TEXT on LIGHT surfaces (white /
-     gold-cream / gold-glow / gray backgrounds): passes AA >= 4.5:1 on every
-     light surface measured (white 6.04 · cream 5.53 · glow 5.43 ·
-     gray-100 5.49). Contract: `text-gold-text dark:text-gold` — no single
-     gold can pass on BOTH white and navy (luminance windows don't overlap),
-     so raw --color-gold remains correct for text on dark surfaces AND for
-     all background usage (.bttn, bg-gold CTAs are intentionally untouched). */
-  --color-gold-text: #77601e;
-
-  /* --- Blue accent family ---
-     Secondary accent (royal blue). Formalizes the legacy Tailwind
-     `blue-500` (#3B82F6) so the value is never hardcoded again — consume
-     it via token utilities (text-accent-blue, bg-accent-blue,
-     from-accent-blue …). If another shade is ever needed, register it
-     here FIRST (e.g. --color-accent-blue-light) instead of adding a raw
-     hex inside a component. What blue may be used FOR (vs. gold) is
-     governed by the "ACCENT USAGE RULE" comment at the top of this file. */
+  /* Compatibility aliases used by existing marketing components. */
+  --color-gold: var(--color-marigold);
+  --color-gold-shine: var(--color-marigold);
+  --color-gold-light: var(--color-pale-marigold);
+  --color-gold-cream: var(--color-cream);
+  --color-gold-glow: var(--color-pale-marigold);
+  --color-gold-text: var(--color-dark);
   --color-accent-blue: #3b82f6;
-
-  /* --- Navy family (dark backgrounds) --- */
-  --color-navy: #0d1321;        /* Primary dark — header, footer, global shell */
-  --color-darkbg1: #0d1321;     /* = navy. Global shell / header / footer background */
-  --color-darkbg2: #0f111a;     /* Slightly darker — card & section surfaces sitting on darkbg1 */
-
-  /* --- Homepage palette (2026-12) ---
-     Neutral ink + amber system used by the homepage sections
-     (app/page.tsx, components/home/Hero|TechStrip|Home*). Gold-accent is a
-     FILL colour: always pair it with dark text (text-ink). It fails contrast
-     as text on white, so use text-ink for words and gold-accent for
-     buttons, chips, icons, markers and highlights. */
-  --color-ink: #111113;          /* Primary text */
-  --color-ink-muted: #4a4a52;    /* Secondary text */
-  --color-ink-black: #0b0b0c;    /* Primary black — buttons, dark bands, dark-mode bg */
-  --color-gold-accent: #e8ae2c;  /* Accent gold — fills only, dark text on it */
-  --color-soft: #f4f4f2;         /* Soft grey section background */
-  --color-line: #e2e2e4;         /* Borders / dividers */
-  --color-card-dark: #2a2a2e;    /* Dark cards / dark-mode surfaces */
+  --color-navy: var(--color-dark);
+  --color-darkbg1: var(--color-ink);
+  --color-darkbg2: var(--color-black);
+  --color-ink-black: var(--color-ink);
+  --color-ink-muted: var(--color-muted-warm);
+  --color-gold-accent: var(--color-marigold);
+  --color-soft: var(--color-cream);
+  --color-line: var(--color-border-warm);
+  --color-card-dark: var(--color-black);
 
   /* --- Silver / neutrals --- */
-  --color-silver: #c0c0c0;      /* Icons, text highlights, metal accents */
+  --color-silver: #dcd6c8;      /* Icons, text highlights, metal accents */
   --color-white: #ffffff;       /* Text, light-mode background */
-  --color-light: #ddd;          /* Borders / light accents */
+  --color-light: var(--color-border-warm);          /* Borders / light accents */
 }
 
 @layer base {
@@ -290,25 +273,25 @@ html.lenis {
      "Option A"): primitives such as <Button>/<Card>/<Select> now render as
      gold CTAs on cream surfaces in light mode instead of neutral grays.
      Always reference @theme tokens here — never raw hex values. */
-  --radius: 0.625rem;
+  --radius: 1.25rem;
   --background: var(--color-white);
-  --foreground: var(--color-navy);
+  --foreground: var(--color-dark);
   --card: var(--color-white);
-  --card-foreground: var(--color-navy);
+  --card-foreground: var(--color-dark);
   --popover: var(--color-white);
-  --popover-foreground: var(--color-navy);
-  --primary: var(--color-gold);
-  --primary-foreground: var(--color-navy);
-  --secondary: var(--color-gold-glow);
-  --secondary-foreground: var(--color-navy);
-  --muted: var(--color-gold-glow);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: var(--color-gold-glow);
-  --accent-foreground: var(--color-navy);
+  --popover-foreground: var(--color-dark);
+  --primary: var(--color-marigold);
+  --primary-foreground: var(--color-dark);
+  --secondary: var(--color-cream);
+  --secondary-foreground: var(--color-dark);
+  --muted: var(--color-cream);
+  --muted-foreground: var(--color-muted-warm);
+  --accent: var(--color-pale-marigold);
+  --accent-foreground: var(--color-dark);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: var(--color-light);
-  --input: var(--color-light);
-  --ring: var(--color-gold);
+  --border: var(--color-border-warm);
+  --input: var(--color-border-warm);
+  --ring: var(--color-marigold);
 }
 
 .dark {
@@ -319,8 +302,8 @@ html.lenis {
   --card-foreground: var(--color-white);
   --popover: var(--color-darkbg2);
   --popover-foreground: var(--color-white);
-  --primary: var(--color-gold);
-  --primary-foreground: var(--color-navy);
+  --primary: var(--color-marigold);
+  --primary-foreground: var(--color-dark);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -330,7 +313,7 @@ html.lenis {
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: var(--color-gold);
+  --ring: var(--color-marigold);
 }
 
 @layer base {
@@ -464,4 +447,119 @@ code {
   .grid-gap-mobile-sm {
     gap: 0.75rem !important;
   }
+}
+
+/* Homepage theme: warm, flat surfaces with pill controls and restrained depth. */
+.home-theme {
+  --color-ink: #000000;
+  --color-ink-black: #000000;
+  --color-darkbg1: #000000;
+}
+.home-theme [class*="bg-gradient"] { background-image: none !important; }
+.home-theme [class*="blur-3xl"] { display: none; }
+.home-theme [class*="shadow-"] { box-shadow: none !important; }
+.home-theme [class~="rounded-xl"] { border-radius: 9999px; }
+.home-theme [class~="rounded-2xl"] { border-radius: 12px; }
+.home-theme [class~="rounded-3xl"] { border-radius: 20px; }
+
+/* Contact page editorial treatment, scoped so shared forms elsewhere stay unchanged. */
+.contact-page .contact-form-section {
+  background: var(--color-white);
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+.contact-page .contact-form-section > div {
+  max-width: 58rem;
+  border: 1px solid var(--color-border-warm);
+  border-radius: 28px;
+  background: var(--color-cream);
+  padding: clamp(1.25rem, 4vw, 3rem);
+  text-align: left;
+}
+.contact-page .contact-form-section h2 {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--color-dark);
+}
+.contact-page .contact-form-section h2 + p {
+  margin-top: 0.75rem;
+  color: var(--color-muted-warm);
+}
+.contact-page .contact-form-section form {
+  margin-top: 1.75rem;
+}
+.contact-page .contact-form-section input:not([type="checkbox"]),
+.contact-page .contact-form-section textarea {
+  border: 1px solid var(--color-border-warm);
+  border-radius: 12px;
+  background: var(--color-white);
+  color: var(--color-dark);
+  padding: 0.85rem 1rem;
+}
+.contact-page .contact-form-section button[type="submit"] {
+  border-radius: 999px;
+  background: var(--color-black);
+  color: var(--color-white);
+  padding: 0.85rem 1.5rem;
+}
+
+/* Contact page dark theme; component-scoped to preserve other form uses. */
+.dark .contact-page .contact-header,
+.dark .contact-page > section:first-child {
+  background: var(--color-black);
+  border-color: color-mix(in srgb, var(--color-white) 14%, transparent);
+}
+.dark .contact-page > section:first-child h1,
+.dark .contact-page .contact-form-section h2 {
+  color: var(--color-text-on-dark);
+}
+.dark .contact-page > section:first-child p,
+.dark .contact-page .contact-form-section h2 + p {
+  color: var(--color-text-on-dark);
+}
+.dark .contact-page .contact-form-section {
+  background: var(--color-black);
+}
+.dark .contact-page .contact-form-section > div {
+  background: var(--color-dark);
+  border-color: color-mix(in srgb, var(--color-white) 14%, transparent);
+}
+.dark .contact-page .contact-form-section input:not([type="checkbox"]),
+.dark .contact-page .contact-form-section textarea {
+  background: var(--color-black);
+  border-color: color-mix(in srgb, var(--color-white) 18%, transparent);
+  color: var(--color-text-on-dark);
+}
+.dark .contact-page .contact-form-section input::placeholder,
+.dark .contact-page .contact-form-section textarea::placeholder {
+  color: color-mix(in srgb, var(--color-text-on-dark) 72%, transparent);
+}
+.dark .contact-page .contact-form-section button[type="submit"] {
+  background: var(--color-marigold);
+  color: var(--color-dark);
+}
+
+/* Careers editorial surface: remove legacy mesh glows, keep the warm palette. */
+.career-page [class*="blur-3xl"] { display: none; }
+.career-page [class*="bg-gradient"] { background-image: none !important; }
+
+.quote-page [class*="blur-3xl"] { display: none; }
+.quote-page [class*="bg-gradient"] { background-image: none !important; }
+.quote-page .quote-content > .grid { gap: 1.5rem; }
+.quote-page input,
+.quote-page textarea,
+.quote-page [role="combobox"] {
+  border-radius: var(--radius-input, 12px);
+  border-color: var(--color-border-warm);
+  background-color: var(--color-cream);
+  color: var(--color-dark);
+}
+.dark .quote-page input,
+.dark .quote-page textarea,
+.dark .quote-page [role="combobox"] {
+  border-color: color-mix(in srgb, var(--color-white) 15%, transparent);
+  background-color: var(--color-black);
+  color: var(--color-text-on-dark);
 }

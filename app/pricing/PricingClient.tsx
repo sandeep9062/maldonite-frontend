@@ -9,7 +9,6 @@ import {
   Clock,
   ShieldCheck,
   BadgePercent,
-  Sparkles,
 } from "lucide-react";
 
 /* ---------------------------------------------------------------------- */
@@ -515,7 +514,7 @@ export default function PricingPage() {
               text: "Every deadline put on paper and honoured, mostly ahead of time.",
             },
             {
-              icon: Sparkles,
+              icon: ShieldCheck,
               title: "Care Plan included",
               text: "Free Care Plan on Growth & Scale tiers, so your site keeps working.",
             },

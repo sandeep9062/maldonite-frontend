@@ -86,7 +86,7 @@ export default function HomeProcess() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="relative rounded-3xl border border-white/5 bg-card-dark p-6 transition-colors hover:border-gold-accent/40"
+              className="relative rounded-3xl border border-white/10 bg-card-dark p-6 transition-colors hover:border-gold-accent/40"
             >
               <div className="mb-8 flex items-center justify-between">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-accent text-ink">

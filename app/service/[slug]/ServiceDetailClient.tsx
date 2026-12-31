@@ -11,7 +11,6 @@ import {
   ArrowLeft,
   Clock,
   DollarSign,
-  Target,
   Users,
   CheckCircle,
   Wrench,
@@ -75,12 +74,11 @@ export default function ServiceDetailClient({
   };
 
   const ACCENT_COLOR = "var(--color-gold)"; // Gold
-  const ACCENT_TEXT_COLOR = "text-gray-900 dark:text-gray-100";
 
   if (!currentService) {
     return (
-      <main className="flex items-center justify-center min-h-screen bg-gray-50 dark:bg-gray-900">
-        <p className="text-xl font-medium text-gray-700 dark:text-gray-300">
+      <main className="flex min-h-screen items-center justify-center bg-white text-dark dark:bg-black dark:text-text-on-dark">
+        <p className="text-xl font-medium text-[#5A544B] dark:text-text-on-dark/75">
           Service not found or an error occurred.
         </p>
       </main>
@@ -101,298 +99,108 @@ export default function ServiceDetailClient({
     : null;
 
   return (
-    <main className="bg-white dark:bg-darkbg1 pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 min-h-screen text-gray-900 dark:text-gray-100">
+    <main className="min-h-screen bg-white px-4 pb-20 pt-28 text-dark dark:bg-black dark:text-text-on-dark sm:px-6 sm:pt-36 lg:px-8">
       <motion.div
         initial="hidden"
         animate="visible"
         transition={{ staggerChildren: 0.1 }}
-        className="max-w-6xl mx-auto space-y-12 sm:space-y-16 lg:space-y-20"
+        className="mx-auto max-w-7xl"
       >
-        {/* Back Button */}
-        <motion.div
-          variants={sectionVariants}
-          className="mb-6 flex items-center"
-        >
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
-          >
-            <ArrowLeft size={20} />
-            <span className="font-medium">Back to Services</span>
+        <motion.div variants={sectionVariants} className="mb-8">
+          <Link href="/services" className="group inline-flex items-center gap-3 text-sm font-semibold text-[#5A544B] transition-colors hover:text-dark dark:text-text-on-dark/75 dark:hover:text-white">
+            <span className="grid h-10 w-10 place-items-center rounded-full border border-border-warm transition-colors group-hover:border-gold group-hover:bg-cream dark:border-white/15 dark:group-hover:bg-ink"><ArrowLeft size={17} /></span>
+            <span>All services</span>
           </Link>
         </motion.div>
 
-        {/* Header */}
-        <motion.header
-          variants={sectionVariants}
-          className="flex flex-col gap-4 pb-6 border-b border-gray-200 dark:border-gray-800"
-        >
-          <div className="flex items-center gap-6 justify-between w-full">
-            <div className="flex items-center gap-6">
-              <div
-                className={`w-16 h-16 flex-shrink-0 flex items-center justify-center rounded-xl shadow-lg bg-amber-100 dark:bg-gray-800`}
-              >
-                {ServiceIcon && (
-                  <ServiceIcon
-                    className="text-3xl"
-                    style={{ color: ACCENT_COLOR }}
-                  />
-                )}
-              </div>
-              <div>
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-                  {currentService.title}
-                </h1>
-                {currentService.category && (
-                  <span
-                    className={`text-xl font-semibold mt-1 block ${ACCENT_TEXT_COLOR}`}
-                  >
-                    {currentService.category}
-                  </span>
-                )}
-              </div>
+        <motion.header variants={sectionVariants} className="grid items-end gap-8 border-b border-border-warm pb-8 dark:border-white/15 lg:grid-cols-[1fr_auto] lg:pb-12">
+          <div className="max-w-4xl">
+            <div className="mb-5 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#5A544B] dark:text-text-on-dark/75">
+              <span className="h-px w-8 bg-gold" />
+              <span>{currentService.category || "Maldonite services"}</span>
+              <span className="text-gold">/</span>
+              <span>What we do</span>
             </div>
-            <button
-              onClick={handleLike}
-              className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full hover:bg-amber-400 hover:text-black transition-colors"
-            >
-              <Heart size={20} />
-              <span className="font-semibold">{likes}</span>
-            </button>
+            <div className="flex items-start gap-4 sm:gap-6">
+              {ServiceIcon && <span className="mt-1 hidden h-14 w-14 shrink-0 place-items-center rounded-2xl bg-cream text-dark dark:bg-ink dark:text-gold sm:grid"><ServiceIcon className="text-2xl" /></span>}
+              <h1 className="font-heading text-4xl font-bold leading-[0.98] tracking-[-0.055em] sm:text-6xl lg:text-7xl">{currentService.title}</h1>
+            </div>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#5A544B] dark:text-text-on-dark/75 sm:text-xl">{currentService.desc}</p>
           </div>
+          <button
+            onClick={handleLike}
+            aria-label={`Like ${currentService.title}`}
+            className="inline-flex h-12 w-fit items-center gap-2 rounded-full border border-border-warm px-5 text-sm font-semibold transition hover:border-gold hover:bg-cream dark:border-white/15 dark:hover:bg-ink"
+          >
+            <Heart size={17} className="text-gold" />
+            <span>{likes}</span>
+          </button>
         </motion.header>
 
-        {/* Service Image */}
-        <motion.div
-          variants={sectionVariants}
-          className="relative w-full aspect-[16/10] md:aspect-[16/8] rounded-xl overflow-hidden shadow-2xl transition-transform duration-500 hover:scale-105"
-        >
-          <Image
-            src={
-              serviceImageFailed
-                ? SERVICE_FALLBACK
-                : getServiceImageBySlug(slug)
-            }
-            alt={currentService.title}
-            fill
-            sizes="(max-width: 768px) 100vw, 60vw"
-            className="object-cover"
-            priority
-            onError={() => setServiceImageFailed(true)}
-          />
+        <motion.div variants={sectionVariants} className="relative mt-8 aspect-[16/10] overflow-hidden rounded-[28px] bg-cream dark:bg-ink sm:aspect-[16/7]">
+          <Image src={serviceImageFailed ? SERVICE_FALLBACK : getServiceImageBySlug(slug)} alt={currentService.title} fill sizes="(max-width: 768px) 100vw, 1200px" className="object-cover" priority onError={() => setServiceImageFailed(true)} />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+          <div className="absolute bottom-5 left-5 flex items-center gap-3 rounded-full border border-white/25 bg-black/50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-sm sm:bottom-8 sm:left-8">
+            <span className="h-2 w-2 rounded-full bg-gold" />
+            Built around your next stage
+          </div>
         </motion.div>
 
-        {/* Description */}
-        <motion.section variants={sectionVariants}>
-          <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-gray-900 dark:text-white">
-            Overview
-          </h2>
-          <p className="text-lg sm:text-xl md:text-2xl text-gray-700 dark:text-gray-300 font-light leading-relaxed">
-            {currentService.desc}
-          </p>
-          {currentService.longDesc && (
-            <p className="mt-6 text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
-              {currentService.longDesc}
-            </p>
-          )}
+        <motion.section variants={sectionVariants} className="grid gap-8 border-b border-border-warm py-12 dark:border-white/15 sm:py-16 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+          <div>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">01 / Overview</p>
+            <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">A clearer path from idea to impact.</h2>
+          </div>
+          <div className="max-w-3xl">
+            <p className="text-lg leading-relaxed text-dark dark:text-text-on-dark sm:text-xl">{currentService.longDesc || currentService.desc}</p>
+          </div>
         </motion.section>
 
-        {/* Key Details */}
-        <motion.section
-          variants={sectionVariants}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
-        >
-          {currentService.duration && (
-            <div className="bg-gray-50 dark:bg-gray-800 p-4 sm:p-6 rounded-xl border border-gray-200 dark:border-gray-700">
-              <div className="flex items-center gap-3 mb-3">
-                <Clock className="text-gold" size={20} />
-                <h3 className="text-lg sm:text-xl font-semibold">Duration</h3>
+        {(currentService.duration || currentService.pricing || currentService.targetAudience) && (
+          <motion.section variants={sectionVariants} className="grid gap-px overflow-hidden rounded-[20px] border border-border-warm bg-border-warm dark:border-white/15 dark:bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { label: "Typical timeline", value: currentService.duration, Icon: Clock },
+              { label: "Investment", value: currentService.pricing, Icon: DollarSign },
+              { label: "Best for", value: currentService.targetAudience, Icon: Users },
+            ].filter((item) => item.value).map(({ label, value, Icon: DetailIcon }) => (
+              <div key={label} className="bg-white p-5 dark:bg-black sm:p-7">
+                <div className="mb-5 flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-[0.16em] text-[#5A544B] dark:text-text-on-dark/75">{label}</span><DetailIcon size={19} className="text-gold" /></div>
+                <p className="text-base font-semibold leading-relaxed">{value}</p>
               </div>
-              <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300">
-                {currentService.duration}
-              </p>
-            </div>
-          )}
+            ))}
+          </motion.section>
+        )}
 
-          {currentService.pricing && (
-            <div className="bg-gray-50 dark:bg-gray-800 p-4 sm:p-6 rounded-xl border border-gray-200 dark:border-gray-700">
-              <div className="flex items-center gap-3 mb-3">
-                <DollarSign className="text-gold" size={20} />
-                <h3 className="text-lg sm:text-xl font-semibold">Pricing</h3>
-              </div>
-              <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300">
-                {currentService.pricing}
-              </p>
-            </div>
-          )}
-
-          {currentService.targetAudience && (
-            <div className="bg-gray-50 dark:bg-gray-800 p-4 sm:p-6 rounded-xl border border-gray-200 dark:border-gray-700">
-              <div className="flex items-center gap-3 mb-3">
-                <Users className="text-gold" size={20} />
-                <h3 className="text-lg sm:text-xl font-semibold">
-                  Target Audience
-                </h3>
-              </div>
-              <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300">
-                {currentService.targetAudience}
-              </p>
-            </div>
-          )}
-        </motion.section>
-
-        {/* Key Points */}
         {currentService.points && currentService.points.length > 0 && (
-          <motion.section variants={sectionVariants}>
-            <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-gray-900 dark:text-white">
-              Key Features
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-              {currentService.points.map((point: string, index: number) => (
-                <div
-                  key={index}
-                  className="flex items-start gap-3 p-3 sm:p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700"
-                >
-                  <CheckCircle
-                    className="text-gold mt-1 flex-shrink-0"
-                    size={18}
-                  />
-                  <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300">
-                    {point}
-                  </p>
-                </div>
-              ))}
+          <motion.section variants={sectionVariants} className="py-12 sm:py-16">
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div><p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">02 / Capabilities</p><h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">What’s included</h2></div><p className="max-w-md text-sm leading-relaxed text-[#5A544B] dark:text-text-on-dark/75">The essential pieces, brought together to make the whole experience work better.</p></div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {currentService.points.map((point, index) => <div key={index} className="flex items-start gap-4 rounded-2xl border border-border-warm bg-white p-5 dark:border-white/15 dark:bg-ink sm:p-6"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-pale-marigold text-dark"><CheckCircle size={16} /></span><p className="pt-1 text-sm font-medium leading-relaxed sm:text-base">{point}</p></div>)}
             </div>
           </motion.section>
         )}
 
-        {/* Value Provided */}
-        {currentService.valueProvide &&
-          currentService.valueProvide.length > 0 && (
-            <motion.section variants={sectionVariants}>
-              <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-gray-900 dark:text-white">
-                Value We Provide
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                {currentService.valueProvide.map(
-                  (value: string, index: number) => (
-                    <div
-                      key={index}
-                      className="bg-gradient-to-r from-amber-50 to-yellow-50 dark:from-gray-800 dark:to-gray-700 p-4 sm:p-6 rounded-xl border border-amber-200 dark:border-gray-600"
-                    >
-                      <div className="flex items-center gap-3 mb-3">
-                        <Star className="text-gold" size={18} />
-                        <span className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white">
-                          Benefit {index + 1}
-                        </span>
-                      </div>
-                      <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300">
-                        {value}
-                      </p>
-                    </div>
-                  ),
-                )}
-              </div>
-            </motion.section>
-          )}
+        {currentService.valueProvide && currentService.valueProvide.length > 0 && (
+          <motion.section variants={sectionVariants} className="rounded-[28px] bg-cream p-6 dark:bg-ink sm:p-10 lg:p-12">
+            <div className="mb-8"><p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">03 / The difference</p><h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Value that keeps compounding.</h2></div>
+            <div className="grid gap-6 sm:grid-cols-2">
+              {currentService.valueProvide.map((value, index) => <div key={index} className="border-t border-border-warm pt-5 dark:border-white/15"><div className="mb-4 flex items-center gap-3"><span className="font-heading text-sm font-bold text-gold">0{index + 1}</span><Star size={16} className="text-gold" /></div><p className="text-base leading-relaxed text-dark dark:text-text-on-dark">{value}</p></div>)}
+            </div>
+          </motion.section>
+        )}
 
-        {/* Tools & Technologies */}
         {currentService.tools && currentService.tools.length > 0 && (
-          <motion.section variants={sectionVariants}>
-            <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-gray-900 dark:text-white">
-              Tools & Technologies
-            </h2>
-            <div className="flex flex-wrap gap-3">
-              {currentService.tools.map((tool: string, index: number) => (
-                <span
-                  key={index}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-amber-100 dark:bg-gray-700 text-amber-800 dark:text-amber-200 rounded-full text-sm font-medium"
-                >
-                  <Wrench size={16} />
-                  {tool}
-                </span>
-              ))}
-            </div>
-          </motion.section>
+          <motion.section variants={sectionVariants} className="py-12 sm:py-16"><div className="mb-6"><p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">04 / Our toolkit</p><h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Tools & technologies</h2></div><div className="flex flex-wrap gap-2.5">{currentService.tools.map((tool, index) => <span key={index} className="inline-flex items-center gap-2 rounded-full border border-border-warm px-4 py-2.5 text-sm font-medium dark:border-white/15"><Wrench size={14} className="text-gold" />{tool}</span>)}</div></motion.section>
         )}
 
-        {/* Why Choose Us */}
         {currentService.whyChooseUs && (
-          <motion.section variants={sectionVariants}>
-            <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-gray-900 dark:text-white">
-              Why Choose Us
-            </h2>
-            <div className="bg-gradient-to-r from-amber-50 to-yellow-50 dark:from-gray-800 dark:to-gray-700 p-4 sm:p-6 md:p-8 rounded-xl border border-amber-200 dark:border-gray-600">
-              <div className="flex items-center gap-3 mb-4">
-                <Award className="text-gold" size={24} />
-                <h3 className="text-lg sm:text-xl font-semibold">
-                  Our Commitment
-                </h3>
-              </div>
-              <p className="text-base sm:text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-                {currentService.whyChooseUs}
-              </p>
-            </div>
-          </motion.section>
+          <motion.section variants={sectionVariants} className="grid gap-6 rounded-[28px] bg-dark p-7 text-text-on-dark dark:bg-ink sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:p-14"><div><p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">Why Maldonite</p><h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">A thoughtful partner, from first sketch to launch.</h2></div><div className="border-l-2 border-gold pl-5 sm:pl-7"><div className="mb-4 flex items-center gap-3"><Award size={21} className="text-gold" /><span className="text-sm font-semibold">Our commitment</span></div><p className="text-base leading-relaxed text-text-on-dark sm:text-lg">{currentService.whyChooseUs}</p></div></motion.section>
         )}
 
-        {/* Tags */}
-        {currentService.tags && currentService.tags.length > 0 && (
-          <motion.section variants={sectionVariants}>
-            <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-gray-900 dark:text-white">
-              Tags
-            </h2>
-            <div className="flex flex-wrap gap-3">
-              {currentService.tags.map((tag: string, index: number) => (
-                <span
-                  key={index}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-full text-sm font-medium"
-                >
-                  <Tag size={16} />
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </motion.section>
-        )}
+        {(currentService.tags?.length || currentService.keywords?.length) ? <motion.section variants={sectionVariants} className="flex flex-wrap items-center gap-2 border-t border-border-warm pt-8 dark:border-white/15">{[...(currentService.tags || []), ...(currentService.keywords || [])].map((term, index) => <span key={`${term}-${index}`} className="rounded-full bg-cream px-3.5 py-2 text-xs font-medium text-[#5A544B] dark:bg-ink dark:text-text-on-dark/80"><Tag size={12} className="mr-1.5 inline text-gold" />{term}</span>)}</motion.section> : null}
 
-        {/* Keywords */}
-        {currentService.keywords && currentService.keywords.length > 0 && (
-          <motion.section variants={sectionVariants}>
-            <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-gray-900 dark:text-white">
-              Keywords
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {currentService.keywords.map((keyword: string, index: number) => (
-                <span
-                  key={index}
-                  className="px-3 py-1 bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-md text-sm"
-                >
-                  {keyword}
-                </span>
-              ))}
-            </div>
-          </motion.section>
-        )}
-
-        {/* Call to Action */}
         {currentService.cta && (
-          <motion.section variants={sectionVariants} className="text-center">
-            <div className="bg-gold text-black p-6 sm:p-8 rounded-xl">
-              <h2 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">
-                Ready to Get Started?
-              </h2>
-              <p className="text-base sm:text-lg md:text-xl mb-4 sm:mb-6 opacity-90">
-                {currentService.cta}
-              </p>
-              <Link
-                href="/contact"
-                className="inline-block bg-black text-gold px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg font-semibold text-sm sm:text-base hover:scale-102 transition-colors"
-              >
-                Contact Us Today
-              </Link>
-            </div>
-          </motion.section>
+          <motion.section variants={sectionVariants} className="mt-12 overflow-hidden rounded-[28px] bg-gold p-7 text-dark sm:p-10 lg:p-14"><div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end"><div className="max-w-3xl"><p className="mb-4 text-xs font-bold uppercase tracking-[0.2em]">Ready when you are</p><h2 className="font-heading text-3xl font-bold leading-tight tracking-tight sm:text-5xl">Let’s make the next move count.</h2><p className="mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">{currentService.cta}</p></div><Link href="/contact" className="inline-flex w-fit items-center gap-3 rounded-full bg-dark px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-black">Talk to our team <ArrowLeft className="rotate-180" size={16} /></Link></div></motion.section>
         )}
       </motion.div>
     </main>

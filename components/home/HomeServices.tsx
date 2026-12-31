@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import * as FaIcon from "react-icons/fa";
 import { getServices } from "@/app/actions/services";
 
@@ -59,7 +59,7 @@ export default function HomeServices() {
             />
             <div className="relative">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-accent/30 bg-gold-accent/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-accent">
-                <Sparkles size={12} />
+                <ArrowRight size={12} />
                 One team, end to end
               </span>
               <h3 className="mt-6 text-2xl sm:text-3xl font-bold leading-tight">
@@ -110,7 +110,7 @@ export default function HomeServices() {
                           {Icon ? (
                             <Icon className="h-5 w-5" />
                           ) : (
-                            <Sparkles size={18} />
+                            <ArrowUpRight size={18} />
                           )}
                         </span>
                         <ArrowUpRight

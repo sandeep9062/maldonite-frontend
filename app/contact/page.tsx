@@ -32,13 +32,13 @@ export default async function Contact() {
   const siteSettings = settingsResult.success ? settingsResult.settings : null;
 
   return (
-    <>
+    <main className="contact-page">
       <ContactHeader />
       <CTAWithForm />
       <BusinessStats siteSettings={siteSettings} />
       <SocialMediaLinks />
       <ContactInfoSection siteSettings={siteSettings} />
-    </>
+    </main>
   );
 }
 

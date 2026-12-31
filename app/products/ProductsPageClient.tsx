@@ -45,66 +45,59 @@ export default function ProductsPageClient({
   products: Product[];
 }) {
   return (
-    <section className="min-h-screen bg-white dark:bg-darkbg1 pt-28 sm:pt-36 pb-8 sm:pb-10 px-3 sm:px-6 md:px-10 transition-colors duration-300">
-      <motion.h1
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="text-xl sm:text-3xl md:text-4xl font-bold text-center text-navy dark:text-white mb-6 sm:mb-12"
-      >
-        Our SaaS Products
-      </motion.h1>
-
-      {products.map((product, index) => (
-        <motion.section
-          key={product.slug}
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut", delay: index * 0.1 }}
-          viewport={{ once: true }}
-          className={`flex flex-col ${
-            index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-          } items-center gap-4 sm:gap-10 py-8 sm:py-16 border-t border-gray-200 dark:border-gray-700`}
-        >
-          <motion.div
-            whileHover={{ scale: 1.02 }}
-            transition={{ type: "spring", stiffness: 200 }}
-            className="w-full md:w-1/2 h-40 sm:h-64 md:h-96 relative rounded-xl sm:rounded-2xl overflow-hidden shadow-md"
-          >
-            <ProductImage
-              slug={product.slug}
-              alt={product.name}
-              priority={index === 0}
-            />
-          </motion.div>
-
-          <div className="w-full md:w-1/2">
-            <h3 className="text-lg sm:text-3xl font-semibold text-navy dark:text-white mb-1 sm:mb-2">
-              {product.name}
-            </h3>
-            <p className="text-[11px] sm:text-sm text-gray-500 dark:text-gray-400 mb-2 sm:mb-4 uppercase tracking-wide">
-              {product.category}
+    <>
+      <section className="border-b border-border-warm bg-cream dark:border-white/15 dark:bg-black pt-32 pb-14 sm:pt-40 sm:pb-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="mb-7 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-warm dark:text-text-on-dark">
+            <span className="h-px w-8 bg-marigold" /> Maldonite <span className="text-marigold">/</span> Products
+          </p>
+          <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
+            <h1 className="max-w-4xl font-heading text-5xl font-bold leading-[0.98] tracking-[-0.05em] text-dark dark:text-text-on-dark sm:text-7xl lg:text-[6rem]">
+              Useful by <span className="text-marigold">design.</span>
+            </h1>
+            <p className="max-w-md text-lg leading-relaxed text-muted-warm dark:text-text-on-dark lg:justify-self-end">
+              Focused software products built around clear problems, thoughtful details, and everyday utility.
             </p>
-            <p className="text-sm sm:text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-4 sm:mb-6">
-              {product.description}
-            </p>
-            <div className="flex flex-wrap gap-2 sm:gap-4">
-              <Link
-                href={`/products/${product.slug}`}
-                className="px-4 sm:px-6 py-1.5 sm:py-2 rounded-full bg-gold text-black text-sm sm:text-base font-medium hover:bg-gold/80 transition"
-              >
-                Learn More
-              </Link>
-              <Link
-                href="/contact"
-                className="px-4 sm:px-6 py-1.5 sm:py-2 rounded-full border border-gold text-gold text-sm sm:text-base font-medium hover:bg-gold/10 transition"
-              >
-                Book a Demo
-              </Link>
-            </div>
           </div>
-        </motion.section>
-      ))}
-    </section>
+        </div>
+      </section>
+      <section className="bg-white dark:bg-black px-4 py-12 sm:px-6 sm:py-20 md:px-10">
+        <div className="mx-auto max-w-7xl space-y-6 sm:space-y-10">
+          {products.map((product, index) => (
+            <motion.article
+              key={product.slug}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.06 }}
+              viewport={{ once: true }}
+              className={`grid overflow-hidden rounded-[28px] border border-border-warm bg-cream dark:border-white/15 dark:bg-dark md:grid-cols-2 ${index % 2 ? "" : ""}`}
+            >
+              <div className={`relative min-h-[240px] overflow-hidden bg-black sm:min-h-[360px] ${index % 2 ? "md:order-2" : ""}`}>
+                <ProductImage slug={product.slug} alt={product.name} priority={index === 0} />
+              </div>
+              <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-14">
+                <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-muted-warm dark:text-text-on-dark">
+                  Product <span className="px-1 text-marigold">/</span> {product.category}
+                </p>
+                <h2 className="font-heading text-3xl font-bold tracking-tight text-dark dark:text-text-on-dark sm:text-5xl">
+                  {product.name}
+                </h2>
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-warm dark:text-text-on-dark sm:text-lg">
+                  {product.description}
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link href={`/products/${product.slug}`} className="rounded-full bg-marigold px-6 py-3 text-sm font-semibold text-dark transition-colors hover:bg-marigold/90">
+                    Explore product
+                  </Link>
+                  <Link href="/contact" className="rounded-full border border-border-warm dark:border-white/15 px-6 py-3 text-sm font-semibold text-dark dark:text-text-on-dark transition-colors hover:border-marigold hover:bg-white">
+                    Book a demo
+                  </Link>
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

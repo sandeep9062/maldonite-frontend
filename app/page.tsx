@@ -30,18 +30,10 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <>
+    <main className="home-theme bg-white text-ink dark:bg-ink-black dark:text-white">
       {/* Hero canvas sits behind the fixed transparent header so the navbar
           blends into it. Soft grey wash in light mode, primary black in dark. */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-soft via-white to-white dark:from-card-dark dark:via-ink-black dark:to-ink-black">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-gold-accent/10 blur-3xl dark:bg-gold-accent/10"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(11,11,12,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,11,12,0.04)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)] dark:[background-image:linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)]"
-        />
+      <div className="relative overflow-hidden bg-white dark:bg-ink-black">
         <Hero />
       </div>
 
@@ -52,6 +44,6 @@ export default function Home() {
       <HomeIndustries />
       <HomeTestimonials />
       <HomeFAQ />
-    </>
+    </main>
   );
 }

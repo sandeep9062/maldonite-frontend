@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Sparkles, Link2 } from "lucide-react";
+import { ArrowUpRight, Link2 } from "lucide-react";
 import * as FaIcon from "react-icons/fa";
 import { getServices } from "@/app/actions/services";
 
@@ -136,7 +136,7 @@ const QuickLinks = () => {
                         {ServiceIcon ? (
                           <ServiceIcon className="text-xl sm:text-2xl" />
                         ) : (
-                          <Sparkles className="w-5 h-5" />
+                          <Link2 className="w-5 h-5" />
                         )}
                       </div>
                       <ArrowUpRight

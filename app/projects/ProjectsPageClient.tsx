@@ -15,11 +15,12 @@ interface Project {
 
 interface ProjectsPageClientProps {
   initialProjects: Project[];
+  showEditorialHero?: boolean;
 }
 
 const PROJECTS_PER_PAGE = 9;
 
-const ProjectsPageClient = ({ initialProjects = [] }: ProjectsPageClientProps) => {
+const ProjectsPageClient = ({ initialProjects = [], showEditorialHero = true }: ProjectsPageClientProps) => {
   const projects = initialProjects || [];
   const [active, setActive] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
@@ -31,9 +32,6 @@ const ProjectsPageClient = ({ initialProjects = [] }: ProjectsPageClientProps) =
       ? projects
       : projects.filter((p) => normalizeCat(p.type) === normalizeCat(active));
 
-  console.log("Initial projects:", initialProjects);
-  console.log("Projects state:", projects);
-  console.log("Filtered projects:", filtered);
 
   const totalPages = Math.ceil((filtered?.length || 0) / PROJECTS_PER_PAGE);
   const startIndex = (currentPage - 1) * PROJECTS_PER_PAGE;
@@ -59,7 +57,7 @@ const ProjectCoverImage = ({ src, alt }: { src?: string; alt: string }) => {
       alt={alt}
       width={600}
       height={400}
-      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
       onError={() => setFailed(true)}
     />
   );
@@ -80,28 +78,48 @@ const categories = [
 
 
   return (
-    <section className="min-h-screen bg-white dark:bg-darkbg1 pt-28 sm:pt-36 pb-10 sm:pb-20 px-3 sm:px-6 md:px-10">
+    <>
+      {showEditorialHero && (
+        <section className="border-b border-border-warm bg-cream dark:border-white/15 dark:bg-black pt-32 pb-14 sm:pt-40 sm:pb-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <p className="mb-7 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-warm dark:text-text-on-dark">
+              <span className="h-px w-8 bg-marigold" /> Maldonite <span className="text-marigold">/</span> Project archive
+            </p>
+            <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
+              <h1 className="max-w-4xl font-heading text-5xl font-bold leading-[0.98] tracking-[-0.05em] text-dark dark:text-text-on-dark sm:text-7xl lg:text-[6rem]">
+                Ideas made <span className="text-marigold">real.</span>
+              </h1>
+              <p className="max-w-md text-lg leading-relaxed text-muted-warm dark:text-text-on-dark lg:justify-self-end">
+                A closer look at the digital products and platforms we’ve shaped with ambitious teams.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+      <section className="bg-white dark:bg-black pb-16 pt-12 sm:pb-24 sm:pt-16 px-4 sm:px-6 md:px-10">
       <div className="max-w-7xl mx-auto">
         {/* Heading */}
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-xl sm:text-3xl md:text-4xl font-bold text-center text-navy dark:text-white mb-6 sm:mb-10"
+          className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-dark dark:text-text-on-dark mb-6 sm:mb-8"
         >
-          Featured Projects
+          Project collection
         </motion.h2>
 
         {/* Category Filters */}
-        <div className="flex justify-center gap-1.5 sm:gap-4 flex-wrap mb-6 sm:mb-12">
+        <div className="flex justify-start gap-2 flex-wrap mb-6 sm:mb-10 border-b border-border-warm pb-5">
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
+              aria-pressed={active === cat}
               onClick={() => handleCategoryChange(cat)}
               className={`px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm rounded-full border font-medium transition duration-200 ${
                 active === cat
-                  ? "bg-gold text-black border-transparent"
-                  : "text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-gold/20"
+                  ? "bg-marigold text-dark border-marigold"
+                  : "text-muted-warm border-border-warm hover:bg-cream dark:text-text-on-dark dark:border-white/15 dark:hover:bg-white/10"
               }`}
             >
               {cat}
@@ -110,8 +128,11 @@ const categories = [
         </div>
 
         {/* Projects Grid */}
-        <div className="text-sm text-gray-500 mb-4">
-          All project types: {projects.map(p => p.type).join(", ")}
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-warm dark:text-text-on-dark">
+            {filtered.length} {filtered.length === 1 ? "project" : "projects"} <span className="text-marigold">/</span> {active === "All" ? "Selected work" : active}
+          </p>
+          {totalPages > 1 && <p className="text-xs text-muted-warm">Page {currentPage} of {totalPages}</p>}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 md:gap-8">
           {paginatedProjects.map((project, index) => {
@@ -120,96 +141,95 @@ const categories = [
               : project.image || PROJECT_FALLBACK;
 
             return (
-              <motion.div
+              <motion.article
                 key={project._id}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: index * 0.1 }}
+                transition={{ duration: 0.4, delay: (index % 3) * 0.06 }}
                 viewport={{ once: true }}
-                className="group relative bg-white dark:bg-darkbg2 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-2xl hover:shadow-gold/10 dark:hover:shadow-gold/5 hover:border-gold/40 dark:hover:border-gold/30 transition-all duration-500 ease-out"
+                className="group overflow-hidden rounded-[20px] border border-border-warm bg-cream dark:border-white/15 dark:bg-dark transition-colors duration-200 hover:border-marigold"
               >
-                {/* Image Container with zoom & overlay */}
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="block relative overflow-hidden"
-                >
-                  <div className="relative h-44 sm:h-56 w-full overflow-hidden">
+                <Link href={`/projects/${project.slug}`} className="flex h-full flex-col">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-black">
                     <ProjectCoverImage
                       src={coverImage}
                       alt={project.title || "Project image"}
                     />
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    {/* Category Badge */}
-                    <div className="absolute top-3 left-3">
-                      <span className="inline-block px-2.5 py-1 text-[10px] sm:text-xs font-semibold uppercase tracking-wider bg-gold/90 text-black rounded-md shadow-lg backdrop-blur-sm">
-                        {project.type}
-                      </span>
-                    </div>
-                    {/* View More Icon - appears on hover */}
-                    <div className="absolute top-3 right-3 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/90 dark:bg-darkbg2/90 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-400 ease-out shadow-lg">
-                      <ArrowUpRight size={16} className="text-gold" />
-                    </div>
+                    <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/35 to-transparent" />
+                    <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-dark dark:bg-black dark:text-text-on-dark">
+                      {project.type}
+                    </span>
+                    <span className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-marigold text-dark transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ArrowUpRight size={18} />
+                    </span>
                   </div>
-                </Link>
-
-                {/* Details */}
-                <Link href={`/projects/${project.slug}`}>
-                  <div className="p-4 sm:p-5 relative">
-                    {/* Gold Accent Line on hover */}
-                    <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out" />
-
-                    <h3 className="text-base sm:text-lg font-bold text-navy dark:text-white group-hover:text-gold dark:group-hover:text-gold transition-colors duration-300">
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-warm dark:text-text-on-dark">
+                      Case study <span className="px-1 text-marigold">/</span> {String(startIndex + index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="font-heading text-xl font-bold leading-tight tracking-tight text-dark dark:text-text-on-dark transition-colors group-hover:text-marigold sm:text-2xl">
                       {project.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-2 leading-relaxed line-clamp-2 sm:line-clamp-3">
+                    <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-warm dark:text-text-on-dark">
                       {project.description}
                     </p>
-
-                    {/* View Project Link */}
-                    <div className="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-gray-100 dark:border-gray-800">
-                      <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 group-hover:text-gold transition-colors duration-300">
-                        View Project
-                        <ExternalLink
-                          size={14}
-                          className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        />
-                      </span>
+                    <div className="mt-6 flex items-center justify-between border-t border-border-warm pt-4">
+                      <span className="text-xs font-semibold uppercase tracking-[0.12em] text-dark dark:text-text-on-dark">Explore case study</span>
+                      <ArrowUpRight size={16} className="text-marigold transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
                   </div>
                 </Link>
-              </motion.div>
+              </motion.article>
             );
           })}
         </div>
 
         {/* No Projects Found */}
         {filtered.length === 0 && (
-          <p className="text-center text-gray-500 dark:text-gray-400 mt-6 sm:mt-10">
+          <p className="text-center text-muted-warm dark:text-text-on-dark mt-6 sm:mt-10">
             No projects found for &ldquo;{active}&rdquo;
           </p>
         )}
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="flex justify-center items-center gap-1.5 sm:gap-2 mt-6 sm:mt-12">
-            {Array.from({ length: totalPages }, (_, i) => (
+          <nav aria-label="Project pages" className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border-warm pt-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-warm">Page {currentPage} <span className="text-marigold">/</span> {totalPages}</p>
+            <div className="flex items-center gap-2">
               <button
-                key={i}
-                onClick={() => setCurrentPage(i + 1)}
-                className={`px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm rounded-full font-medium border transition duration-200 ${
-                  currentPage === i + 1
-                    ? "bg-gold text-black border-gold"
-                    : "bg-gray-100 dark:bg-darkbg2 text-gray-600 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-gold/20"
-                }`}
+                type="button"
+                onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                disabled={currentPage === 1}
+                className="rounded-full border border-border-warm px-4 py-2 text-sm font-semibold text-dark transition-colors hover:border-marigold hover:bg-cream disabled:cursor-not-allowed disabled:opacity-40"
               >
-                {i + 1}
+                Previous
               </button>
-            ))}
-          </div>
+              {Array.from({ length: totalPages }, (_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`Go to page ${i + 1}`}
+                  aria-current={currentPage === i + 1 ? "page" : undefined}
+                  onClick={() => setCurrentPage(i + 1)}
+                  className={`h-10 min-w-10 rounded-full px-3 text-sm font-semibold transition-colors ${currentPage === i + 1 ? "bg-marigold text-dark" : "text-muted-warm hover:bg-cream hover:text-dark"}`}
+                >
+                  {i + 1}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+                disabled={currentPage === totalPages}
+                className="rounded-full border border-border-warm px-4 py-2 text-sm font-semibold text-dark transition-colors hover:border-marigold hover:bg-cream disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Next
+              </button>
+            </div>
+          </nav>
         )}
       </div>
-    </section>
+      </section>
+    </>
   );
 };
 
