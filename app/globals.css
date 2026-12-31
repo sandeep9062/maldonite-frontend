@@ -62,13 +62,13 @@ html.lenis {
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
   /* --- Maldonite warm neutral palette --- */
-  --color-ink: #0e0c09;          /* Dark panels */
-  --color-dark: #17140f;         /* Text and buttons */
+  --color-ink: #000000;          /* Dark panels */
+  --color-dark: #000000;         /* Text and buttons */
   --color-marigold: #d6a549;     /* Brand accent */
   --color-pale-marigold: #f3e4c2;
   --color-cream: #f7f4ed;
   --color-black: #000000;
-  --color-border-warm: #e8e2d4;
+  --color-border-warm: #e2e2e4;
   --color-muted-warm: #000000;
   --color-text-on-dark: #dcd6c8;
 
@@ -588,8 +588,8 @@ code {
 .blog-article-content ul,
 .blog-article-content ol { margin: 1.25rem 0 1.5rem; padding-left: 1.5rem; }
 .blog-article-content li { margin: 0.5rem 0; padding-left: 0.25rem; }
-.blog-article-content li::marker { color: #8b671f; }
-.blog-article-content a { color: #795915; text-decoration: underline; text-decoration-color: #d6a549; text-underline-offset: 0.2em; }
+.blog-article-content li::marker { color: var(--color-marigold); }
+.blog-article-content a { color: #000000; text-decoration: underline; text-decoration-color: #d6a549; text-underline-offset: 0.2em; }
 .blog-article-content blockquote {
   border-left: 3px solid var(--color-marigold);
   background: var(--color-cream);

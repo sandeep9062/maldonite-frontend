@@ -105,18 +105,18 @@ export default function IndustriesPageClient() {
       <section className="relative border-b border-border-warm bg-cream px-5 pb-16 pt-32 dark:border-white/10 dark:bg-ink sm:px-8 sm:pb-20 sm:pt-40 lg:pb-24">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.4fr_0.6fr] lg:items-end lg:gap-16">
           <div>
-            <div className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#5A544B] dark:text-text-on-dark/75">
+            <div className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#000000] dark:text-text-on-dark/75">
               <span className="h-px w-8 bg-gold" />
               Who we build for
             </div>
             <h1 className="max-w-5xl font-heading text-5xl font-bold leading-[0.96] tracking-[-0.06em] sm:text-6xl lg:text-7xl">
               Industry is context.
               <br />
-              <span className="text-[#765616] dark:text-pale-marigold">
+              <span className="text-[#000000] dark:text-pale-marigold">
                 Better work is the goal.
               </span>
             </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#5A544B] dark:text-text-on-dark/80 sm:text-xl">
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#000000] dark:text-text-on-dark/80 sm:text-xl">
               Every sector has its own language, friction, and pace. We learn
               what makes yours different, then build the digital tools that
               move it forward.
@@ -124,7 +124,7 @@ export default function IndustriesPageClient() {
           </div>
 
           <div className="rounded-[24px] border border-border-warm bg-white p-6 dark:border-white/15 dark:bg-black sm:p-7">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#5A544B] dark:text-text-on-dark/70">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#000000] dark:text-text-on-dark/70">
               Our starting point
             </p>
             <p className="mt-4 font-heading text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
@@ -132,13 +132,13 @@ export default function IndustriesPageClient() {
             </p>
             <Link
               href="#sectors"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-dark transition hover:text-[#765616] dark:text-text-on-dark dark:hover:text-pale-marigold"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-dark transition hover:text-[#000000] dark:text-text-on-dark dark:hover:text-pale-marigold"
             >
               Explore the sectors <ArrowDownRight size={17} className="text-gold-text dark:text-gold" />
             </Link>
           </div>
         </div>
-        <div className="mx-auto mt-14 flex max-w-7xl flex-wrap gap-x-8 gap-y-3 border-t border-border-warm pt-5 text-xs font-semibold uppercase tracking-[0.14em] text-[#5A544B] dark:border-white/15 dark:text-text-on-dark/70 sm:mt-20">
+        <div className="mx-auto mt-14 flex max-w-7xl flex-wrap gap-x-8 gap-y-3 border-t border-border-warm pt-5 text-xs font-semibold uppercase tracking-[0.14em] text-[#000000] dark:border-white/15 dark:text-text-on-dark/70 sm:mt-20">
           <span>Digital products</span><span className="text-gold">/</span>
           <span>Business platforms</span><span className="text-gold">/</span>
           <span>Automation & integrations</span>
@@ -149,12 +149,12 @@ export default function IndustriesPageClient() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-col justify-between gap-5 sm:mb-12 sm:flex-row sm:items-end">
             <div>
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#765616] dark:text-pale-marigold">Where we can help</p>
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#000000] dark:text-pale-marigold">Where we can help</p>
               <h2 className="font-heading text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
                 Different worlds, shared ambition.
               </h2>
             </div>
-            <p className="max-w-lg text-sm leading-relaxed text-[#5A544B] dark:text-text-on-dark/75 sm:text-base">
+            <p className="max-w-lg text-sm leading-relaxed text-[#000000] dark:text-text-on-dark/75 sm:text-base">
               From customer-facing experiences to the systems that keep a team
               moving, we work across the full product journey.
             </p>
@@ -172,23 +172,23 @@ export default function IndustriesPageClient() {
                     <span className="grid h-12 w-12 place-items-center rounded-2xl bg-pale-marigold text-dark dark:bg-black dark:text-gold">
                       <Icon size={21} strokeWidth={1.8} />
                     </span>
-                    <span className="font-heading text-sm font-bold tracking-wide text-[#8A857B] dark:text-text-on-dark/45">
+                    <span className="font-heading text-sm font-bold tracking-wide text-[#6B7280] dark:text-text-on-dark/45">
                       {industry.number}
                     </span>
                   </div>
                   <h3 className="mt-8 font-heading text-xl font-bold tracking-tight sm:text-2xl">
                     {industry.name}
                   </h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#5A544B] dark:text-text-on-dark/75">
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#000000] dark:text-text-on-dark/75">
                     {industry.description}
                   </p>
                   <div className="mt-5 border-t border-border-warm pt-4 dark:border-white/15">
-                    <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#765616] dark:text-pale-marigold">
+                    <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#000000] dark:text-pale-marigold">
                       Potential focus
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {industry.focus.map((item) => (
-                        <span key={item} className="rounded-full bg-cream px-2.5 py-1 text-[10px] font-medium text-[#5A544B] dark:bg-black dark:text-text-on-dark/80">
+                        <span key={item} className="rounded-full bg-cream px-2.5 py-1 text-[10px] font-medium text-[#000000] dark:bg-black dark:text-text-on-dark/80">
                           {item}
                         </span>
                       ))}
@@ -197,7 +197,7 @@ export default function IndustriesPageClient() {
                   <Link
                     href="/quote"
                     aria-label={`Discuss a ${industry.name} project`}
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-dark transition-colors group-hover:text-[#765616] dark:text-text-on-dark dark:group-hover:text-pale-marigold"
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-dark transition-colors group-hover:text-[#000000] dark:text-text-on-dark dark:group-hover:text-pale-marigold"
                   >
                     Discuss a project <ArrowRight size={15} className="text-gold-text transition-transform group-hover:translate-x-1 dark:text-gold" />
                   </Link>
@@ -211,7 +211,7 @@ export default function IndustriesPageClient() {
       <section className="bg-cream px-5 py-16 dark:bg-ink sm:px-8 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 max-w-3xl sm:mb-14">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#765616] dark:text-pale-marigold">How we get there</p>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#000000] dark:text-pale-marigold">How we get there</p>
             <h2 className="font-heading text-3xl font-bold tracking-[-0.04em] sm:text-4xl lg:text-5xl">
               Good technology starts with good questions.
             </h2>
@@ -219,9 +219,9 @@ export default function IndustriesPageClient() {
           <div className="grid gap-8 border-t border-border-warm dark:border-white/15 md:grid-cols-3 md:gap-6">
             {approach.map((step) => (
               <div key={step.number} className="pt-5 sm:pt-7">
-                <p className="mb-6 font-heading text-sm font-bold text-[#765616] dark:text-pale-marigold">{step.number} <span className="ml-2 inline-block h-px w-10 align-middle bg-gold/60" /></p>
+                <p className="mb-6 font-heading text-sm font-bold text-[#000000] dark:text-pale-marigold">{step.number} <span className="ml-2 inline-block h-px w-10 align-middle bg-gold/60" /></p>
                 <h3 className="font-heading text-xl font-bold tracking-tight sm:text-2xl">{step.title}</h3>
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#5A544B] dark:text-text-on-dark/75">{step.text}</p>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#000000] dark:text-text-on-dark/75">{step.text}</p>
               </div>
             ))}
           </div>

@@ -79,7 +79,7 @@ const TestimonialCard = ({ t }: { t: Testimonial }) => {
           onError={() => setAvatarFailed(true)}
         />
       ) : (
-        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-gold to-amber-700 flex items-center justify-center text-[11px] font-bold text-black flex-shrink-0 ring-2 ring-gold/20">
+        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-gold to-pale-marigold flex items-center justify-center text-[11px] font-bold text-black flex-shrink-0 ring-2 ring-gold/20">
           {t.name.charAt(0).toUpperCase()}
         </div>
       )}
@@ -173,7 +173,7 @@ const Testimonials = () => {
                 {testimonials.slice(0, 4).map((t, i) => (
                   <div
                     key={i}
-                    className="w-8 h-8 rounded-full ring-2 ring-white dark:ring-darkbg2 bg-gradient-to-br from-gold to-amber-700 flex items-center justify-center text-[9px] font-bold text-black flex-shrink-0"
+                    className="w-8 h-8 rounded-full ring-2 ring-white dark:ring-darkbg2 bg-gradient-to-br from-gold to-pale-marigold flex items-center justify-center text-[9px] font-bold text-black flex-shrink-0"
                     style={{ zIndex: 4 - i }}
                   >
                     {t.name.charAt(0)}

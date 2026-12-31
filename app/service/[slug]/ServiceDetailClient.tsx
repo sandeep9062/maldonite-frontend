@@ -78,7 +78,7 @@ export default function ServiceDetailClient({
   if (!currentService) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-white text-dark dark:bg-black dark:text-text-on-dark">
-        <p className="text-xl font-medium text-[#5A544B] dark:text-text-on-dark/75">
+        <p className="text-xl font-medium text-[#000000] dark:text-text-on-dark/75">
           Service not found or an error occurred.
         </p>
       </main>
@@ -107,7 +107,7 @@ export default function ServiceDetailClient({
         className="mx-auto max-w-7xl"
       >
         <motion.div variants={sectionVariants} className="mb-8">
-          <Link href="/services" className="group inline-flex items-center gap-3 text-sm font-semibold text-[#5A544B] transition-colors hover:text-dark dark:text-text-on-dark/75 dark:hover:text-white">
+          <Link href="/services" className="group inline-flex items-center gap-3 text-sm font-semibold text-[#000000] transition-colors hover:text-dark dark:text-text-on-dark/75 dark:hover:text-white">
             <span className="grid h-10 w-10 place-items-center rounded-full border border-border-warm transition-colors group-hover:border-gold group-hover:bg-cream dark:border-white/15 dark:group-hover:bg-ink"><ArrowLeft size={17} /></span>
             <span>All services</span>
           </Link>
@@ -115,7 +115,7 @@ export default function ServiceDetailClient({
 
         <motion.header variants={sectionVariants} className="grid items-end gap-8 border-b border-border-warm pb-8 dark:border-white/15 lg:grid-cols-[1fr_auto] lg:pb-12">
           <div className="max-w-4xl">
-            <div className="mb-5 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#5A544B] dark:text-text-on-dark/75">
+            <div className="mb-5 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#000000] dark:text-text-on-dark/75">
               <span className="h-px w-8 bg-gold" />
               <span>{currentService.category || "Maldonite services"}</span>
               <span className="text-gold">/</span>
@@ -125,7 +125,7 @@ export default function ServiceDetailClient({
               {ServiceIcon && <span className="mt-1 hidden h-14 w-14 shrink-0 place-items-center rounded-2xl bg-cream text-dark dark:bg-ink dark:text-gold sm:grid"><ServiceIcon className="text-2xl" /></span>}
               <h1 className="font-heading text-4xl font-bold leading-[0.98] tracking-[-0.055em] sm:text-6xl lg:text-7xl">{currentService.title}</h1>
             </div>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#5A544B] dark:text-text-on-dark/75 sm:text-xl">{currentService.desc}</p>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#000000] dark:text-text-on-dark/75 sm:text-xl">{currentService.desc}</p>
           </div>
           <button
             onClick={handleLike}
@@ -164,7 +164,7 @@ export default function ServiceDetailClient({
               { label: "Best for", value: currentService.targetAudience, Icon: Users },
             ].filter((item) => item.value).map(({ label, value, Icon: DetailIcon }) => (
               <div key={label} className="bg-white p-5 dark:bg-black sm:p-7">
-                <div className="mb-5 flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-[0.16em] text-[#5A544B] dark:text-text-on-dark/75">{label}</span><DetailIcon size={19} className="text-gold" /></div>
+                <div className="mb-5 flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-[0.16em] text-[#000000] dark:text-text-on-dark/75">{label}</span><DetailIcon size={19} className="text-gold" /></div>
                 <p className="text-base font-semibold leading-relaxed">{value}</p>
               </div>
             ))}
@@ -173,7 +173,7 @@ export default function ServiceDetailClient({
 
         {currentService.points && currentService.points.length > 0 && (
           <motion.section variants={sectionVariants} className="py-12 sm:py-16">
-            <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div><p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">02 / Capabilities</p><h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">What’s included</h2></div><p className="max-w-md text-sm leading-relaxed text-[#5A544B] dark:text-text-on-dark/75">The essential pieces, brought together to make the whole experience work better.</p></div>
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div><p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">02 / Capabilities</p><h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">What’s included</h2></div><p className="max-w-md text-sm leading-relaxed text-[#000000] dark:text-text-on-dark/75">The essential pieces, brought together to make the whole experience work better.</p></div>
             <div className="grid gap-3 sm:grid-cols-2">
               {currentService.points.map((point, index) => <div key={index} className="flex items-start gap-4 rounded-2xl border border-border-warm bg-white p-5 dark:border-white/15 dark:bg-ink sm:p-6"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-pale-marigold text-dark"><CheckCircle size={16} /></span><p className="pt-1 text-sm font-medium leading-relaxed sm:text-base">{point}</p></div>)}
             </div>
@@ -197,7 +197,7 @@ export default function ServiceDetailClient({
           <motion.section variants={sectionVariants} className="grid gap-6 rounded-[28px] bg-dark p-7 text-text-on-dark dark:bg-ink sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:p-14"><div><p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">Why Maldonite</p><h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">A thoughtful partner, from first sketch to launch.</h2></div><div className="border-l-2 border-gold pl-5 sm:pl-7"><div className="mb-4 flex items-center gap-3"><Award size={21} className="text-gold" /><span className="text-sm font-semibold">Our commitment</span></div><p className="text-base leading-relaxed text-text-on-dark sm:text-lg">{currentService.whyChooseUs}</p></div></motion.section>
         )}
 
-        {(currentService.tags?.length || currentService.keywords?.length) ? <motion.section variants={sectionVariants} className="flex flex-wrap items-center gap-2 border-t border-border-warm pt-8 dark:border-white/15">{[...(currentService.tags || []), ...(currentService.keywords || [])].map((term, index) => <span key={`${term}-${index}`} className="rounded-full bg-cream px-3.5 py-2 text-xs font-medium text-[#5A544B] dark:bg-ink dark:text-text-on-dark/80"><Tag size={12} className="mr-1.5 inline text-gold" />{term}</span>)}</motion.section> : null}
+        {(currentService.tags?.length || currentService.keywords?.length) ? <motion.section variants={sectionVariants} className="flex flex-wrap items-center gap-2 border-t border-border-warm pt-8 dark:border-white/15">{[...(currentService.tags || []), ...(currentService.keywords || [])].map((term, index) => <span key={`${term}-${index}`} className="rounded-full bg-cream px-3.5 py-2 text-xs font-medium text-[#000000] dark:bg-ink dark:text-text-on-dark/80"><Tag size={12} className="mr-1.5 inline text-gold" />{term}</span>)}</motion.section> : null}
 
         {currentService.cta && (
           <motion.section variants={sectionVariants} className="mt-12 overflow-hidden rounded-[28px] bg-gold p-7 text-dark sm:p-10 lg:p-14"><div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end"><div className="max-w-3xl"><p className="mb-4 text-xs font-bold uppercase tracking-[0.2em]">Ready when you are</p><h2 className="font-heading text-3xl font-bold leading-tight tracking-tight sm:text-5xl">Let’s make the next move count.</h2><p className="mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">{currentService.cta}</p></div><Link href="/contact" className="inline-flex w-fit items-center gap-3 rounded-full bg-dark px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-black">Talk to our team <ArrowLeft className="rotate-180" size={16} /></Link></div></motion.section>

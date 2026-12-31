@@ -195,14 +195,14 @@ function Cell({ value }: { value: Cell }) {
   if (value === false) {
     return (
       <Minus
-        className="mx-auto h-4 w-4 text-[#8A857B] dark:text-white/30"
+        className="mx-auto h-4 w-4 text-[#6B7280] dark:text-white/30"
         strokeWidth={2}
         aria-label="Not included"
       />
     );
   }
   return (
-    <span className="text-sm text-[#5A544B] dark:text-text-on-dark/85">{value}</span>
+    <span className="text-sm text-[#000000] dark:text-text-on-dark/85">{value}</span>
   );
 }
 
@@ -236,10 +236,10 @@ export default function PricingPage() {
           <h1 className="mx-auto mt-5 max-w-4xl font-heading text-4xl font-bold leading-[1.04] tracking-[-0.045em] sm:text-5xl md:text-6xl">
             Pricing built like the work
             <br />
-            <span className="text-[#765616] dark:text-pale-marigold">solid, considered, built to last.</span>
+            <span className="text-[#000000] dark:text-pale-marigold">solid, considered, built to last.</span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-balance text-base leading-relaxed text-[#5A544B] dark:text-text-on-dark/80 md:text-lg">
+          <p className="mx-auto mt-6 max-w-2xl text-balance text-base leading-relaxed text-[#000000] dark:text-text-on-dark/80 md:text-lg">
             Three packages, priced in USD with INR equivalents — fifty percent
             advance, the balance on go-live. No hidden charges, ever.
           </p>
@@ -270,7 +270,7 @@ export default function PricingPage() {
             ].map((chip) => (
               <span
                 key={chip.label}
-                className="inline-flex items-center gap-2 rounded-full border border-border-warm bg-white px-3.5 py-1.5 text-xs font-medium text-[#5A544B] dark:border-white/15 dark:bg-ink dark:text-text-on-dark/80"
+                className="inline-flex items-center gap-2 rounded-full border border-border-warm bg-white px-3.5 py-1.5 text-xs font-medium text-[#000000] dark:border-white/15 dark:bg-ink dark:text-text-on-dark/80"
               >
                 <chip.icon className="h-3.5 w-3.5 text-gold" />
                 {chip.label}
@@ -309,7 +309,7 @@ export default function PricingPage() {
                 <h2 className="font-heading text-2xl font-bold text-dark dark:text-text-on-dark">
                   {tier.name}
                 </h2>
-                <p className="mt-2 text-sm font-medium uppercase tracking-widest text-[#765616] dark:text-pale-marigold">
+                <p className="mt-2 text-sm font-medium uppercase tracking-widest text-[#000000] dark:text-pale-marigold">
                   {tier.type}
                 </p>
 
@@ -319,7 +319,7 @@ export default function PricingPage() {
                     ${dollars(tier.usd)}
                   </span>
                 </div>
-                <div className="mt-1 flex items-center gap-2 text-xs text-[#5A544B] dark:text-text-on-dark/75">
+                <div className="mt-1 flex items-center gap-2 text-xs text-[#000000] dark:text-text-on-dark/75">
                   <span>≈ ₹{currency(tier.inr)}</span>
                 </div>
 
@@ -334,7 +334,7 @@ export default function PricingPage() {
                   {tier.bullets.map((b) => (
                     <li
                       key={b}
-                      className="flex items-start gap-3 text-sm text-[#5A544B] dark:text-text-on-dark/85"
+                      className="flex items-start gap-3 text-sm text-[#000000] dark:text-text-on-dark/85"
                     >
                       <Check
                         className="mt-0.5 h-4 w-4 shrink-0 text-gold-text dark:text-gold"
@@ -345,7 +345,7 @@ export default function PricingPage() {
                   ))}
                 </ul>
 
-                <p className="mt-6 text-xs leading-relaxed text-[#5A544B] dark:text-text-on-dark/75">
+                <p className="mt-6 text-xs leading-relaxed text-[#000000] dark:text-text-on-dark/75">
                   Best suited for: {tier.suitedFor}
                 </p>
 
@@ -375,7 +375,7 @@ export default function PricingPage() {
             <h2 className="mt-3 text-center font-heading text-3xl font-bold tracking-tight text-dark dark:text-text-on-dark sm:text-4xl">
               Full feature comparison
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-center leading-relaxed text-[#5A544B] dark:text-text-on-dark/75">
+            <p className="mx-auto mt-3 max-w-xl text-center leading-relaxed text-[#000000] dark:text-text-on-dark/75">
               Everything committed to in writing — and delivered before time,
               wherever we can.
             </p>
@@ -386,7 +386,7 @@ export default function PricingPage() {
               <table className="w-full min-w-[760px] border-collapse text-left">
                 <thead>
                   <tr className="border-b border-border-warm bg-cream dark:border-white/15 dark:bg-black">
-                    <th className="w-56 px-5 py-5 text-sm font-bold uppercase tracking-wider text-[#5A544B] dark:text-text-on-dark/75">
+                    <th className="w-56 px-5 py-5 text-sm font-bold uppercase tracking-wider text-[#000000] dark:text-text-on-dark/75">
                       Feature
                     </th>
                     {TIERS.map((tier) => (
@@ -399,7 +399,7 @@ export default function PricingPage() {
                         <div
                           className={`text-base font-semibold ${
                             tier.badge === "popular"
-                              ? "text-[#765616] dark:text-pale-marigold"
+                              ? "text-[#000000] dark:text-pale-marigold"
                               : "text-dark dark:text-text-on-dark"
                           }`}
                         >
@@ -407,12 +407,12 @@ export default function PricingPage() {
                         </div>
                         <div className="mt-0.5 text-sm font-bold text-dark dark:text-gold">
                           ${dollars(tier.usd)}
-                          <span className="ml-1.5 font-normal text-[#5A544B] dark:text-text-on-dark/70">
+                          <span className="ml-1.5 font-normal text-[#000000] dark:text-text-on-dark/70">
                             ≈ ₹{currency(tier.inr)}
                           </span>
                         </div>
                         {tier.badge && (
-                          <div className="mt-1 text-xs font-semibold text-[#765616] dark:text-pale-marigold">
+                          <div className="mt-1 text-xs font-semibold text-[#000000] dark:text-pale-marigold">
                             Most popular
                           </div>
                         )}
@@ -422,7 +422,7 @@ export default function PricingPage() {
                 </thead>
                 <tbody>
                   <tr className="border-b border-border-warm hover:bg-cream/60 dark:border-white/10 dark:hover:bg-black/50">
-                    <td className="px-5 py-4 text-sm font-medium text-[#5A544B] dark:text-text-on-dark/75">
+                    <td className="px-5 py-4 text-sm font-medium text-[#000000] dark:text-text-on-dark/75">
                       Website type
                     </td>
                     {TIERS.map((tier) => (
@@ -437,7 +437,7 @@ export default function PricingPage() {
                     ))}
                   </tr>
                   <tr className="border-b border-border-warm hover:bg-cream/60 dark:border-white/10 dark:hover:bg-black/50">
-                    <td className="px-5 py-4 text-sm font-medium text-[#5A544B] dark:text-text-on-dark/75">
+                    <td className="px-5 py-4 text-sm font-medium text-[#000000] dark:text-text-on-dark/75">
                       Delivery time
                     </td>
                     {TIERS.map((tier) => (
@@ -456,7 +456,7 @@ export default function PricingPage() {
                       key={row.feature}
                       className="border-b border-border-warm last:border-0 hover:bg-cream/60 dark:border-white/10 dark:hover:bg-black/50"
                     >
-                      <td className="px-5 py-4 text-sm font-medium text-[#5A544B] dark:text-text-on-dark/75">
+                      <td className="px-5 py-4 text-sm font-medium text-[#000000] dark:text-text-on-dark/75">
                         {row.feature}
                       </td>
                       {row.values.map((v, i) => (
@@ -474,7 +474,7 @@ export default function PricingPage() {
                     </tr>
                   ))}
                   <tr>
-                    <td className="px-5 py-5 text-sm font-bold uppercase tracking-wider text-[#5A544B] dark:text-text-on-dark/75">
+                    <td className="px-5 py-5 text-sm font-bold uppercase tracking-wider text-[#000000] dark:text-text-on-dark/75">
                       Best suited for
                     </td>
                     {TIERS.map((tier) => (
@@ -527,7 +527,7 @@ export default function PricingPage() {
                 <p className="font-semibold text-dark dark:text-text-on-dark">
                   {f.title}
                 </p>
-                <p className="mt-0.5 text-sm text-[#5A544B] dark:text-text-on-dark/75">
+                <p className="mt-0.5 text-sm text-[#000000] dark:text-text-on-dark/75">
                   {f.text}
                 </p>
               </div>
