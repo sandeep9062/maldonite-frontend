@@ -1,24 +1,19 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
-import Features from "@/components/home/Features";
-import PortfolioPreview from "@/components/home/PortfolioPreview";
-import Testimonials from "@/components/home/Testimonials";
-import WhyUs from "@/components/home/WhyUs";
-import CTAWithForm from "@/components/CTAWithForm";
-import PopupFormModal from "@/components/PopupFormModal";
-import Services from "@/components/Services";
-import DeveloperSection from "@/components/home/DeveloperSection";
-import BubbleWrapper from "@/components/home/BubbleWrapper";
-import TechStack from "@/components/home/TechStack";
-import DiscountCTA from "@/components/home/DiscountCTA";
-import QuickLinks from "@/components/QuickLinks";
+import TechStrip from "@/components/home/TechStrip";
+import HomeServices from "@/components/home/HomeServices";
+import HomeWork from "@/components/home/HomeWork";
+import HomeProcess from "@/components/home/HomeProcess";
+import HomeIndustries from "@/components/home/HomeIndustries";
+import HomeTestimonials from "@/components/home/HomeTestimonials";
+import HomeFAQ from "@/components/home/HomeFAQ";
 
 export const metadata: Metadata = {
-  title: "Maldonite | Igniting Innovation with Scalable Code",
+  title: "Maldonite | Web Apps, SaaS & AI Product Development",
   description:
-    "Maldonite is a full-stack development agency specializing in Next.js, MERN, AI integration, UI/UX design, and SaaS development. Build high-performing, modern projects with a team that treats your vision like gold.",
+    "Maldonite is a full-stack development agency specializing in Next.js, MERN, AI integration, UI/UX design, and SaaS development. Build high-performing, modern projects with a team that treats your vision like gold-accent.",
   openGraph: {
-    title: "Maldonite | Igniting Innovation with Scalable Code",
+    title: "Maldonite | Web Apps, SaaS & AI Product Development",
     description:
       "Maldonite is a full-stack development agency specializing in Next.js, MERN, AI integration, UI/UX design, and SaaS development.",
     url: "https://www.maldonite.com",
@@ -36,27 +31,27 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      {/* Full background canvas — sits at top-0 behind the fixed transparent
-          header so the navbar natively blends into the hero gradient. */}
-      <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#fdf4e3] via-white to-white dark:from-darkbg2 dark:via-navy dark:to-navy">
-        {/* Soft warm radial glow behind the top header area for depth */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[460px] bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-amber-100/40 via-white to-white dark:from-amber-200/10 dark:via-white/[0.03] dark:to-transparent" />
+      {/* Hero canvas sits behind the fixed transparent header so the navbar
+          blends into it. Soft grey wash in light mode, primary black in dark. */}
+      <div className="relative overflow-hidden bg-gradient-to-b from-soft via-white to-white dark:from-card-dark dark:via-ink-black dark:to-ink-black">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-gold-accent/10 blur-3xl dark:bg-gold-accent/10"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(11,11,12,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,11,12,0.04)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)] dark:[background-image:linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)]"
+        />
         <Hero />
       </div>
 
-      <Services />
-
-      {/* <BubbleWrapper /> */}
-
-      <WhyUs />
-      <Features />
-      <PortfolioPreview />
-
-      <Testimonials />
-
-      <PopupFormModal />
-      <QuickLinks />
-      <CTAWithForm />
+      <TechStrip />
+      <HomeServices />
+      <HomeWork />
+      <HomeProcess />
+      <HomeIndustries />
+      <HomeTestimonials />
+      <HomeFAQ />
     </>
   );
 }

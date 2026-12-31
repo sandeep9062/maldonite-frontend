@@ -93,6 +93,20 @@ html.lenis {
   --color-darkbg1: #0d1321;     /* = navy. Global shell / header / footer background */
   --color-darkbg2: #0f111a;     /* Slightly darker — card & section surfaces sitting on darkbg1 */
 
+  /* --- Homepage palette (2026-12) ---
+     Neutral ink + amber system used by the homepage sections
+     (app/page.tsx, components/home/Hero|TechStrip|Home*). Gold-accent is a
+     FILL colour: always pair it with dark text (text-ink). It fails contrast
+     as text on white, so use text-ink for words and gold-accent for
+     buttons, chips, icons, markers and highlights. */
+  --color-ink: #111113;          /* Primary text */
+  --color-ink-muted: #4a4a52;    /* Secondary text */
+  --color-ink-black: #0b0b0c;    /* Primary black — buttons, dark bands, dark-mode bg */
+  --color-gold-accent: #e8ae2c;  /* Accent gold — fills only, dark text on it */
+  --color-soft: #f4f4f2;         /* Soft grey section background */
+  --color-line: #e2e2e4;         /* Borders / dividers */
+  --color-card-dark: #2a2a2e;    /* Dark cards / dark-mode surfaces */
+
   /* --- Silver / neutrals --- */
   --color-silver: #c0c0c0;      /* Icons, text highlights, metal accents */
   --color-white: #ffffff;       /* Text, light-mode background */

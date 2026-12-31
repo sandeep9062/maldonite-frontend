@@ -26,13 +26,13 @@ const ToggleButton = () => {
   return (
     <button
       onClick={toggleTheme}
-      className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+      className="p-2 rounded-full text-navy hover:bg-gold/10 dark:text-white dark:hover:bg-gold/15 transition-colors"
       aria-label="Toggle Dark Mode"
     >
       {isDark ? (
         <SunIcon className="text-gold w-5 h-5" />
       ) : (
-        <MoonIcon className="text-gray-700 w-5 h-5" />
+        <MoonIcon className="text-navy/80 w-5 h-5" />
       )}
     </button>
   );

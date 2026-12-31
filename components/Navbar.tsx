@@ -2,11 +2,28 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
-import { Menu, X, ChevronDown, ChevronUp } from "lucide-react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { usePathname } from "next/navigation";
-import ToggleButton from "./ToggleButton";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  Menu,
+  X,
+  ChevronDown,
+  ChevronRight,
+  ArrowRight,
+  ArrowUpRight,
+  Mail,
+  Phone,
+  Briefcase,
+  FolderKanban,
+  Boxes,
+  Building2,
+  Workflow,
+  Users,
+  Newspaper,
+  Sparkles,
+  Bot,
+} from "lucide-react";
 import {
   FaCode,
   FaPaintBrush,
@@ -17,6 +34,7 @@ import {
   FaCloud,
   FaCogs,
 } from "react-icons/fa";
+import ToggleButton from "./ToggleButton";
 import { getNavbarData } from "@/app/actions/navbarData";
 
 const iconMap: Record<
@@ -33,41 +51,83 @@ const iconMap: Record<
   FaCogs,
 };
 
-const navLinks = [
-  { name: "About Us", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Pricing", href: "/pricing" },
-  { name: "Process", href: "/process" },
+type MenuItem = {
+  name: string;
+  href: string;
+  desc: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+};
 
-  { name: "Portfolio", href: "/portfolio" },
+// Grouped navigation — fewer top-level choices, every route still reachable.
+const workItems: MenuItem[] = [
+  {
+    name: "Portfolio",
+    href: "/portfolio",
+    desc: "Selected client work and case studies",
+    icon: Briefcase,
+  },
+  {
+    name: "Projects",
+    href: "/projects",
+    desc: "Featured builds across industries",
+    icon: FolderKanban,
+  },
+  {
+    name: "SaaS Products",
+    href: "/products",
+    desc: "Products we've designed and built",
+    icon: Boxes,
+  },
+];
 
-  { name: "Meet Maldo", href: "/maldo" },
-  { name: "Blogs", href: "/blog" },
+const companyItems: MenuItem[] = [
+  {
+    name: "About us",
+    href: "/about",
+    desc: "Our story, mission and team",
+    icon: Building2,
+  },
 
-  { name: "Contact", href: "/contact" },
+  {
+    name: "Careers",
+    href: "/career",
+    desc: "Join our remote-first team",
+    icon: Users,
+  },
+  {
+    name: "Blog",
+    href: "/blog",
+    desc: "Notes on software, AI and growth",
+    icon: Newspaper,
+  },
+];
+
+type TopItem =
+  | { kind: "link"; name: string; href: string }
+  | { kind: "menu"; id: "services" | "work" | "company"; name: string };
+
+const topItems: TopItem[] = [
+  { kind: "menu", id: "services", name: "Services" },
+  { kind: "menu", id: "work", name: "Work" },
+  { kind: "link", name: "Industries", href: "/industries" },
+  { kind: "link", name: "Pricing", href: "/pricing" },
+  { kind: "menu", id: "company", name: "Company" },
 ];
 
 // Dropdown-close grace period. Mirrors --duration-fast (MOTION DURATION
-// TOKENS in globals.css); reading the CSS var from JS is not worth the
-// runtime cost here, so this constant documents the coupling instead.
+// TOKENS in globals.css).
 const NAVBAR_DROPDOWN_CLOSE_DELAY_MS = 300;
 
 export default function Navbar() {
-  const [navbarData, setNavbarData] = useState<{siteSettings: any, services: any[]}>({siteSettings: null, services: []});
-  const [isLoading, setIsLoading] = useState(true);
+  const [navbarData, setNavbarData] = useState<{
+    siteSettings: any;
+    services: any[];
+  }>({ siteSettings: null, services: [] });
 
   useEffect(() => {
-    async function fetchData() {
-      try {
-        const data = await getNavbarData();
-        setNavbarData(data);
-      } catch (error) {
-        console.error("Failed to fetch navbar data:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    fetchData();
+    getNavbarData()
+      .then(setNavbarData)
+      .catch((error) => console.error("Failed to fetch navbar data:", error));
   }, []);
 
   const { siteSettings, services } = navbarData;
@@ -77,492 +137,644 @@ export default function Navbar() {
   useEffect(() => setLogoFailed(false), [logoUrl]);
   const logoSrc = !logoUrl || logoFailed ? "/ignot-logo.png" : logoUrl;
 
-  // Helper function to get icon component dynamically
-  const getIconComponent = (iconName: string | undefined) => {
-    if (!iconName || typeof iconName !== "string") return null;
+  const email: string | undefined = siteSettings?.email;
+  const phone: string | undefined = siteSettings?.contactNo1;
 
-    // Try to get the icon from the iconMap
-    const IconComponent = iconMap[iconName];
-    return IconComponent || null;
-  };
-
-  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState<string | null>(null);
   const pathname = usePathname();
-  const menuRef = useRef<HTMLDivElement>(null);
-  const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const closeTimer = useRef<NodeJS.Timeout | null>(null);
 
-  // Track scroll position to switch navbar background when scrolled down
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close drawer on outside click
+  // Close everything on navigation
   useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setOpen(false);
+    setOpenMenu(null);
+    setMobileOpen(false);
+    setMobileSection(null);
+  }, [pathname]);
+
+  // Lock page scroll while the mobile panel is open
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  // Escape closes any open menu
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenMenu(null);
+        setMobileOpen(false);
       }
-    }
-    if (open) document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [open]);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
-  const handleMouseEnter = () => {
-    if (dropdownTimeoutRef.current) {
-      clearTimeout(dropdownTimeoutRef.current);
-    }
-    setServicesDropdownOpen(true);
+  const openNow = useCallback((id: string) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setOpenMenu(id);
+  }, []);
+  const closeSoon = useCallback(() => {
+    closeTimer.current = setTimeout(
+      () => setOpenMenu(null),
+      NAVBAR_DROPDOWN_CLOSE_DELAY_MS,
+    );
+  }, []);
+
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
+  const menuActive = (id: string) => {
+    if (id === "services")
+      return pathname === "/services" || pathname.startsWith("/service/");
+    if (id === "work") return workItems.some((i) => isActive(i.href));
+    if (id === "company") return companyItems.some((i) => isActive(i.href));
+    return false;
   };
 
-  const handleMouseLeave = () => {
-    dropdownTimeoutRef.current = setTimeout(() => {
-      setServicesDropdownOpen(false);
-    }, NAVBAR_DROPDOWN_CLOSE_DELAY_MS); // = --duration-fast
+  const renderServiceIcon = (name?: string) => {
+    const Icon = name ? iconMap[name] : undefined;
+    return Icon ? (
+      <Icon size={15} className="text-gold-text dark:text-gold" />
+    ) : (
+      <Sparkles size={15} className="text-gold-text dark:text-gold" />
+    );
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      setServicesDropdownOpen(!servicesDropdownOpen);
-    } else if (e.key === "Escape") {
-      setServicesDropdownOpen(false);
-    }
+  const topLinkClass = (active: boolean, open = false) =>
+    `relative inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+      active
+        ? "text-navy dark:text-white bg-gold/15"
+        : open
+          ? "text-navy dark:text-white bg-navy/5 dark:bg-white/10"
+          : "text-navy/75 dark:text-white/75 hover:text-navy dark:hover:text-white hover:bg-navy/5 dark:hover:bg-white/10"
+    }`;
+
+  const panelClass =
+    "absolute top-full mt-3 overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-[0_30px_70px_-25px_rgba(13,19,33,0.4)] z-(--z-dropdown) dark:border-white/10 dark:bg-darkbg2";
+
+  const panelMotion = {
+    initial: { opacity: 0, y: -6, scale: 0.98 },
+    animate: { opacity: 1, y: 0, scale: 1 },
+    exit: { opacity: 0, y: -6, scale: 0.98 },
+    transition: { duration: 0.18, ease: "easeOut" as const },
   };
+
+  const renderMenuRow = (item: MenuItem) => {
+    const Icon = item.icon;
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        role="menuitem"
+        className={`group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-gold/10 ${
+          isActive(item.href) ? "bg-gold/10" : ""
+        }`}
+      >
+        <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-navy/10 bg-white text-navy transition-colors group-hover:border-gold/50 group-hover:text-gold-text dark:border-white/10 dark:bg-white/5 dark:text-white dark:group-hover:text-gold">
+          <Icon size={16} />
+        </span>
+        <span className="min-w-0">
+          <span className="flex items-center gap-1 text-sm font-semibold text-navy dark:text-white">
+            {item.name}
+            <ArrowRight
+              size={13}
+              className="-translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 text-gold-text dark:text-gold"
+            />
+          </span>
+          <span className="mt-0.5 block text-xs text-slate-600 dark:text-silver">
+            {item.desc}
+          </span>
+        </span>
+      </Link>
+    );
+  };
+
+  const mobileRowClass = (active: boolean) =>
+    `flex w-full items-center justify-between rounded-xl px-3 py-3 text-base font-medium transition-colors ${
+      active
+        ? "bg-gold/10 text-gold-text dark:text-gold"
+        : "text-navy dark:text-white hover:bg-navy/5 dark:hover:bg-white/5"
+    }`;
 
   return (
-    <header
-      className={`fixed top-0 left-0 w-full z-(--z-navbar) transition-all duration-300 text-navy dark:text-white ${
-        scrolled
-          ? "bg-white/95 dark:bg-navy/95 shadow-md backdrop-blur-md "
-          : "bg-transparent shadow-none border-none"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-8 pt-6 pb-4 flex justify-between items-center">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-[4px] sm:gap-[6px]">
-          <Image
-            src={logoSrc}
-            alt="Maldonite"
-            width={36}
-            height={36}
-            className="object-contain sm:w-[42px] sm:h-[42px]"
-            onError={() => setLogoFailed(true)}
-          />
-          <div>
-            <h1 className="text-base sm:text-xl font-semibold mt-1 sm:mt-2 leading-none">
-              Maldon<span className="text-gold">i</span>te
-            </h1>
-            <p className="text-[8px] sm:text-[9px] text-gray-500 dark:text-silver">
-              Shaping Digital Gold
-            </p>
+    <header className="fixed top-0 left-0 w-full z-(--z-navbar)">
+      {/* ── Utility bar (desktop, collapses on scroll) ──────────── */}
+      <div
+        className={`hidden lg:block overflow-hidden bg-navy text-white transition-all duration-300 ${
+          scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-8 h-9 flex items-center justify-between text-xs">
+          <div className="flex items-center gap-5 text-silver">
+            {email && (
+              <a
+                href={`mailto:${email}`}
+                className="inline-flex items-center gap-1.5 hover:text-gold transition-colors"
+              >
+                <Mail size={13} className="text-gold" />
+                {email}
+              </a>
+            )}
+            {phone && (
+              <a
+                href={`tel:${phone}`}
+                className="inline-flex items-center gap-1.5 hover:text-gold transition-colors"
+              >
+                <Phone size={13} className="text-gold" />
+                {phone}
+              </a>
+            )}
+            <span className="hidden xl:inline">
+              Remote-first · Clients in the U.S., U.K., Canada &amp; UAE
+            </span>
           </div>
-        </Link>
+          <div className="flex items-center gap-5">
+            <Link
+              href="/maldo"
+              className="inline-flex items-center gap-1.5 text-silver hover:text-gold transition-colors"
+            >
+              <Bot size={13} className="text-gold" />
+              Ask Maldo, our AI assistant
+            </Link>
+            <Link
+              href="/career"
+              className="text-silver hover:text-gold transition-colors"
+            >
+              Careers
+            </Link>
+          </div>
+        </div>
+      </div>
 
-        {/* Desktop Nav + Dark Mode Toggle + Quote Button */}
-        <div className="hidden md:flex items-center gap-8">
-          {/* Menu Links */}
-          <nav className="flex items-center gap-8">
-            {navLinks.map((link) => {
-              if (link.name === "Services") {
+      {/* ── Main bar — full width at top, floating pill on scroll ── */}
+      <div
+        className={`transition-all duration-300 ${
+          scrolled ? "px-3 sm:px-5 pt-3" : "px-0 pt-0"
+        }`}
+      >
+        <div
+          className={`mx-auto flex items-center justify-between transition-all duration-300 ${
+            scrolled
+              ? "max-w-6xl h-16 rounded-2xl border border-navy/10 bg-white/80 px-4 sm:px-5 shadow-[0_16px_40px_-20px_rgba(13,19,33,0.35)] backdrop-blur-xl dark:border-white/10 dark:bg-navy/80"
+              : "max-w-7xl h-20 border border-transparent bg-transparent px-5 sm:px-8"
+          }`}
+        >
+          {/* Logo */}
+          <Link
+            href="/"
+            className="group flex items-center gap-2"
+            aria-label="Maldonite home"
+          >
+            <Image
+              src={logoSrc}
+              alt="Maldonite"
+              width={38}
+              height={38}
+              className="object-contain transition-transform duration-300 group-hover:-rotate-6"
+              onError={() => setLogoFailed(true)}
+            />
+            <span className="leading-none">
+              <span className="block text-lg sm:text-xl font-semibold [font-family:var(--font-heading)] text-navy dark:text-white">
+                Maldon<span className="text-gold">i</span>te
+              </span>
+              <span className="block mt-1 text-[9px] tracking-[0.18em] uppercase text-slate-600 dark:text-silver">
+                Shaping Digital Gold
+              </span>
+            </span>
+          </Link>
+
+          {/* Desktop nav */}
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
+            {topItems.map((item) => {
+              if (item.kind === "link") {
                 return (
-                  <div
-                    key={link.name}
-                    className="relative"
-                    onMouseEnter={handleMouseEnter}
-                    onMouseLeave={handleMouseLeave}
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    className={topLinkClass(isActive(item.href))}
+                    aria-current={isActive(item.href) ? "page" : undefined}
                   >
-                    <button
-                      className={`text-xs font-medium tracking-wider uppercase transition px-2 py-1 rounded flex items-center gap-1 ${
-                        pathname === link.href ||
-                        pathname.startsWith("/service/")
-                          ? "text-gold-text dark:text-gold font-semibold"
-                          : "text-navy dark:text-white hover:text-gold-text dark:hover:text-gold"
-                      }`}
-                      aria-expanded={servicesDropdownOpen}
-                      aria-haspopup="true"
-                      aria-label={`Services menu, ${servicesDropdownOpen ? "expanded" : "collapsed"}`}
-                      onKeyDown={handleKeyDown}
-                    >
-                      {link.name}
-                      <ChevronDown
-                        size={14}
-                        className={`transition-transform duration-200 ${servicesDropdownOpen ? "rotate-180" : ""}`}
-                      />
-                    </button>
-                    <AnimatePresence>
-                      {servicesDropdownOpen && services.length > 0 && (
-                        <motion.div
-                          initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                          transition={{ duration: 0.2, ease: "easeOut" }}
-                          className="absolute top-full left-0 mt-3 w-80 bg-navy border border-gray-700/50 rounded-xl shadow-2xl backdrop-blur-sm z-(--z-dropdown) overflow-hidden"
-                          onMouseEnter={handleMouseEnter}
-                          onMouseLeave={handleMouseLeave}
-                          role="menu"
-                          aria-label="Services submenu"
-                        >
-                          {/* Header */}
-                          <div className="px-4 py-3 border-b border-gray-700/50 bg-gradient-to-r from-gold/10 to-transparent">
-                            <Link
-                              href="/services"
-                              className="flex items-center gap-2 text-sm text-gold hover:text-gold/80 transition-colors font-semibold group"
-                              onClick={() => setServicesDropdownOpen(false)}
-                            >
-                              <span className="w-2 h-2 bg-gold rounded-full"></span>
-                              All Services
-                              <span className="ml-auto text-xs opacity-70 group-hover:opacity-100 transition-opacity">
-                                →
-                              </span>
-                            </Link>
-                          </div>
-
-                          {/* Services List */}
-                          <div className="max-h-96 overflow-y-auto">
-                            {services.slice(0, 8).map((service, index) => (
-                              <motion.div
-                                key={service.slug}
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{
-                                  duration: 0.3,
-                                  delay: index * 0.05,
-                                }}
-                              >
-                                <Link
-                                  href={`/service/${service.slug}`}
-                                  className="flex items-start gap-3 px-4 py-3 text-sm text-white hover:bg-gradient-to-r hover:from-gray-700/50 hover:to-gold/10 hover:text-gold transition-all duration-200 group border-b border-gray-800/30 last:border-b-0"
-                                  onClick={() => setServicesDropdownOpen(false)}
-                                >
-                                  {/* Icon */}
-                                  <div className="flex-shrink-0 w-8 h-8 bg-gold/20 rounded-lg flex items-center justify-center mt-0.5 group-hover:bg-gold/30 transition-colors">
-                                    {(() => {
-                                      const IconComponent = getIconComponent(
-                                        service.icon,
-                                      );
-                                      return IconComponent ? (
-                                        <IconComponent
-                                          size={16}
-                                          className="text-gold group-hover:text-white transition-colors"
-                                        />
-                                      ) : (
-                                        <div className="w-3 h-3 bg-gold rounded-full"></div>
-                                      );
-                                    })()}
-                                  </div>
-
-                                  {/* Content */}
-                                  <div className="flex-1 min-w-0">
-                                    <div className="font-medium text-white group-hover:text-gold transition-colors line-clamp-1">
-                                      {service.title}
-                                    </div>
-                                    {service.desc && (
-                                      <div className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors line-clamp-2 mt-0.5">
-                                        {service.desc.length > 60
-                                          ? `${service.desc.substring(0, 60)}...`
-                                          : service.desc}
-                                      </div>
-                                    )}
-                                    {service.category && (
-                                      <div className="text-xs text-gold/70 mt-1 uppercase tracking-wide">
-                                        {service.category}
-                                      </div>
-                                    )}
-                                  </div>
-
-                                  {/* Arrow */}
-                                  <div className="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <ChevronDown
-                                      size={14}
-                                      className="rotate-[-90deg] text-gold"
-                                    />
-                                  </div>
-                                </Link>
-                              </motion.div>
-                            ))}
-                          </div>
-
-                          {/* Footer */}
-                          {services.length > 8 && (
-                            <div className="px-4 py-3 border-t border-gray-700/50 bg-gradient-to-r from-transparent to-gold/5">
-                              <Link
-                                href="/services"
-                                className="flex items-center justify-center gap-2 text-sm text-gold hover:text-white transition-colors font-semibold group"
-                                onClick={() => setServicesDropdownOpen(false)}
-                              >
-                                <span>View All Services</span>
-                                <ChevronDown
-                                  size={14}
-                                  className="rotate-[-90deg] group-hover:translate-x-1 transition-transform"
-                                />
-                              </Link>
-                            </div>
-                          )}
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                    {item.name}
+                  </Link>
                 );
               }
+
+              const open = openMenu === item.id;
               return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`text-xs font-medium tracking-wider uppercase transition ${
-                    pathname === link.href
-                      ? "text-gold-text dark:text-gold font-semibold"
-                      : "text-navy dark:text-white hover:text-gold-text dark:hover:text-gold"
-                  }`}
+                <div
+                  key={item.id}
+                  className="relative"
+                  onMouseEnter={() => openNow(item.id)}
+                  onMouseLeave={closeSoon}
                 >
-                  {link.name}
-                </Link>
+                  <button
+                    type="button"
+                    className={topLinkClass(menuActive(item.id), open)}
+                    aria-expanded={open}
+                    aria-haspopup="menu"
+                    onClick={() => setOpenMenu(open ? null : item.id)}
+                  >
+                    {item.name}
+                    <ChevronDown
+                      size={14}
+                      className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+                    />
+                  </button>
+
+                  <AnimatePresence>
+                    {open && item.id === "services" && (
+                      <motion.div
+                        {...panelMotion}
+                        role="menu"
+                        aria-label="Services"
+                        className={`${panelClass} left-0 w-[760px] grid grid-cols-[1fr_250px]`}
+                      >
+                        <div className="p-4">
+                          <div className="flex items-center justify-between px-3 pb-2">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-600 dark:text-silver">
+                              What we build
+                            </span>
+                            <Link
+                              href="/services"
+                              className="group inline-flex items-center gap-1 text-xs font-semibold text-gold-text hover:text-navy dark:text-gold dark:hover:text-white"
+                            >
+                              All services
+                              <ChevronRight
+                                size={13}
+                                className="transition-transform group-hover:translate-x-0.5"
+                              />
+                            </Link>
+                          </div>
+                          <div className="grid grid-cols-2 gap-1">
+                            {services.length === 0
+                              ? [...Array(6)].map((_, i) => (
+                                  <div
+                                    key={i}
+                                    className="m-1 h-14 animate-pulse rounded-xl bg-navy/5 dark:bg-white/5"
+                                  />
+                                ))
+                              : services.slice(0, 8).map((service) => (
+                                  <Link
+                                    key={service.slug}
+                                    href={`/service/${service.slug}`}
+                                    role="menuitem"
+                                    className={`group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-gold/10 ${
+                                      pathname === `/service/${service.slug}`
+                                        ? "bg-gold/10"
+                                        : ""
+                                    }`}
+                                  >
+                                    <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-gold/25 bg-gold/10 transition-colors group-hover:bg-gold/20">
+                                      {renderServiceIcon(service.icon)}
+                                    </span>
+                                    <span className="min-w-0">
+                                      <span className="block text-sm font-semibold text-navy dark:text-white line-clamp-1">
+                                        {service.title}
+                                      </span>
+                                      {service.category && (
+                                        <span className="mt-0.5 block text-xs text-slate-600 dark:text-silver line-clamp-1">
+                                          {service.category}
+                                        </span>
+                                      )}
+                                    </span>
+                                  </Link>
+                                ))}
+                          </div>
+                        </div>
+
+                        {/* Featured panel */}
+                        <div className="relative flex flex-col justify-between overflow-hidden bg-navy p-6 text-white">
+                          <div
+                            aria-hidden
+                            className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gold/20 blur-3xl"
+                          />
+                          <div className="relative">
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-gold">
+                              <Sparkles size={11} />
+                              Free estimate
+                            </span>
+                            <p className="mt-4 text-lg font-semibold leading-snug">
+                              Not sure what you need?
+                            </p>
+                            <p className="mt-2 text-sm text-silver leading-relaxed">
+                              Tell us about your idea and we&rsquo;ll suggest
+                              the right scope, stack and budget.
+                            </p>
+                          </div>
+                          <div className="relative mt-6 space-y-3">
+                            <Link
+                              href="/quote"
+                              className="group flex items-center justify-center gap-1.5 rounded-xl bg-gold px-4 py-2.5 text-sm font-semibold text-navy transition-colors hover:bg-gold/90"
+                            >
+                              Get a quote
+                              <ArrowRight
+                                size={14}
+                                className="transition-transform group-hover:translate-x-0.5"
+                              />
+                            </Link>
+                            <Link
+                              href="/maldo"
+                              className="flex items-center justify-center gap-1.5 text-xs font-medium text-silver hover:text-gold transition-colors"
+                            >
+                              <Bot size={13} />
+                              Or ask Maldo, our AI assistant
+                            </Link>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {open && item.id === "work" && (
+                      <motion.div
+                        {...panelMotion}
+                        role="menu"
+                        aria-label="Work"
+                        className={`${panelClass} left-0 w-[340px] p-2`}
+                      >
+                        {workItems.map(renderMenuRow)}
+                      </motion.div>
+                    )}
+
+                    {open && item.id === "company" && (
+                      <motion.div
+                        {...panelMotion}
+                        role="menu"
+                        aria-label="Company"
+                        className={`${panelClass} right-0 w-[560px] grid grid-cols-2`}
+                      >
+                        <div className="p-2">
+                          {companyItems.map(renderMenuRow)}
+                        </div>
+                        <div className="m-2 flex flex-col justify-between rounded-xl bg-gold-cream/70 p-5 dark:bg-white/5">
+                          <div>
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-text dark:text-gold">
+                              Since 2020
+                            </span>
+                            <p className="mt-3 text-base font-semibold leading-snug text-navy dark:text-white">
+                              A remote-first team from Panchkula, building for
+                              clients worldwide.
+                            </p>
+                          </div>
+                          <Link
+                            href="/contact"
+                            className="group mt-5 inline-flex items-center gap-1 text-sm font-semibold text-gold-text hover:text-navy dark:text-gold dark:hover:text-white"
+                          >
+                            Talk to our team
+                            <ArrowUpRight
+                              size={14}
+                              className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            />
+                          </Link>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               );
             })}
           </nav>
 
-          {/* Right: Dark Mode Toggle + CTA */}
-          <div className="flex items-center gap-3">
+          {/* Right actions */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <ToggleButton />
             <Link
-              href="/quote"
-              className="inline-flex items-center justify-center rounded-md bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-black hover:bg-gold/80 transition-colors"
+              href="/contact"
+              className={`hidden xl:inline-flex rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                isActive("/contact")
+                  ? "text-navy dark:text-white bg-gold/15"
+                  : "text-navy/75 hover:text-navy hover:bg-navy/5 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/10"
+              }`}
             >
-              Get Quote
+              Contact
             </Link>
+            <Link
+              href="/quote"
+              className="group hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-gold px-4 py-2.5 text-sm font-semibold text-navy shadow-[0_8px_20px_-8px_rgba(212,175,55,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold/90"
+            >
+              Get a Quote
+              <ArrowRight
+                size={15}
+                className="transition-transform group-hover:translate-x-0.5"
+              />
+            </Link>
+            <button
+              type="button"
+              className="lg:hidden rounded-xl p-2 text-navy hover:bg-navy/5 dark:text-white dark:hover:bg-white/10 transition-colors"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={mobileOpen}
+            >
+              <Menu size={22} />
+            </button>
           </div>
-        </div>
-
-        {/* Mobile Hamburger & Theme Toggle */}
-        <div className="md:hidden flex items-center gap-3">
-          <ToggleButton />
-          <button
-            className="text-navy dark:text-white p-1"
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* ── Mobile panel ───────────────────────────────────────── */}
       <AnimatePresence>
-        {open && (
-          <motion.div
-            ref={menuRef}
-            initial={{ y: "-100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "-100%" }}
-            transition={{ type: "spring", stiffness: 80, damping: 20 }}
-            className="absolute top-0 left-0 w-full bg-navy shadow-lg z-(--z-dropdown) max-h-screen overflow-y-auto"
-          >
-            {/* Drawer Header */}
-            <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 border-b border-gray-700">
-              <Link
-                href="/"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-[4px] sm:gap-[5px]"
-              >
-                <Image
-                  src={logoSrc}
-                  alt="Maldonite"
-                  width={32}
-                  height={32}
-                  className="object-contain sm:w-[35px] sm:h-[35px]"
-                  onError={() => setLogoFailed(true)}
-                />
-                <h1 className="text-base sm:text-lg font-semibold">
-                  Maldon<span className="text-gold">i</span>te
-                </h1>
-              </Link>
-              <button
-                onClick={() => setOpen(false)}
-                className="text-white hover:text-gold p-1"
-                aria-label="Close menu"
-              >
-                <X size={20} />
-              </button>
-            </div>
+        {mobileOpen && (
+          <>
+            <motion.div
+              key="backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="lg:hidden fixed inset-0 bg-navy/50 backdrop-blur-sm z-(--z-drawer)"
+              onClick={() => setMobileOpen(false)}
+            />
+            <motion.aside
+              key="panel"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 260, damping: 30 }}
+              className="lg:hidden fixed top-0 right-0 bottom-0 w-full max-w-sm flex flex-col bg-white dark:bg-navy shadow-2xl z-(--z-drawer)"
+              aria-label="Mobile menu"
+            >
+              <div className="flex items-center justify-between px-5 h-16 border-b border-navy/10 dark:border-white/10">
+                <Link href="/" className="flex items-center gap-2">
+                  <Image
+                    src={logoSrc}
+                    alt="Maldonite"
+                    width={32}
+                    height={32}
+                    className="object-contain"
+                    onError={() => setLogoFailed(true)}
+                  />
+                  <span className="text-lg font-semibold [font-family:var(--font-heading)] text-navy dark:text-white">
+                    Maldon<span className="text-gold">i</span>te
+                  </span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-xl p-2 text-navy hover:bg-navy/5 dark:text-white dark:hover:bg-white/10"
+                  aria-label="Close menu"
+                >
+                  <X size={20} />
+                </button>
+              </div>
 
-            {/* Nav Links */}
-            <nav className="flex flex-col items-center gap-2 sm:gap-3 py-2 sm:py-3 px-3 sm:px-4">
-              {navLinks.map((link) => {
-                if (link.name === "Services") {
-                  return (
-                    <div key={link.name} className="w-full">
-                      <button
-                        onClick={() =>
-                          setMobileServicesOpen(!mobileServicesOpen)
-                        }
-                        className={`flex items-center justify-center gap-1.5 sm:gap-2 text-xs font-medium tracking-wider uppercase transition w-full ${
-                          pathname === link.href ||
-                          pathname.startsWith("/service/")
-                            ? "text-gold font-semibold"
-                            : "text-white hover:text-gold"
-                        }`}
-                        aria-expanded={mobileServicesOpen}
-                        aria-haspopup="true"
-                        aria-label={`Mobile services menu, ${mobileServicesOpen ? "expanded" : "collapsed"}`}
+              <nav
+                className="flex-1 overflow-y-auto px-3 py-4"
+                aria-label="Mobile"
+              >
+                {topItems.map((item) => {
+                  if (item.kind === "link") {
+                    return (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        className={mobileRowClass(isActive(item.href))}
                       >
-                        {link.name}
-                        {mobileServicesOpen ? (
-                          <ChevronUp size={16} />
-                        ) : (
-                          <ChevronDown size={16} />
-                        )}
+                        {item.name}
+                      </Link>
+                    );
+                  }
+                  const expanded = mobileSection === item.id;
+                  const rows =
+                    item.id === "services"
+                      ? services.slice(0, 8).map((s) => ({
+                          name: s.title as string,
+                          href: `/service/${s.slug}`,
+                        }))
+                      : (item.id === "work" ? workItems : companyItems).map(
+                          (i) => ({ name: i.name, href: i.href }),
+                        );
+                  return (
+                    <div key={item.id}>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setMobileSection(expanded ? null : item.id)
+                        }
+                        className={`flex w-full items-center justify-between rounded-xl px-3 py-3 text-base font-medium transition-colors hover:bg-navy/5 dark:hover:bg-white/5 ${
+                          menuActive(item.id)
+                            ? "text-gold-text dark:text-gold"
+                            : "text-navy dark:text-white"
+                        }`}
+                        aria-expanded={expanded}
+                      >
+                        {item.name}
+                        <ChevronDown
+                          size={18}
+                          className={`transition-transform ${expanded ? "rotate-180" : ""}`}
+                        />
                       </button>
-                      <AnimatePresence>
-                        {mobileServicesOpen && services.length > 0 && (
+                      <AnimatePresence initial={false}>
+                        {expanded && (
                           <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.3 }}
-                            className="mt-3 mx-4 space-y-1 overflow-hidden bg-navy border border-gray-700/50 rounded-xl"
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.22 }}
+                            className="overflow-hidden"
                           >
-                            {/* Mobile Services Header */}
-                            <div className="px-4 py-2 border-b border-gray-700/50 bg-gradient-to-r from-gold/10 to-transparent">
-                              <Link
-                                href="/services"
-                                className="flex items-center gap-2 text-sm text-gold font-semibold"
-                                onClick={() => {
-                                  setOpen(false);
-                                  setMobileServicesOpen(false);
-                                }}
-                              >
-                                <span className="w-2 h-2 bg-gold rounded-full"></span>
-                                All Services
-                              </Link>
-                            </div>
-
-                            {/* Mobile Services List */}
-                            {services.slice(0, 8).map((service, index) => (
-                              <motion.div
-                                key={service.slug}
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: -20 }}
-                                transition={{
-                                  duration: 0.3,
-                                  delay: index * 0.05,
-                                }}
-                              >
-                                <Link
-                                  href={`/service/${service.slug}`}
-                                  className="flex items-start gap-3 px-4 py-3 text-sm text-white hover:bg-gradient-to-r hover:from-gray-700/50 hover:to-gold/10 hover:text-gold transition-all duration-200 group border-b border-gray-800/30 last:border-b-0"
-                                  onClick={() => {
-                                    setOpen(false);
-                                    setMobileServicesOpen(false);
-                                  }}
-                                >
-                                  {/* Icon */}
-                                  <div className="flex-shrink-0 w-8 h-8 bg-gold/20 rounded-lg flex items-center justify-center mt-0.5 group-hover:bg-gold/30 transition-colors">
-                                    {(() => {
-                                      const IconComponent = getIconComponent(
-                                        service.icon,
-                                      );
-                                      return IconComponent ? (
-                                        <IconComponent
-                                          size={16}
-                                          className="text-gold group-hover:text-white transition-colors"
-                                        />
-                                      ) : (
-                                        <div className="w-3 h-3 bg-gold rounded-full"></div>
-                                      );
-                                    })()}
-                                  </div>
-
-                                  {/* Content */}
-                                  <div className="flex-1 min-w-0">
-                                    <div className="font-medium text-white group-hover:text-gold transition-colors line-clamp-1">
-                                      {service.title}
-                                    </div>
-                                    {service.desc && (
-                                      <div className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors line-clamp-2 mt-0.5">
-                                        {service.desc.length > 50
-                                          ? `${service.desc.substring(0, 50)}...`
-                                          : service.desc}
-                                      </div>
-                                    )}
-                                    {service.category && (
-                                      <div className="text-xs text-gold/70 mt-1 uppercase tracking-wide">
-                                        {service.category}
-                                      </div>
-                                    )}
-                                  </div>
-
-                                  {/* Arrow */}
-                                  <div className="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <ChevronDown
-                                      size={14}
-                                      className="rotate-[-90deg] text-gold"
-                                    />
-                                  </div>
-                                </Link>
-                              </motion.div>
-                            ))}
-
-                            {/* Mobile Footer */}
-                            {services.length > 8 && (
-                              <div className="px-4 py-3 border-t border-gray-700/50 bg-gradient-to-r from-transparent to-gold/5">
+                            <div className="ml-3 mb-2 border-l border-gold/40 pl-3">
+                              {item.id === "services" && (
                                 <Link
                                   href="/services"
-                                  className="flex items-center justify-center gap-2 text-sm text-gold hover:text-white transition-colors font-semibold group"
-                                  onClick={() => {
-                                    setOpen(false);
-                                    setMobileServicesOpen(false);
-                                  }}
+                                  className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-gold-text dark:text-gold"
                                 >
-                                  <span>View All Services</span>
-                                  <ChevronDown
-                                    size={14}
-                                    className="rotate-[-90deg] group-hover:translate-x-1 transition-transform"
-                                  />
+                                  All services
+                                  <ChevronRight size={14} />
                                 </Link>
-                              </div>
-                            )}
+                              )}
+                              {rows.map((r) => (
+                                <Link
+                                  key={r.href}
+                                  href={r.href}
+                                  className={`block rounded-lg px-3 py-2 text-sm transition-colors ${
+                                    isActive(r.href)
+                                      ? "text-gold-text dark:text-gold font-semibold"
+                                      : "text-slate-700 dark:text-silver hover:text-navy dark:hover:text-white"
+                                  }`}
+                                >
+                                  {r.name}
+                                </Link>
+                              ))}
+                            </div>
                           </motion.div>
                         )}
                       </AnimatePresence>
                     </div>
                   );
-                }
-                return (
-                  <Link
-                    key={link.name}
-                    href={link.href}
-                    className={`text-xs font-medium tracking-wider uppercase transition ${
-                      pathname === link.href
-                        ? "text-gold font-semibold"
-                        : "text-slate-800 dark:text-white hover:text-gold"
-                    }`}
-                    onClick={() => setOpen(false)}
-                  >
-                    {link.name}
-                  </Link>
-                );
-              })}
-            </nav>
+                })}
+                <Link
+                  href="/contact"
+                  className={mobileRowClass(isActive("/contact"))}
+                >
+                  Contact
+                </Link>
 
-            {/* CTA Button */}
-            <div className="px-3 sm:px-4 py-3 sm:py-4">
-              <Link
-                href="/quote"
-                onClick={() => setOpen(false)}
-                className="block w-full text-center py-2.5 sm:py-3 rounded-md bg-gold text-black text-xs font-semibold uppercase tracking-wider hover:bg-gold/80 transition-colors"
-              >
-                Get Quote
-              </Link>
-            </div>
-          </motion.div>
+                <Link
+                  href="/maldo"
+                  className="mt-4 flex items-center gap-3 rounded-2xl border border-gold/30 bg-gold/10 p-4"
+                >
+                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gold text-navy">
+                    <Bot size={18} />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-semibold text-navy dark:text-white">
+                      Ask Maldo
+                    </span>
+                    <span className="block text-xs text-slate-600 dark:text-silver">
+                      Our AI assistant answers project questions
+                    </span>
+                  </span>
+                </Link>
+              </nav>
+
+              <div className="border-t border-navy/10 dark:border-white/10 p-5 space-y-3">
+                {(email || phone) && (
+                  <div className="flex flex-col gap-2 text-sm">
+                    {email && (
+                      <a
+                        href={`mailto:${email}`}
+                        className="inline-flex items-center gap-2 text-slate-700 dark:text-silver"
+                      >
+                        <Mail
+                          size={15}
+                          className="text-gold-text dark:text-gold"
+                        />
+                        {email}
+                      </a>
+                    )}
+                    {phone && (
+                      <a
+                        href={`tel:${phone}`}
+                        className="inline-flex items-center gap-2 text-slate-700 dark:text-silver"
+                      >
+                        <Phone
+                          size={15}
+                          className="text-gold-text dark:text-gold"
+                        />
+                        {phone}
+                      </a>
+                    )}
+                  </div>
+                )}
+                <Link
+                  href="/quote"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-gold py-3 text-sm font-semibold text-navy shadow-[0_8px_20px_-8px_rgba(212,175,55,0.7)] hover:bg-gold/90 transition-colors"
+                >
+                  Get a Quote
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+            </motion.aside>
+          </>
         )}
       </AnimatePresence>
     </header>
