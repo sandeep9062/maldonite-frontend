@@ -172,7 +172,7 @@ function DotGrid() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 text-gray-900 opacity-[0.04] dark:text-white dark:opacity-[0.05]"
+      className="pointer-events-none absolute inset-0 text-dark opacity-[0.035] dark:text-white dark:opacity-[0.04]"
       style={{
         backgroundImage:
           "radial-gradient(circle, currentColor 1px, transparent 1px)",
@@ -195,14 +195,14 @@ function Cell({ value }: { value: Cell }) {
   if (value === false) {
     return (
       <Minus
-        className="mx-auto h-4 w-4 text-gray-300 dark:text-white/20"
+        className="mx-auto h-4 w-4 text-[#8A857B] dark:text-white/30"
         strokeWidth={2}
         aria-label="Not included"
       />
     );
   }
   return (
-    <span className="text-sm text-gray-600 dark:text-white/80">{value}</span>
+    <span className="text-sm text-[#5A544B] dark:text-text-on-dark/85">{value}</span>
   );
 }
 
@@ -211,38 +211,35 @@ function Cell({ value }: { value: Cell }) {
 
 export default function PricingPage() {
   return (
-    <main className="overflow-hidden bg-white text-gray-900 transition-colors duration-300 dark:bg-darkbg1 dark:text-white">
+    <main className="overflow-hidden bg-white text-dark transition-colors duration-300 dark:bg-black dark:text-text-on-dark">
       {/* ---------------------------------------------------------------- */}
       {/* Hero                                                              */}
       {/* ---------------------------------------------------------------- */}
-      <section className="relative overflow-hidden px-4 pb-16 pt-28 text-center sm:px-6 sm:pt-36 md:pb-24">
-        {/* Ambient background — gold wash, floating orbs, dot grid */}
+      <section className="relative overflow-hidden bg-cream px-4 pb-16 pt-28 text-center dark:bg-black sm:px-6 sm:pt-36 md:pb-24">
+        {/* Quiet editorial texture, no competing colour effects. */}
         <div
           className="pointer-events-none absolute inset-0"
           aria-hidden="true"
         >
-          <div className="absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b from-gold/10 to-transparent" />
-          <div className="absolute -left-20 top-24 h-72 w-72 rounded-full bg-accent-blue/10 blur-3xl" />
-          <div className="absolute -right-20 top-40 h-80 w-80 rounded-full bg-gold/10 blur-3xl" />
           <DotGrid />
         </div>
 
         <div className="relative z-10 mx-auto max-w-4xl">
           {/* Eyebrow badge */}
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-gold-text backdrop-blur-sm shadow-lg shadow-gold/5 dark:text-gold">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border-warm bg-white px-4 py-2 text-xs font-semibold uppercase tracking-widest text-dark dark:border-white/15 dark:bg-ink dark:text-text-on-dark">
               <span className="h-2 w-2 animate-pulse rounded-full bg-gold" />
               Website packages
             </span>
           </div>
 
-          <h1 className="mx-auto mt-5 max-w-3xl font-[var(--font-heading)] text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl">
+          <h1 className="mx-auto mt-5 max-w-4xl font-heading text-4xl font-bold leading-[1.04] tracking-[-0.045em] sm:text-5xl md:text-6xl">
             Pricing built like the work
             <br />
-            <span>solid, considered, built to last.</span>
+            <span className="text-[#765616] dark:text-pale-marigold">solid, considered, built to last.</span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-xl text-balance text-base text-gray-500 dark:text-gray-400 md:text-lg">
+          <p className="mx-auto mt-6 max-w-2xl text-balance text-base leading-relaxed text-[#5A544B] dark:text-text-on-dark/80 md:text-lg">
             Three packages, priced in USD with INR equivalents — fifty percent
             advance, the balance on go-live. No hidden charges, ever.
           </p>
@@ -251,14 +248,14 @@ export default function PricingPage() {
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
             <a
               href="#plans"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-navy shadow-lg shadow-gold/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold/90 hover:shadow-xl hover:shadow-gold/30 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-dark transition-colors hover:bg-pale-marigold sm:w-auto"
             >
               Explore packages
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
               href="#compare"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/40 px-7 py-3.5 text-sm font-semibold text-gold-text transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold/10 dark:text-gold sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border-warm px-7 py-3.5 text-sm font-semibold text-dark transition-colors hover:border-gold hover:bg-white dark:border-white/20 dark:text-text-on-dark dark:hover:bg-ink sm:w-auto"
             >
               Compare plans
             </a>
@@ -273,7 +270,7 @@ export default function PricingPage() {
             ].map((chip) => (
               <span
                 key={chip.label}
-                className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white/70 px-3.5 py-1.5 text-xs font-medium text-gray-600 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.04] dark:text-gray-300"
+                className="inline-flex items-center gap-2 rounded-full border border-border-warm bg-white px-3.5 py-1.5 text-xs font-medium text-[#5A544B] dark:border-white/15 dark:bg-ink dark:text-text-on-dark/80"
               >
                 <chip.icon className="h-3.5 w-3.5 text-gold" />
                 {chip.label}
@@ -290,45 +287,45 @@ export default function PricingPage() {
       {/* Pricing cards                                                     */}
       {/* ---------------------------------------------------------------- */}
       <section id="plans" className="scroll-mt-24 px-4 pb-20 sm:px-6 sm:pb-24">
-        <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-1 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {TIERS.map((tier) => {
             const isPopular = tier.badge === "popular";
             return (
               <div
                 key={tier.key}
-                className={`relative flex flex-col rounded-3xl border p-8 transition-shadow duration-300 ${
+                className={`relative flex flex-col rounded-[24px] border p-6 transition-colors duration-300 sm:p-8 ${
                   isPopular
-                    ? "border-accent-blue/50 bg-gradient-to-b from-accent-blue/[0.08] to-transparent shadow-2xl shadow-accent-blue/15 ring-1 ring-accent-blue/40 xl:-translate-y-3 xl:scale-[1.04]"
-                    : "border-gray-200 dark:border-gray-800/50 bg-white dark:bg-white/[0.03] hover:border-accent-blue/40 hover:shadow-lg hover:shadow-accent-blue/20"
+                    ? "border-gold bg-cream ring-1 ring-gold/30 dark:bg-ink"
+                    : "border-border-warm bg-white hover:border-gold dark:border-white/15 dark:bg-black"
                 }`}
               >
                 {tier.badge && (
-                  <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent-blue/40 bg-accent-blue/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-accent-blue">
-                    <span className="h-2 w-2 rounded-full bg-accent-blue animate-pulse" />
+                  <span className="mb-6 inline-flex items-center gap-2 rounded-full bg-gold px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-dark">
+                    <span className="h-2 w-2 rounded-full bg-dark" />
                     Most popular
                   </span>
                 )}
 
-                <h2 className="text-2xl font-[var(--font-heading)] font-bold text-gray-900 dark:text-white">
+                <h2 className="font-heading text-2xl font-bold text-dark dark:text-text-on-dark">
                   {tier.name}
                 </h2>
-                <p className="mt-2 text-sm uppercase tracking-widest text-accent-blue/70 font-medium">
+                <p className="mt-2 text-sm font-medium uppercase tracking-widest text-[#765616] dark:text-pale-marigold">
                   {tier.type}
                 </p>
 
                 {/* Price */}
                 <div className="mt-8 flex items-baseline gap-2">
-                  <span className="font-[var(--font-heading)] text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+                  <span className="font-heading text-5xl font-bold tracking-[-0.04em] text-dark dark:text-text-on-dark">
                     ${dollars(tier.usd)}
                   </span>
                 </div>
-                <div className="mt-1 flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
+                <div className="mt-1 flex items-center gap-2 text-xs text-[#5A544B] dark:text-text-on-dark/75">
                   <span>≈ ₹{currency(tier.inr)}</span>
                 </div>
 
                 {/* Delivery */}
-                <div className="mt-6 flex items-center gap-2 rounded-xl border border-gray-200 dark:border-gray-700/50 bg-gray-50 dark:bg-gray-900/40 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300">
-                  <Clock className="h-4 w-4 shrink-0 text-accent-blue" />
+                <div className="mt-6 flex items-center gap-2 rounded-xl border border-border-warm bg-white px-4 py-2.5 text-sm text-dark dark:border-white/15 dark:bg-black dark:text-text-on-dark">
+                  <Clock className="h-4 w-4 shrink-0 text-gold-text dark:text-gold" />
                   Delivery in {tier.delivery}
                 </div>
 
@@ -337,10 +334,10 @@ export default function PricingPage() {
                   {tier.bullets.map((b) => (
                     <li
                       key={b}
-                      className="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300"
+                      className="flex items-start gap-3 text-sm text-[#5A544B] dark:text-text-on-dark/85"
                     >
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-accent-blue"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-gold-text dark:text-gold"
                         strokeWidth={3}
                       />
                       <span>{b}</span>
@@ -348,14 +345,14 @@ export default function PricingPage() {
                   ))}
                 </ul>
 
-                <p className="mt-6 text-xs text-gray-500">
+                <p className="mt-6 text-xs leading-relaxed text-[#5A544B] dark:text-text-on-dark/75">
                   Best suited for: {tier.suitedFor}
                 </p>
 
                 {/* CTA — gold stays gold per accent rule */}
                 <Link
                   href={whatsappUrl(tier)}
-                  className={`mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-navy shadow-lg shadow-gold/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold/90 hover:shadow-xl hover:shadow-gold/30`}
+                  className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-dark px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink dark:bg-gold dark:text-dark dark:hover:bg-pale-marigold"
                 >
                   <MessageCircle className="h-4 w-4" />
                   Get started
@@ -370,52 +367,52 @@ export default function PricingPage() {
       {/* ---------------------------------------------------------------- */}
       <section
         id="compare"
-        className="scroll-mt-24 border-t border-gray-200 dark:border-gray-800/50 px-4 py-20 sm:px-6 sm:py-24"
+        className="scroll-mt-24 border-t border-border-warm px-4 py-20 dark:border-white/15 sm:px-6 sm:py-24"
       >
         <div className="mx-auto max-w-6xl">
           <div>
             <SectionEyebrow>Comprehensive breakdown</SectionEyebrow>
-            <h2 className="mt-3 text-center font-[var(--font-heading)] text-3xl font-extrabold tracking-tight sm:text-4xl text-gray-900 dark:text-white">
+            <h2 className="mt-3 text-center font-heading text-3xl font-bold tracking-tight text-dark dark:text-text-on-dark sm:text-4xl">
               Full feature comparison
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-center text-gray-600 dark:text-gray-400">
+            <p className="mx-auto mt-3 max-w-xl text-center leading-relaxed text-[#5A544B] dark:text-text-on-dark/75">
               Everything committed to in writing — and delivered before time,
               wherever we can.
             </p>
           </div>
 
-          <div className="mt-10 overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-800/50 bg-gray-50 dark:bg-gray-900/[0.3] shadow-xl">
+          <div className="mt-10 overflow-hidden rounded-[24px] border border-border-warm bg-white dark:border-white/15 dark:bg-ink">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-gray-200 dark:border-gray-800/50 bg-gray-100/60 dark:bg-gray-900/[0.2]">
-                    <th className="w-56 px-5 py-5 text-sm font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400">
+                  <tr className="border-b border-border-warm bg-cream dark:border-white/15 dark:bg-black">
+                    <th className="w-56 px-5 py-5 text-sm font-bold uppercase tracking-wider text-[#5A544B] dark:text-text-on-dark/75">
                       Feature
                     </th>
                     {TIERS.map((tier) => (
                       <th
                         key={tier.key}
                         className={`px-5 py-5 text-left ${
-                          tier.badge === "popular" ? "bg-accent-blue/10" : ""
+                          tier.badge === "popular" ? "bg-pale-marigold/60 dark:bg-gold/10" : ""
                         }`}
                       >
                         <div
                           className={`text-base font-semibold ${
                             tier.badge === "popular"
-                              ? "text-accent-blue"
-                              : "text-gray-900 dark:text-white"
+                              ? "text-[#765616] dark:text-pale-marigold"
+                              : "text-dark dark:text-text-on-dark"
                           }`}
                         >
                           {tier.name}
                         </div>
-                        <div className="mt-0.5 text-sm font-bold text-accent-blue">
+                        <div className="mt-0.5 text-sm font-bold text-dark dark:text-gold">
                           ${dollars(tier.usd)}
-                          <span className="ml-1.5 font-normal text-gray-500">
+                          <span className="ml-1.5 font-normal text-[#5A544B] dark:text-text-on-dark/70">
                             ≈ ₹{currency(tier.inr)}
                           </span>
                         </div>
                         {tier.badge && (
-                          <div className="mt-1 text-xs font-semibold text-accent-blue">
+                          <div className="mt-1 text-xs font-semibold text-[#765616] dark:text-pale-marigold">
                             Most popular
                           </div>
                         )}
@@ -424,30 +421,30 @@ export default function PricingPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b border-gray-100 dark:border-gray-800/30 hover:bg-gray-50 dark:hover:bg-gray-800/30">
-                    <td className="px-5 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">
+                  <tr className="border-b border-border-warm hover:bg-cream/60 dark:border-white/10 dark:hover:bg-black/50">
+                    <td className="px-5 py-4 text-sm font-medium text-[#5A544B] dark:text-text-on-dark/75">
                       Website type
                     </td>
                     {TIERS.map((tier) => (
                       <td
                         key={tier.key}
-                        className={`px-5 py-4 text-center text-sm text-gray-700 dark:text-gray-300 ${
-                          tier.badge === "popular" ? "bg-accent-blue/10" : ""
+                        className={`px-5 py-4 text-center text-sm text-dark dark:text-text-on-dark ${
+                          tier.badge === "popular" ? "bg-pale-marigold/60 dark:bg-gold/10" : ""
                         }`}
                       >
                         {tier.type}
                       </td>
                     ))}
                   </tr>
-                  <tr className="border-b border-gray-100 dark:border-gray-800/30 hover:bg-gray-50 dark:hover:bg-gray-800/30">
-                    <td className="px-5 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">
+                  <tr className="border-b border-border-warm hover:bg-cream/60 dark:border-white/10 dark:hover:bg-black/50">
+                    <td className="px-5 py-4 text-sm font-medium text-[#5A544B] dark:text-text-on-dark/75">
                       Delivery time
                     </td>
                     {TIERS.map((tier) => (
                       <td
                         key={tier.key}
-                        className={`px-5 py-4 text-center text-sm text-gray-700 dark:text-gray-300 ${
-                          tier.badge === "popular" ? "bg-accent-blue/10" : ""
+                        className={`px-5 py-4 text-center text-sm text-dark dark:text-text-on-dark ${
+                          tier.badge === "popular" ? "bg-pale-marigold/60 dark:bg-gold/10" : ""
                         }`}
                       >
                         {tier.delivery}
@@ -457,9 +454,9 @@ export default function PricingPage() {
                   {ROWS.map((row) => (
                     <tr
                       key={row.feature}
-                      className="border-b border-gray-100 dark:border-gray-800/30 last:border-0 hover:bg-gray-50 dark:hover:bg-gray-800/30"
+                      className="border-b border-border-warm last:border-0 hover:bg-cream/60 dark:border-white/10 dark:hover:bg-black/50"
                     >
-                      <td className="px-5 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">
+                      <td className="px-5 py-4 text-sm font-medium text-[#5A544B] dark:text-text-on-dark/75">
                         {row.feature}
                       </td>
                       {row.values.map((v, i) => (
@@ -467,7 +464,7 @@ export default function PricingPage() {
                           key={TIERS[i].key}
                           className={`px-5 py-4 text-center ${
                             TIERS[i].badge === "popular"
-                              ? "bg-accent-blue/10"
+                              ? "bg-pale-marigold/60 dark:bg-gold/10"
                               : ""
                           }`}
                         >
@@ -477,14 +474,14 @@ export default function PricingPage() {
                     </tr>
                   ))}
                   <tr>
-                    <td className="px-5 py-5 text-sm font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400">
+                    <td className="px-5 py-5 text-sm font-bold uppercase tracking-wider text-[#5A544B] dark:text-text-on-dark/75">
                       Best suited for
                     </td>
                     {TIERS.map((tier) => (
                       <td
                         key={tier.key}
-                        className={`px-5 py-5 text-center text-sm font-medium text-gray-700 dark:text-gray-300 ${
-                          tier.badge === "popular" ? "bg-accent-blue/10" : ""
+                        className={`px-5 py-5 text-center text-sm font-medium text-dark dark:text-text-on-dark ${
+                          tier.badge === "popular" ? "bg-pale-marigold/60 dark:bg-gold/10" : ""
                         }`}
                       >
                         {tier.suitedFor}
@@ -521,16 +518,16 @@ export default function PricingPage() {
           ].map((f) => (
             <div
               key={f.title}
-              className="flex items-start gap-4 rounded-2xl border border-gray-200 dark:border-gray-800/50 bg-gray-50 dark:bg-gray-900/[0.3] p-5"
+              className="flex items-start gap-4 rounded-2xl border border-border-warm bg-white p-5 dark:border-white/15 dark:bg-ink"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-blue/10">
-                <f.icon className="h-5 w-5 text-accent-blue" />
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pale-marigold dark:bg-black">
+                <f.icon className="h-5 w-5 text-gold-text dark:text-gold" />
               </div>
               <div>
-                <p className="font-semibold text-gray-900 dark:text-white">
+                <p className="font-semibold text-dark dark:text-text-on-dark">
                   {f.title}
                 </p>
-                <p className="mt-0.5 text-sm text-gray-600 dark:text-gray-400">
+                <p className="mt-0.5 text-sm text-[#5A544B] dark:text-text-on-dark/75">
                   {f.text}
                 </p>
               </div>
@@ -542,10 +539,10 @@ export default function PricingPage() {
       {/* Guidance CTA — gold panel */}
       {/* ---------------------------------------------------------------- */}
       <section className="px-4 pb-20 pt-16 sm:px-6">
-        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-gold px-6 py-12 text-center sm:py-16">
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[28px] bg-gold px-6 py-12 text-center text-dark sm:py-16">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 text-navy opacity-[0.06]"
+            className="pointer-events-none absolute inset-0 text-dark opacity-[0.06]"
             style={{
               backgroundImage:
                 "radial-gradient(circle, currentColor 1px, transparent 1px)",
@@ -553,13 +550,13 @@ export default function PricingPage() {
             }}
           />
           <div className="relative">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-navy/70">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-dark/80">
               Not sure yet?
             </p>
-            <h2 className="mt-3 font-[var(--font-heading)] text-2xl font-extrabold tracking-tight text-navy sm:text-4xl">
+            <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight text-dark sm:text-4xl">
               Tell us what your business needs
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm text-navy/80 sm:text-base">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-dark/90 sm:text-base">
               Every package carries the same promise — no hidden charges,
               delivery committed in writing, and a team that stays until it
               works. Compare the full breakdown above, or send us a message and
@@ -568,14 +565,14 @@ export default function PricingPage() {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
                 href="#compare"
-                className="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white shadow-lg transition-transform duration-300 hover:scale-105"
+                className="inline-flex items-center gap-2 rounded-full bg-dark px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink"
               >
                 Compare all plans
                 <ArrowRight className="h-4 w-4" />
               </a>
               <Link
                 href={WHATSAPP_URL}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy shadow-md transition-transform duration-300 hover:scale-105"
+                className="inline-flex items-center gap-2 rounded-full border border-dark/15 bg-white px-6 py-3 text-sm font-semibold text-dark transition-colors hover:bg-cream"
               >
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp us

@@ -4,11 +4,11 @@ import IndustriesPageClient from "./IndustriesPageClient";
 export const metadata: Metadata = {
   title: "Industries We Serve | Maldonite",
   description:
-    "Maldonite serves businesses across Healthcare, E-commerce, FinTech, Real Estate, Education, Travel, Logistics, and Startups. Industry-specific digital solutions.",
+    "Explore how Maldonite shapes digital products for healthcare, commerce, financial services, real estate, education, travel, logistics, and startups.",
   openGraph: {
     title: "Industries We Serve | Maldonite",
     description:
-      "Explore Maldonite's industry-specific solutions — from healthcare to SaaS, we build digital experiences for every sector.",
+      "From customer experiences to the systems behind them, discover how Maldonite approaches digital products across industries.",
     url: "https://www.maldonite.com/industries",
     images: [
       {

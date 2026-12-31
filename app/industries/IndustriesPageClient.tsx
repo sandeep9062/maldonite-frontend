@@ -2,185 +2,250 @@
 
 import Link from "next/link";
 import {
-  Stethoscope,
-  ShoppingCart,
+  ArrowDownRight,
+  ArrowRight,
+  Building2,
   GraduationCap,
-  Building,
+  HeartPulse,
   Plane,
-  Truck,
   Rocket,
-  BarChart3,
+  ShoppingBag,
+  Truck,
+  WalletCards,
 } from "lucide-react";
 
 const industries = [
   {
     name: "Healthcare",
-    category: "Health & Wellness",
-    icon: Stethoscope,
-    color: "bg-pink-100 text-pink-600 dark:bg-pink-900/30 dark:text-pink-400",
+    number: "01",
+    icon: HeartPulse,
     description:
-      "HIPAA-compliant patient portals, telemedicine platforms, and clinic management systems built for care providers.",
-    duration: "6–10 weeks",
-    pricing: "Starting from $8,000",
+      "Make the path through care easier to navigate—for patients, practitioners, and the teams behind every visit.",
+    focus: ["Patient portals", "Care operations", "Telehealth"],
   },
   {
-    name: "E-commerce",
-    category: "Retail & Commerce",
-    icon: ShoppingCart,
-    color: "bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400",
+    name: "Commerce",
+    number: "02",
+    icon: ShoppingBag,
     description:
-      "Conversion-focused online stores with inventory, payments, and order management — built to scale sales.",
-    duration: "8–12 weeks",
-    pricing: "Starting from $10,000",
+      "Connect product discovery, checkout, fulfilment, and customer care in one experience built for repeat business.",
+    focus: ["Digital storefronts", "Checkout flows", "Inventory"],
   },
   {
-    name: "FinTech",
-    category: "Financial Services",
-    icon: BarChart3,
-    color: "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400",
+    name: "Financial services",
+    number: "03",
+    icon: WalletCards,
     description:
-      "Secure financial dashboards, payment gateways, and banking tools with enterprise-grade encryption.",
-    duration: "10–14 weeks",
-    pricing: "Starting from $15,000",
+      "Turn complex financial workflows into clear, dependable tools people can understand and use with confidence.",
+    focus: ["Client onboarding", "Dashboards", "Workflow tools"],
   },
   {
-    name: "Real Estate",
-    category: "Property",
-    icon: Building,
-    color: "bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400",
+    name: "Real estate",
+    number: "04",
+    icon: Building2,
     description:
-      "Property listing platforms, virtual tours, and CRM tools for agents, brokers, and developers.",
-    duration: "6–9 weeks",
-    pricing: "Starting from $7,000",
+      "Help people move from browsing to decision with better property discovery and more connected operations.",
+    focus: ["Property search", "Agent workspaces", "Lead journeys"],
   },
   {
     name: "Education",
-    category: "EdTech",
+    number: "05",
     icon: GraduationCap,
-    color: "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400",
     description:
-      "Learning management systems, course marketplaces, and student portals for institutions and educators.",
-    duration: "8–12 weeks",
-    pricing: "Starting from $9,000",
+      "Give learners and educators a more useful digital home for courses, progress, and the work around learning.",
+    focus: ["Learning platforms", "Enrollment", "Student systems"],
   },
   {
-    name: "Travel & Hospitality",
-    category: "Travel",
+    name: "Travel & hospitality",
+    number: "06",
     icon: Plane,
-    color: "bg-cyan-100 text-cyan-600 dark:bg-cyan-900/30 dark:text-cyan-400",
     description:
-      "Booking engines, itinerary planners, and hospitality management systems for hotels and travel brands.",
-    duration: "7–11 weeks",
-    pricing: "Starting from $8,500",
+      "Make planning and booking feel effortless, while giving operators a clearer view of what happens next.",
+    focus: ["Booking journeys", "Guest services", "Itineraries"],
   },
   {
     name: "Logistics",
-    category: "Supply Chain",
+    number: "07",
     icon: Truck,
-    color: "bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400",
     description:
-      "Fleet tracking, warehouse management, and route optimization platforms for logistics operators.",
-    duration: "8–12 weeks",
-    pricing: "Starting from $10,000",
+      "Bring movement, inventory, and decisions into focus with tools that make day-to-day operations easier to act on.",
+    focus: ["Shipment visibility", "Fleet tools", "Operations"],
   },
   {
     name: "Startups & SaaS",
-    category: "Technology",
+    number: "08",
     icon: Rocket,
-    color: "bg-sky-100 text-sky-600 dark:bg-sky-900/30 dark:text-sky-400",
     description:
-      "MVP development, SaaS platforms, and scalable architecture for early-stage and growth-stage startups.",
-    duration: "8–14 weeks",
-    pricing: "Starting from $12,000",
+      "Find the smallest useful version of your idea, then build a foundation that can grow with the product.",
+    focus: ["MVPs", "SaaS products", "Product foundations"],
+  },
+];
+
+const approach = [
+  {
+    number: "01",
+    title: "Understand the work",
+    text: "We get close to the people, process, and constraints behind the brief before choosing a solution.",
+  },
+  {
+    number: "02",
+    title: "Shape the right thing",
+    text: "We turn the opportunity into a focused scope, clear priorities, and an experience people can follow.",
+  },
+  {
+    number: "03",
+    title: "Build for what’s next",
+    text: "We deliver a practical first release with room for the product and the business to evolve.",
   },
 ];
 
 export default function IndustriesPageClient() {
   return (
-    <main className="bg-white text-gray-900 transition-colors duration-300 dark:bg-darkbg1 dark:text-white">
-      {/* Hero */}
-      <section
-        className="relative overflow-hidden px-4 pt-36 pb-20 text-center sm:px-6 sm:pt-48 sm:pb-24"
-      >
-        <div className="absolute inset-x-0 top-0 h-[300px] bg-gradient-to-b from-gold/10 to-transparent" />
-        <div className="relative z-10 mx-auto max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-gold-text backdrop-blur-sm">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-gold" />
-            Industries
-          </span>
-          <h1 className="mt-5 font-[var(--font-heading)] text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
-            Industries<br />
-            <span className="text-gold">we serve.</span>
-          </h1>
-          <p className="mt-6 max-w-xl mx-auto text-base text-gray-500 dark:text-gray-400 sm:text-lg">
-            From startups to enterprises, Maldonite builds industry-specific
-            digital solutions that drive growth and efficiency.
-          </p>
+    <main className="overflow-hidden bg-white text-dark dark:bg-black dark:text-text-on-dark">
+      <section className="relative border-b border-border-warm bg-cream px-5 pb-16 pt-32 dark:border-white/10 dark:bg-ink sm:px-8 sm:pb-20 sm:pt-40 lg:pb-24">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.4fr_0.6fr] lg:items-end lg:gap-16">
+          <div>
+            <div className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#5A544B] dark:text-text-on-dark/75">
+              <span className="h-px w-8 bg-gold" />
+              Who we build for
+            </div>
+            <h1 className="max-w-5xl font-heading text-5xl font-bold leading-[0.96] tracking-[-0.06em] sm:text-6xl lg:text-7xl">
+              Industry is context.
+              <br />
+              <span className="text-[#765616] dark:text-pale-marigold">
+                Better work is the goal.
+              </span>
+            </h1>
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#5A544B] dark:text-text-on-dark/80 sm:text-xl">
+              Every sector has its own language, friction, and pace. We learn
+              what makes yours different, then build the digital tools that
+              move it forward.
+            </p>
+          </div>
+
+          <div className="rounded-[24px] border border-border-warm bg-white p-6 dark:border-white/15 dark:bg-black sm:p-7">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#5A544B] dark:text-text-on-dark/70">
+              Our starting point
+            </p>
+            <p className="mt-4 font-heading text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+              Not an industry template. Your real-world problem.
+            </p>
+            <Link
+              href="#sectors"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-dark transition hover:text-[#765616] dark:text-text-on-dark dark:hover:text-pale-marigold"
+            >
+              Explore the sectors <ArrowDownRight size={17} className="text-gold-text dark:text-gold" />
+            </Link>
+          </div>
+        </div>
+        <div className="mx-auto mt-14 flex max-w-7xl flex-wrap gap-x-8 gap-y-3 border-t border-border-warm pt-5 text-xs font-semibold uppercase tracking-[0.14em] text-[#5A544B] dark:border-white/15 dark:text-text-on-dark/70 sm:mt-20">
+          <span>Digital products</span><span className="text-gold">/</span>
+          <span>Business platforms</span><span className="text-gold">/</span>
+          <span>Automation & integrations</span>
         </div>
       </section>
 
-      {/* Industry grid */}
-      <section id="industries" className="scroll-mt-24 px-4 pb-24 sm:px-6 sm:pb-28">
+      <section id="sectors" className="scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl">
-          <h2 className="mb-12 text-center font-[var(--font-heading)] text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Our industry expertise
-          </h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {industries.map((ind) => (
-              <Link
-                key={ind.name}
-                href="#"
-                className="group relative flex flex-col rounded-3xl border border-gray-200 bg-white p-8 hover:border-accent-blue/50 hover:shadow-xl hover:shadow-accent-blue/10 transition-all duration-300 dark:border-white/10 dark:bg-darkbg2"
-              >
-                <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl {ind.color}">
-                  <ind.icon size={24} />
-                </div>
-                <h3 className="text-xl font-[var(--font-heading)] font-bold text-white group-hover:text-gold transition-colors">
-                  {ind.name}
-                </h3>
-                <p className="mt-1 text-xs uppercase tracking-widest text-gray-400 font-medium">
-                  {ind.category}
-                </p>
-                <p className="mt-4 flex-1 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-                  {ind.description}
-                </p>
-                <div className="mt-6 pt-6 border-t border-gray-100 dark:border-white/10 flex items-center justify-between">
-                  <div className="flex items-center gap-1 text-xs font-medium text-accent-blue">
-                    {ind.duration}
+          <div className="mb-10 flex flex-col justify-between gap-5 sm:mb-12 sm:flex-row sm:items-end">
+            <div>
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#765616] dark:text-pale-marigold">Where we can help</p>
+              <h2 className="font-heading text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
+                Different worlds, shared ambition.
+              </h2>
+            </div>
+            <p className="max-w-lg text-sm leading-relaxed text-[#5A544B] dark:text-text-on-dark/75 sm:text-base">
+              From customer-facing experiences to the systems that keep a team
+              moving, we work across the full product journey.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {industries.map((industry) => {
+              const Icon = industry.icon;
+              return (
+                <article
+                  key={industry.number}
+                  className="group flex min-h-[330px] flex-col rounded-[20px] border border-border-warm bg-white p-5 transition-colors hover:border-gold dark:border-white/15 dark:bg-ink dark:hover:border-gold sm:p-6"
+                >
+                  <div className="flex items-start justify-between">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-pale-marigold text-dark dark:bg-black dark:text-gold">
+                      <Icon size={21} strokeWidth={1.8} />
+                    </span>
+                    <span className="font-heading text-sm font-bold tracking-wide text-[#8A857B] dark:text-text-on-dark/45">
+                      {industry.number}
+                    </span>
                   </div>
-                  <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                    {ind.pricing}
-                  </span>
-                </div>
-              </Link>
+                  <h3 className="mt-8 font-heading text-xl font-bold tracking-tight sm:text-2xl">
+                    {industry.name}
+                  </h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#5A544B] dark:text-text-on-dark/75">
+                    {industry.description}
+                  </p>
+                  <div className="mt-5 border-t border-border-warm pt-4 dark:border-white/15">
+                    <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#765616] dark:text-pale-marigold">
+                      Potential focus
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {industry.focus.map((item) => (
+                        <span key={item} className="rounded-full bg-cream px-2.5 py-1 text-[10px] font-medium text-[#5A544B] dark:bg-black dark:text-text-on-dark/80">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <Link
+                    href="/quote"
+                    aria-label={`Discuss a ${industry.name} project`}
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-dark transition-colors group-hover:text-[#765616] dark:text-text-on-dark dark:group-hover:text-pale-marigold"
+                  >
+                    Discuss a project <ArrowRight size={15} className="text-gold-text transition-transform group-hover:translate-x-1 dark:text-gold" />
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-cream px-5 py-16 dark:bg-ink sm:px-8 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 max-w-3xl sm:mb-14">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#765616] dark:text-pale-marigold">How we get there</p>
+            <h2 className="font-heading text-3xl font-bold tracking-[-0.04em] sm:text-4xl lg:text-5xl">
+              Good technology starts with good questions.
+            </h2>
+          </div>
+          <div className="grid gap-8 border-t border-border-warm dark:border-white/15 md:grid-cols-3 md:gap-6">
+            {approach.map((step) => (
+              <div key={step.number} className="pt-5 sm:pt-7">
+                <p className="mb-6 font-heading text-sm font-bold text-[#765616] dark:text-pale-marigold">{step.number} <span className="ml-2 inline-block h-px w-10 align-middle bg-gold/60" /></p>
+                <h3 className="font-heading text-xl font-bold tracking-tight sm:text-2xl">{step.title}</h3>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#5A544B] dark:text-text-on-dark/75">{step.text}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-4 pb-24 sm:px-6">
-        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-gold px-6 py-12 text-center sm:py-16">
-          <div className="relative">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-navy/70">
-              Your industry here?
-            </p>
-            <h2 className="mt-3 font-[var(--font-heading)] text-2xl font-extrabold tracking-tight text-navy sm:text-4xl">
-              Let&apos;s build for your sector
+      <section className="px-5 py-16 sm:px-8 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-8 rounded-[28px] bg-dark p-7 text-text-on-dark dark:bg-black dark:ring-1 dark:ring-white/15 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-end lg:p-14">
+          <div className="max-w-3xl">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-gold">Your sector not listed?</p>
+            <h2 className="font-heading text-3xl font-bold leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl">
+              We’ll start with the opportunity, not a template.
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm text-navy/80 sm:text-base">
-              Even if your industry isn&apos;t listed, we&apos;ll craft a custom
-              digital solution tailored to your business needs.
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-text-on-dark/80 sm:text-base">
+              Tell us what’s getting in the way or what you want to make
+              possible. We’ll help you find a practical next step.
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="/quote"
-                className="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white shadow-lg transition-transform duration-300 hover:scale-105"
-              >
-                Get a Quote
-              </a>
-            </div>
           </div>
+          <Link
+            href="/quote"
+            className="inline-flex w-fit items-center gap-3 rounded-full bg-gold px-6 py-3.5 text-sm font-semibold text-dark transition-colors hover:bg-pale-marigold"
+          >
+            Start a conversation <ArrowRight size={16} />
+          </Link>
         </div>
       </section>
     </main>
