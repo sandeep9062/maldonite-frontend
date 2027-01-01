@@ -1,7 +1,6 @@
 "use client";
+
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
-import { getProcessBackgroundImage } from "@/app/actions/websiteImages";
 
 const steps = [
   {
@@ -27,28 +26,16 @@ const steps = [
 ];
 
 const ServiceTimeline = () => {
-  const [backgroundUrl, setBackgroundUrl] = useState("/images/service-bg.jpg");
-
-  useEffect(() => {
-    async function fetchImage() {
-      const image = await getProcessBackgroundImage();
-      if (image?.url) {
-        setBackgroundUrl(image.url);
-      }
-    }
-    fetchImage();
-  }, []);
-
   return (
     <section
       className="relative bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: `url(${backgroundUrl})` }}
+      style={{ backgroundImage: "url('/images/service-bg.jpg')" }}
     >
       {/* Overlay */}
       <div className="absolute inset-0 bg-black/60" />
 
       {/* Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-26">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-center text-white mb-8 sm:mb-12">
           Our Process, Start to Success
         </h2>
@@ -60,14 +47,13 @@ const ServiceTimeline = () => {
           <div className="pl-4 sm:pl-6 space-y-8 sm:space-y-12 lg:space-y-16">
             {steps.map((step, i) => (
               <motion.div
-                key={i}
+                key={step.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.15 }}
                 className="relative"
               >
-                {/* Text */}
                 <h3 className="text-base sm:text-lg lg:text-xl font-semibold text-gold">
                   {step.title}
                 </h3>

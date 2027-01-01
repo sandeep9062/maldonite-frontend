@@ -112,19 +112,28 @@ export default function HomeWork() {
                         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted dark:text-white/70">
                           {p.clientName && (
                             <span className="inline-flex items-center gap-1.5">
-                              <User size={13} className="text-ink dark:text-gold-accent" />
+                              <User
+                                size={13}
+                                className="text-ink dark:text-gold-accent"
+                              />
                               {p.clientName}
                             </span>
                           )}
                           {p.place && (
                             <span className="inline-flex items-center gap-1.5">
-                              <MapPin size={13} className="text-ink dark:text-gold-accent" />
+                              <MapPin
+                                size={13}
+                                className="text-ink dark:text-gold-accent"
+                              />
                               {p.place}
                             </span>
                           )}
                           {p.timeDuration && (
                             <span className="inline-flex items-center gap-1.5">
-                              <Clock size={13} className="text-ink dark:text-gold-accent" />
+                              <Clock
+                                size={13}
+                                className="text-ink dark:text-gold-accent"
+                              />
                               {p.timeDuration}
                             </span>
                           )}
