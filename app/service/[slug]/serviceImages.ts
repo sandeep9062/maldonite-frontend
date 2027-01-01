@@ -3,17 +3,17 @@
 
 export const SERVICE_IMAGES_BY_SLUG: Record<string, string> = {
   "website-design-development": "/images/web-bg.png",
-  "ecommerce-solutions": "/images/ecommerce-bg.png",
+  "e-commerce-solutions": "/images/ecommerce-bg.png",
   "landing-pages-funnels": "/images/landing-bg.png",
-  "ui-ux-audits": "/images/ux-bg.png",
+  "uiux-audits-product-strategy": "/images/ux-bg.png",
   "saas-app-development": "/images/saas-bg.png",
   "ai-powered-web-solutions": "/images/ai-bg.png",
   "api-integration-automation": "/images/api-bg.png",
   "seo-digital-marketing": "/images/seo-bg.png",
   "branding-graphic-design": "/images/branding-bg.png",
   "web-hosting-maintenance": "/images/hosting-bg.png",
-  "enterprise-solutions": "/images/enterprise-bg.png",
-  "startup-tech-partner": "/images/startup-bg.png",
+  "enterprise-solutions-deployment": "/images/enterprise-bg.png",
+  "go-to-market-startup-tech-partner": "/images/startup-bg.png",
 };
 
 // Fallback used when a slug has no dedicated local image.
