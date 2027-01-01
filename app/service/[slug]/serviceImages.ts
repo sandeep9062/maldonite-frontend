@@ -7,7 +7,7 @@ export const SERVICE_IMAGES_BY_SLUG: Record<string, string> = {
   "landing-pages-funnels": "/images/landing-bg.png",
   "ui-ux-audits": "/images/ux-bg.png",
   "saas-app-development": "/images/saas-bg.png",
-  "ai-powered-web": "/images/ai-bg.png",
+  "ai-powered-web-solutions": "/images/ai-bg.png",
   "api-integration-automation": "/images/api-bg.png",
   "seo-digital-marketing": "/images/seo-bg.png",
   "branding-graphic-design": "/images/branding-bg.png",
