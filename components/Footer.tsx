@@ -23,10 +23,7 @@ import {
   FaGithub,
   FaWhatsapp,
 } from "react-icons/fa";
-import {
-  GoogleReCaptchaProvider,
-  useGoogleReCaptcha,
-} from "react-google-recaptcha-v3";
+
 import toast from "react-hot-toast";
 import { getFooterData } from "@/app/actions/footerData";
 import { subscribeToNewsletterAction } from "@/app/actions/newsletter";
@@ -96,26 +93,23 @@ const SkeletonLine = ({ width }: { width: string }) => (
 const FooterNewsletterForm = () => {
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const { executeRecaptcha } = useGoogleReCaptcha();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!executeRecaptcha) {
-      toast.error("reCAPTCHA is not ready yet. Please try again.");
-      return;
-    }
+
     setIsLoading(true);
     try {
-      const recaptchaToken = await executeRecaptcha("subscribe_newsletter");
       const result = await subscribeToNewsletterAction({
-        email,
-        recaptchaToken,
+        email: email.trim(),
+        recaptchaToken: "",
       });
       if (result.success) {
         toast.success("Thanks for subscribing!");
         setEmail("");
       } else {
-        toast.error(result.message || "Something went wrong. Please try again.");
+        toast.error(
+          result.message || "Something went wrong. Please try again.",
+        );
       }
     } catch {
       toast.error("Something went wrong. Please try again.");
@@ -151,18 +145,15 @@ const FooterNewsletterForm = () => {
 };
 
 const FooterNewsletter = () => {
-  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
-  if (!siteKey) return null; // Hide quietly instead of showing a broken form
   return (
     <div>
       <ColumnTitle>Stay in the loop</ColumnTitle>
       <p className="mb-4 text-sm leading-relaxed text-silver">
-        Occasional notes on building, launching and scaling digital products.
-        No spam.
+        Occasional notes on building, launching and scaling digital products. No
+        spam.
       </p>
-      <GoogleReCaptchaProvider reCaptchaKey={siteKey}>
-        <FooterNewsletterForm />
-      </GoogleReCaptchaProvider>
+
+      <FooterNewsletterForm />
     </div>
   );
 };
@@ -202,7 +193,10 @@ const Footer: React.FC = () => {
 
   const whatsApp: string | undefined = siteSettings?.whatsAppNo;
   const whatsAppHref = whatsApp
-    ? getWhatsAppUrl(whatsApp, "Hi Maldonite! I'm reaching out from your website.")
+    ? getWhatsAppUrl(
+        whatsApp,
+        "Hi Maldonite! I'm reaching out from your website.",
+      )
     : undefined;
 
   const offices = [
@@ -215,15 +209,14 @@ const Footer: React.FC = () => {
     siteSettings?.branchOffice &&
       siteSettings.branchOffice.trim().toLowerCase() !==
         siteSettings.mainOffice?.trim().toLowerCase() && {
-      label: "Branch office",
-      address: siteSettings.branchOffice as string,
-      href: undefined,
-    },
+        label: "Branch office",
+        address: siteSettings.branchOffice as string,
+        href: undefined,
+      },
   ].filter(Boolean) as { label: string; address: string; href?: string }[];
 
   return (
     <footer className="relative overflow-hidden bg-black text-white">
-
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* ── CTA band ─────────────────────────────────────────── */}
         <motion.div
@@ -295,8 +288,8 @@ const Footer: React.FC = () => {
               </span>
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-silver">
-              A remote-first software team from Panchkula, building scalable
-              web apps, SaaS platforms and AI integrations since 2020.
+              A remote-first software team from Panchkula, building scalable web
+              apps, SaaS platforms and AI integrations since 2020.
             </p>
 
             <ul className="space-y-2.5 text-sm">
@@ -450,7 +443,9 @@ const Footer: React.FC = () => {
 
         {/* ── Offices ──────────────────────────────────────────── */}
         {offices.length > 0 && (
-          <div className={`grid gap-4 pb-12 ${offices.length > 1 ? "sm:grid-cols-2" : "sm:max-w-md"}`}>
+          <div
+            className={`grid gap-4 pb-12 ${offices.length > 1 ? "sm:grid-cols-2" : "sm:max-w-md"}`}
+          >
             {offices.map((o) => {
               const inner = (
                 <>
@@ -523,13 +518,8 @@ const Footer: React.FC = () => {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="group inline-flex items-center gap-2 text-silver hover:text-gold transition-colors"
-          >
-            Back to top
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/40 text-gold transition-all group-hover:-translate-y-0.5 group-hover:bg-gold group-hover:text-navy">
-              <ArrowUp size={14} />
-            </span>
-          </button>
+            className="group inline-flex items-center gap-2 text-silver hover:text-gold transition-colors pointer-cursor-pointer focus-visible:outline-none focus-visible:text-gold"
+          ></button>
         </div>
       </div>
     </footer>

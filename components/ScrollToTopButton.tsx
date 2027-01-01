@@ -25,9 +25,7 @@ const ScrollToTopButton = () => {
   }, []);
 
   return (
-    // Bottom-LEFT: the bottom-right corner is already crowded with the
-    // WhatsApp widget + quick-quote tab, so we avoid overlapping them.
-    <div className="fixed bottom-5 left-5 sm:bottom-6 sm:left-6 z-(--z-chat-widget)">
+    <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-(--z-chat-widget)">
       <AnimatePresence>
         {isVisible && (
           <motion.button
@@ -40,7 +38,7 @@ const ScrollToTopButton = () => {
             transition={{ duration: 0.25, ease: "easeOut" }}
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.94 }}
-            className="p-3 rounded-full bg-gold hover:bg-gold/90 text-primary-foreground shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-opacity-50"
+            className="p-3 rounded-full bg-gold hover:bg-gold/90 text-primary-foreground shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-opacity-50 cursor-pointer"
           >
             <FaArrowUp aria-hidden="true" />
           </motion.button>

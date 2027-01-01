@@ -8,10 +8,17 @@ import { getWhatsAppUrl } from "@/lib/utils";
 export default function WhatsAppWidget() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const whatsappLink = getWhatsAppUrl("919034009062", "Hi! I'd like to know more about Maldonite's services.");
+  const whatsappLink = getWhatsAppUrl(
+    "919034009062",
+    "Hi! I'd like to know more about Maldonite's services.",
+  );
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-(--z-chat-widget) flex flex-col items-end">
+    <div 
+      className="fixed bottom-16 right-4 sm:bottom-18 sm:right-6 z-(--z-chat-widget) flex flex-col items-end cursor-pointer"
+      onMouseEnter={() => setIsOpen(true)}
+      onMouseLeave={() => setIsOpen(false)}
+    >
       {/* Floating Card */}
       <div
         className={`transition-all duration-300 ease-in-out transform ${
@@ -62,7 +69,7 @@ export default function WhatsAppWidget() {
       {/* Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="bg-gold hover:bg-gold p-3 sm:p-4 rounded-full shadow-xl text-white transition duration-300"
+        className="bg-gold hover:bg-gold p-3 sm:p-4 rounded-full shadow-xl text-white transition duration-300 cursor-pointer"
       >
         {isOpen ? (
           <IoMdClose className="text-white text-xl sm:text-2xl" />
