@@ -53,7 +53,6 @@ const ContactForm = () => {
 
       const result = await addContactAction({
         ...form,
-        recaptchaToken: token,
       });
 
       if (result.success) {

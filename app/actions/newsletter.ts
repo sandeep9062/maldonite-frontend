@@ -3,14 +3,11 @@
 import connectDB from "@/lib/db";
 import NewsLetter from "@/lib/models/NewsLetter";
 import { revalidatePath } from "next/cache";
-import { verifyRecaptcha } from "./recaptcha";
+
 
 export async function subscribeToNewsletterAction(data: { email: string; recaptchaToken: string }) {
   try {
-    const isVerified = await verifyRecaptcha(data.recaptchaToken);
-    if (!isVerified) {
-      return { success: false, message: "Failed reCAPTCHA verification" };
-    }
+   
 
     await connectDB();
     const subscription = await NewsLetter.create({ email: data.email });

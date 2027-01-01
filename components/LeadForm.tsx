@@ -2,10 +2,7 @@
 
 import { useState } from "react";
 import toast from "react-hot-toast";
-import {
-  GoogleReCaptchaProvider,
-  useGoogleReCaptcha,
-} from "react-google-recaptcha-v3";
+
 import { addLeadAction } from "@/app/actions/lead";
 
 const LeadFormContent = ({
@@ -16,9 +13,9 @@ const LeadFormContent = ({
   const [form, setForm] = useState({ name: "", email: "", query: "" });
   const [isLoading, setIsLoading] = useState(false);
 
-  const { executeRecaptcha } = useGoogleReCaptcha();
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
@@ -31,19 +28,8 @@ const LeadFormContent = ({
     setIsLoading(true);
 
     try {
-      // Get reCAPTCHA token
-      if (!executeRecaptcha) {
-        toast.error("reCAPTCHA is not ready yet. Please try again.");
-        setIsLoading(false);
-        return;
-      }
-
-      const token = await executeRecaptcha("submit_lead_form");
-
-      // Send form data with reCAPTCHA token using Server Action
       const result = await addLeadAction({
         ...form,
-        recaptchaToken: token,
       });
 
       if (result.success) {
@@ -56,7 +42,8 @@ const LeadFormContent = ({
     } catch (error: any) {
       console.error("Lead form submission error:", error);
       toast.error(
-        error.message || "An error occurred while submitting the form. Please try again.",
+        error.message ||
+          "An error occurred while submitting the form. Please try again.",
       );
     } finally {
       setIsLoading(false);
@@ -117,11 +104,7 @@ const LeadForm = ({ onSubmit }: { onSubmit: (input: string) => void }) => {
     );
   }
 
-  return (
-    <GoogleReCaptchaProvider reCaptchaKey={siteKey}>
-      <LeadFormContent onSubmit={onSubmit} />
-    </GoogleReCaptchaProvider>
-  );
+  return <LeadFormContent onSubmit={onSubmit} />;
 };
 
 export default LeadForm;

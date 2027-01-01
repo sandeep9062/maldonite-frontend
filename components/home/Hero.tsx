@@ -6,10 +6,7 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { ArrowRight, ArrowUpRight, Check, Loader2, Phone } from "lucide-react";
 import { FaStar, FaWhatsapp } from "react-icons/fa";
-import {
-  GoogleReCaptchaProvider,
-  useGoogleReCaptcha,
-} from "react-google-recaptcha-v3";
+
 import toast from "react-hot-toast";
 import { getSiteSettingsAction } from "@/app/actions/siteSettings";
 import { getProjects } from "@/app/actions/projects";
@@ -57,22 +54,16 @@ const EnquiryForm = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
-  const { executeRecaptcha } = useGoogleReCaptcha();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!executeRecaptcha) {
-      toast.error("Form isn't ready yet. Please try again in a moment.");
-      return;
-    }
+
     setStatus("sending");
     try {
-      const recaptchaToken = await executeRecaptcha("hero_enquiry");
       const res = await addLeadAction({
         name,
         email,
         query: `Homepage enquiry — wants to build: ${type}`,
-        recaptchaToken,
       });
       if (res.success) {
         setStatus("sent");
@@ -275,9 +266,7 @@ const Hero = () => {
             className="mt-8 rounded-2xl border border-line bg-white/90 p-5 sm:p-6 shadow-[0_30px_60px_-30px_rgba(11,11,12,0.3)] backdrop-blur dark:border-white/10 dark:bg-card-dark/80"
           >
             {siteKey ? (
-              <GoogleReCaptchaProvider reCaptchaKey={siteKey}>
-                <EnquiryForm />
-              </GoogleReCaptchaProvider>
+              <EnquiryForm />
             ) : (
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <p className="text-sm font-semibold text-ink dark:text-white">

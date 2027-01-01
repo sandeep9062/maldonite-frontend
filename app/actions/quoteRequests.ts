@@ -3,7 +3,7 @@
 import connectDB from "@/lib/db";
 import QuoteRequest from "@/lib/models/QuoteRequest";
 import { revalidatePath } from "next/cache";
-import { verifyRecaptcha } from "./recaptcha";
+
 
 export async function getQuoteRequestsAction() {
   try {
@@ -28,14 +28,10 @@ export async function getQuoteRequestByIdAction(id: string) {
 
 export async function createQuoteRequestAction(data: FormData) {
   try {
-    const recaptchaToken = data.get("recaptchaToken") as string | null;
+   
 
-    if (recaptchaToken) {
-      const isVerified = await verifyRecaptcha(recaptchaToken);
-      if (!isVerified) {
-        return { success: false, message: "Failed reCAPTCHA verification" };
-      }
-    }
+
+
 
     await connectDB();
 

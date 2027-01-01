@@ -6,10 +6,6 @@ import toast from "react-hot-toast";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import { addContactAction } from "@/app/actions/contact";
-import {
-  GoogleReCaptchaProvider,
-  useGoogleReCaptcha,
-} from "react-google-recaptcha-v3";
 
 const PopupFormContent = ({ onClose }: { onClose: () => void }) => {
   const [form, setForm] = useState({
@@ -21,7 +17,6 @@ const PopupFormContent = ({ onClose }: { onClose: () => void }) => {
   });
   const [submitted, setSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const { executeRecaptcha } = useGoogleReCaptcha();
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -38,23 +33,8 @@ const PopupFormContent = ({ onClose }: { onClose: () => void }) => {
     setIsLoading(true);
 
     try {
-      if (!executeRecaptcha) {
-        toast.error("reCAPTCHA is not ready yet. Please try again.");
-        setIsLoading(false);
-        return;
-      }
-
-      const token = await executeRecaptcha("submit_popup_form");
-
-      if (!token) {
-        toast.error("Failed to generate reCAPTCHA token. Please try again.");
-        setIsLoading(false);
-        return;
-      }
-
       const result = await addContactAction({
         ...form,
-        recaptchaToken: token,
       });
 
       if (result.success) {
@@ -176,11 +156,9 @@ export default function PopupFormModal() {
         >
           <X className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
-        <GoogleReCaptchaProvider reCaptchaKey={siteKey}>
-          <PopupFormContent onClose={handleClose} />
-        </GoogleReCaptchaProvider>
+
+        <PopupFormContent onClose={handleClose} />
       </div>
     </div>
   );
 }
-

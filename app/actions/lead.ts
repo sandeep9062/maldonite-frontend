@@ -2,20 +2,13 @@
 
 import connectDB from "@/lib/db";
 import Lead from "@/lib/models/Lead";
-import { verifyRecaptcha } from "./recaptcha";
 
 export async function addLeadAction(data: {
   name: string;
   email: string;
   query: string;
-  recaptchaToken: string;
 }) {
   try {
-    const isVerified = await verifyRecaptcha(data.recaptchaToken);
-    if (!isVerified) {
-      return { success: false, message: "Failed reCAPTCHA verification" };
-    }
-
     await connectDB();
     
     // The Lead model requires phone and projectType, which are not in the form.

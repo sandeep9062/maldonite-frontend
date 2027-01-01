@@ -2,7 +2,6 @@
 
 import connectDB from "@/lib/db";
 import Contact from "@/lib/models/Contact";
-import { verifyRecaptcha } from "./recaptcha";
 
 export async function addContactAction(data: {
   name: string;
@@ -10,14 +9,8 @@ export async function addContactAction(data: {
   phone: string;
   subject: string;
   message: string;
-  recaptchaToken: string;
 }) {
   try {
-    const isVerified = await verifyRecaptcha(data.recaptchaToken);
-    if (!isVerified) {
-      return { success: false, message: "Failed reCAPTCHA verification" };
-    }
-
     await connectDB();
     const contact = await Contact.create({
       name: data.name,
