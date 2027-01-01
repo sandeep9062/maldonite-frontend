@@ -14,11 +14,7 @@ export default function WhatsAppWidget() {
   );
 
   return (
-    <div 
-      className="fixed bottom-16 right-4 sm:bottom-18 sm:right-6 z-(--z-chat-widget) flex flex-col items-end cursor-pointer"
-      onMouseEnter={() => setIsOpen(true)}
-      onMouseLeave={() => setIsOpen(false)}
-    >
+    <div className="fixed bottom-16 right-4 sm:bottom-18 sm:right-6 z-(--z-chat-widget) flex flex-col items-end cursor-pointer">
       {/* Floating Card */}
       <div
         className={`transition-all duration-300 ease-in-out transform ${
