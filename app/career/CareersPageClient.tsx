@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
+import { getWhatsAppUrl } from "@/lib/utils";
 
 import { Separator } from "@/components/ui/separator";
 import {
@@ -736,7 +737,7 @@ export default function CareersPageClient() {
                         {/* Always visible apply button */}
                         <div className="flex items-center gap-3 pt-3 sm:pt-4 border-t border-border-warm dark:border-white/15">
                           <a
-                            href={`https://wa.me/919034009062?text=Hi%20Maldonite%2C%20I%20would%20like%20to%20apply%20for%20${encodeURIComponent(job.title)}.%20Here%20is%20my%20profile%3A%0AName%3A%0ALinkedIn%3A%0AGitHub%3A`}
+                            href={getWhatsAppUrl("919034009062", `Hi Maldonite, I would like to apply for ${job.title}. Here is my profile:\nName:\nLinkedIn:\nGitHub:`)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 px-5 py-2.5 bg-marigold text-dark text-sm font-semibold rounded-pill shadow-md shadow-gold/20 hover:shadow-lg hover:shadow-gold/30 hover:bg-gold/90 transition-all duration-300"
@@ -809,7 +810,7 @@ export default function CareersPageClient() {
             {/* WhatsApp */}
             <div>
               <a
-                href="https://wa.me/919034009062?text=Hi%20Maldonite%2C%20I%20would%20like%20to%20apply%20for%20a%20position.%20Here%20is%20my%20profile%3A%0AName%3A%0ALinkedIn%3A%0AGitHub%3A%0APortfolio%3A"
+                href={getWhatsAppUrl("919034009062", "Hi Maldonite, I would like to apply for a position. Here is my profile:\nName:\nLinkedIn:\nGitHub:\nPortfolio:")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative block h-full p-6 sm:p-7 bg-white dark:bg-dark border border-border-warm dark:border-white/15 rounded-2xl hover:border-gold/50 shadow-sm  transition-all duration-300 hover:-translate-y-1"

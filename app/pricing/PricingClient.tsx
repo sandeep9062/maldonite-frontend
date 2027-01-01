@@ -1,5 +1,6 @@
 "use client";
 
+import { getWhatsAppUrl } from "@/lib/utils";
 import Link from "next/link";
 import {
   Check,
@@ -120,14 +121,16 @@ const dollars = (n: number) => new Intl.NumberFormat("en-US").format(n);
 /* WhatsApp — matches site-wide float widget (WhatsAppWidget.tsx). */
 const WHATSAPP_NUMBER = "919034009062";
 
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+const WHATSAPP_URL = getWhatsAppUrl(
+  WHATSAPP_NUMBER,
   "Hi Maldonite! I'd like to know more about your website packages and transparent pricing.",
-)}`;
+);
 
 const whatsappUrl = (tier: Tier) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  getWhatsAppUrl(
+    WHATSAPP_NUMBER,
     `Hi Maldonite! I'm interested in the ${tier.name} package (${tier.type}, $${dollars(tier.usd)} / ₹${currency(tier.inr)}). Can you share the details?`,
-  )}`;
+  );
 
 /* ---------------------------------------------------------------------- */
 /*  Small building blocks                                                 */

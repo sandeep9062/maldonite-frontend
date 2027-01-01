@@ -1,5 +1,6 @@
 "use client";
 
+import { getWhatsAppUrl } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -206,12 +207,9 @@ const Hero = () => {
   )[0];
 
   const phone: string | undefined = siteSettings?.contactNo1;
-  const waDigits = (siteSettings?.whatsAppNo as string | undefined)?.replace(
-    /\D/g,
-    "",
-  );
-  const whatsAppHref = waDigits
-    ? `https://wa.me/${waDigits.length === 10 ? `91${waDigits}` : waDigits}`
+  const whatsAppNumber = siteSettings?.whatsAppNo as string | undefined;
+  const whatsAppHref = whatsAppNumber
+    ? getWhatsAppUrl(whatsAppNumber, "Hi! I'd like to know more about Maldonite's services.")
     : undefined;
 
   const stats = [

@@ -1,5 +1,6 @@
 "use client";
 
+import { getWhatsAppUrl } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
@@ -200,10 +201,8 @@ const Footer: React.FC = () => {
   ].filter((s) => Boolean(s.href));
 
   const whatsApp: string | undefined = siteSettings?.whatsAppNo;
-  // wa.me needs the country code; CMS numbers are stored without +91.
-  const waDigits = whatsApp?.replace(/\D/g, "");
-  const whatsAppHref = waDigits
-    ? `https://wa.me/${waDigits.length === 10 ? `91${waDigits}` : waDigits}`
+  const whatsAppHref = whatsApp
+    ? getWhatsAppUrl(whatsApp, "Hi Maldonite! I'm reaching out from your website.")
     : undefined;
 
   const offices = [

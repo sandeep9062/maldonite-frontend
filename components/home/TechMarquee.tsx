@@ -9,6 +9,7 @@ import {
   SiRedis, SiApachekafka, SiVercel
 } from "react-icons/si";
 import { Combine, Terminal, ArrowRight } from "lucide-react";
+import { getWhatsAppUrl } from "@/lib/utils";
 
 // --- CUSTOM WHATSAPP ICON ---
 const WhatsAppIcon = ({ className }: { className?: string }) => (
@@ -160,7 +161,7 @@ export const TechMarquee = () => {
 
             {/* WhatsApp Button */}
             <a 
-                href="https://wa.me/917814448091" 
+                href={getWhatsAppUrl("917814448091", "Hi! I'd like to discuss a project.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center w-[56px] h-[56px] rounded-full bg-[#25D366] text-white shadow-lg hover:scale-110 hover:shadow-[#25D366]/40 transition-all duration-300 group"

@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { IoMdClose } from "react-icons/io";
+import { getWhatsAppUrl } from "@/lib/utils";
 
 export default function WhatsAppWidget() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const whatsappLink =
-    "https://wa.me/919034009062?text=Hi%21%20I%27d%20like%20to%20know%20more%20about%20Maldonite%27s%20services.";
+  const whatsappLink = getWhatsAppUrl("919034009062", "Hi! I'd like to know more about Maldonite's services.");
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-(--z-chat-widget) flex flex-col items-end">

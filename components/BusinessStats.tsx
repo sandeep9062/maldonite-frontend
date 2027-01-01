@@ -1,12 +1,13 @@
 "use client";
 
+import { getWhatsAppUrl } from "@/lib/utils";
 import { Phone, Mail, MessageCircle, Clock, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function BusinessStats({ siteSettings }: { siteSettings: any }) {
-  const whatsappLink = siteSettings
-    ? `https://wa.me/91${siteSettings.whatsAppNo}`
+  const whatsappLink = siteSettings?.whatsAppNo
+    ? getWhatsAppUrl(siteSettings.whatsAppNo)
     : "#";
 
   return (
