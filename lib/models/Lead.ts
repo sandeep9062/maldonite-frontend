@@ -20,7 +20,6 @@ const leadSchema = new mongoose.Schema(
     requirements: { type: String, trim: true, default: "" },
     budget: { type: String, trim: true, default: "" },
     timeline: { type: String, trim: true, default: "" },
-    recaptchaToken: { type: String, trim: true },
     status: {
       type: String,
       enum: [

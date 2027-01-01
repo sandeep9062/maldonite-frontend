@@ -4,10 +4,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
-import {
-  GoogleReCaptchaProvider,
-  useGoogleReCaptcha,
-} from "react-google-recaptcha-v3";
+
 import { addContactAction } from "@/app/actions/contact";
 
 const ContactForm = () => {
@@ -20,7 +17,6 @@ const ContactForm = () => {
   });
   const [submitted, setSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const { executeRecaptcha } = useGoogleReCaptcha();
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -37,20 +33,6 @@ const ContactForm = () => {
     setIsLoading(true);
 
     try {
-      if (!executeRecaptcha) {
-        toast.error("reCAPTCHA is not ready yet. Please try again.");
-        setIsLoading(false);
-        return;
-      }
-
-      const token = await executeRecaptcha("submit_contact_form");
-
-      if (!token) {
-        toast.error("Failed to generate reCAPTCHA token. Please try again.");
-        setIsLoading(false);
-        return;
-      }
-
       const result = await addContactAction({
         ...form,
       });
@@ -188,33 +170,7 @@ const ContactForm = () => {
 };
 
 const CTAWithForm = () => {
-  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
-
-  // If site key is not available, don't render the form to avoid errors
-  if (!siteKey) {
-    console.error(
-      "reCAPTCHA site key is missing. Please check your environment variables.",
-    );
-    return (
-      <section className="contact-form-section relative py-10 sm:py-16 bg-marigold text-center text-dark">
-        <div className="max-w-4xl mx-auto px-3 sm:px-4">
-          <h2 className="text-lg sm:text-2xl md:text-4xl font-semibold px-2">
-            Contact Form Temporarily Unavailable
-          </h2>
-          <p className="mt-1 sm:mt-2 text-xs sm:text-base text-dark px-2">
-            We're experiencing technical issues with our contact form. Please
-            try again later or contact us directly.
-          </p>
-        </div>
-      </section>
-    );
-  }
-
-  return (
-    <GoogleReCaptchaProvider reCaptchaKey={siteKey}>
-      <ContactForm />
-    </GoogleReCaptchaProvider>
-  );
+  return <ContactForm />;
 };
 
 export default CTAWithForm;

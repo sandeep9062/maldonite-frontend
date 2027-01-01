@@ -126,7 +126,6 @@ const PopupFormContent = ({ onClose }: { onClose: () => void }) => {
 
 export default function PopupFormModal() {
   const [show, setShow] = useState(false);
-  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
   useEffect(() => {
     const hasShown = localStorage.getItem("popupShown");
@@ -143,7 +142,7 @@ export default function PopupFormModal() {
     setShow(false);
   };
 
-  if (!show || !siteKey) {
+  if (!show) {
     return null;
   }
 

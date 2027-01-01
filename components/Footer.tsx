@@ -89,7 +89,7 @@ const SkeletonLine = ({ width }: { width: string }) => (
   <div className={`h-3 ${width} animate-pulse rounded bg-white/10`} />
 );
 
-/* ── Compact newsletter (same action + reCAPTCHA as components/NewsLetter) ── */
+/* ── Compact newsletter ── */
 const FooterNewsletterForm = () => {
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -101,7 +101,6 @@ const FooterNewsletterForm = () => {
     try {
       const result = await subscribeToNewsletterAction({
         email: email.trim(),
-        recaptchaToken: "",
       });
       if (result.success) {
         toast.success("Thanks for subscribing!");

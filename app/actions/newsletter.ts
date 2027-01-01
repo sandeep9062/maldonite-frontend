@@ -5,7 +5,7 @@ import NewsLetter from "@/lib/models/NewsLetter";
 import { revalidatePath } from "next/cache";
 
 
-export async function subscribeToNewsletterAction(data: { email: string; recaptchaToken: string }) {
+export async function subscribeToNewsletterAction(data: { email: string; }) {
   try {
    
 

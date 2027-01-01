@@ -49,7 +49,6 @@ const ProjectCover = ({
 };
 
 /* ── Quick enquiry form ─────────────────────────────────────────── */
-// Rendered only inside GoogleReCaptchaProvider.
 const EnquiryForm = () => {
   const [type, setType] = useState(projectTypes[1]);
   const [name, setName] = useState("");
@@ -192,8 +191,6 @@ const Hero = () => {
       .catch(() => setTestimonials([]));
   }, []);
 
-  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
-
   // Proof: newest three projects, best testimonial
   const featured = [...projects]
     .sort(
@@ -263,21 +260,7 @@ const Hero = () => {
             {...fade(0.24)}
             className="mt-8 rounded-2xl border border-line bg-white/90 p-5 sm:p-6 shadow-[0_30px_60px_-30px_rgba(11,11,12,0.3)] backdrop-blur dark:border-white/10 dark:bg-card-dark/80"
           >
-            {siteKey ? (
-              <EnquiryForm />
-            ) : (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <p className="text-sm font-semibold text-ink dark:text-white">
-                  Tell us what you want to build.
-                </p>
-                <Link
-                  href="/quote"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gold-accent px-6 text-sm font-semibold text-ink hover:bg-gold-accent/90"
-                >
-                  Send enquiry <ArrowRight size={16} />
-                </Link>
-              </div>
-            )}
+            <EnquiryForm />
 
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-xs text-ink-muted dark:border-white/10 dark:text-white/70">
               <span>Prefer to talk?</span>

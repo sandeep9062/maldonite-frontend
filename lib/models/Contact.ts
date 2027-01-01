@@ -27,10 +27,6 @@ const contactSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    recaptchaToken: {
-      type: String,
-      required: true, // ✅ must validate before saving
-    },
     status: {
       type: String,
       enum: ["new", "read", "archived"],

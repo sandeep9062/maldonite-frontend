@@ -32,7 +32,6 @@ const QuoteRequestSchema = new Schema(
       enum: ["new", "reviewed", "quoted", "closed"],
       default: "new",
     },
-    recaptchaToken: { type: String, trim: true },
     files: [{ type: String }], // file paths or cloud URLs
   },
   { timestamps: true },

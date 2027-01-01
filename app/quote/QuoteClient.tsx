@@ -41,15 +41,11 @@ import {
 import toast from "react-hot-toast";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
-import {
-  GoogleReCaptchaProvider,
-  useGoogleReCaptcha,
-} from "react-google-recaptcha-v3";
+
 import { getServices } from "@/app/actions/services";
 import { getSiteSettingsAction } from "@/app/actions/siteSettings";
 import { createQuoteRequestAction } from "@/app/actions/quoteRequests";
 import { generateProjectBriefPDF } from "@/components/PdfGenerator";
-
 
 // ── Step definitions for the progress indicator ──
 const STEPS = [
@@ -91,7 +87,7 @@ const QuoteFormContent = () => {
   const [isDragging, setIsDragging] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const { executeRecaptcha } = useGoogleReCaptcha();
+
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -146,8 +142,6 @@ const QuoteFormContent = () => {
     setCurrentStep((prev) => Math.max(prev - 1, 0));
   };
 
-  const [recaptchaError, setRecaptchaError] = useState<string | null>(null);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -156,33 +150,13 @@ const QuoteFormContent = () => {
       return;
     }
 
-    let recaptchaToken: string | null = null;
-
-    // ── reCAPTCHA verification (non-blocking fallback) ──
-    try {
-      if (executeRecaptcha) {
-        recaptchaToken = await executeRecaptcha("submit_quote_request");
-        setRecaptchaError(null);
-      } else {
-        setRecaptchaError("reCAPTCHA not ready");
-      }
-    } catch (err: any) {
-      // reCAPTCHA failed (e.g. domain-restricted site key, script load error)
-      console.warn("reCAPTCHA verification skipped:", err?.message || err);
-      setRecaptchaError(err?.message || "reCAPTCHA verification failed");
-      // Continue without token — backend will accept submission if secret not enforced
-      recaptchaToken = null;
-    }
-
     try {
       setIsLoading(true);
       const formDataToSend = new FormData();
       Object.entries(formData).forEach(([key, value]) => {
         if (key !== "files") formDataToSend.append(key, value as string);
       });
-      if (recaptchaToken) {
-        formDataToSend.append("recaptchaToken", recaptchaToken);
-      }
+
       formData.files.forEach((file) => {
         formDataToSend.append("files", file);
       });
@@ -205,7 +179,7 @@ const QuoteFormContent = () => {
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch (err: any) {
       toast.error(
-        err?.message || "An error occurred while submitting the quote request."
+        err?.message || "An error occurred while submitting the quote request.",
       );
     }
   };
@@ -733,14 +707,17 @@ const QuoteFormContent = () => {
       <section className="border-b border-border-warm bg-cream dark:border-white/15 dark:bg-black px-4 pt-32 pb-12 sm:pt-40 sm:pb-16">
         <div className="mx-auto max-w-7xl">
           <p className="mb-7 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-warm dark:text-text-on-dark">
-            <span className="h-px w-8 bg-marigold" /> Maldonite <span className="text-marigold">/</span> Project inquiry
+            <span className="h-px w-8 bg-marigold" /> Maldonite{" "}
+            <span className="text-marigold">/</span> Project inquiry
           </p>
           <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <h1 className="max-w-4xl font-heading text-5xl font-bold leading-[0.98] tracking-[-0.05em] text-dark dark:text-text-on-dark sm:text-7xl lg:text-[6rem]">
-              Let&rsquo;s scope your <span className="text-marigold">next move.</span>
+              Let&rsquo;s scope your{" "}
+              <span className="text-marigold">next move.</span>
             </h1>
             <p className="max-w-md text-lg leading-relaxed text-muted-warm dark:text-text-on-dark lg:justify-self-end">
-              Share a few details and we&rsquo;ll send a tailored quote within 24 hours. No commitment required.
+              Share a few details and we&rsquo;ll send a tailored quote within
+              24 hours. No commitment required.
             </p>
           </div>
         </div>
@@ -881,31 +858,11 @@ const QuoteFormContent = () => {
 };
 
 const QuoteClient = () => {
-  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
-
-  if (!siteKey) {
-    return (
-      <div className="bg-white dark:bg-navy text-black dark:text-white min-h-screen transition-colors duration-300 flex items-center justify-center">
-        <div className="text-center px-4">
-          <div className="w-20 h-20 bg-gold/20 rounded-full flex items-center justify-center mx-auto mb-6">
-            <AlertCircle className="w-10 h-10 text-gold" />
-          </div>
-          <h1 className="text-3xl md:text-4xl font-bold mb-4">
-            Quote Request Temporarily Unavailable
-          </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
-            We're experiencing technical issues with our quote request form.
-            Please try again later or contact us directly.
-          </p>
-        </div>
-      </div>
-    );
-  }
 
   if (!isClient) {
     return (
@@ -918,11 +875,7 @@ const QuoteClient = () => {
     );
   }
 
-  return (
-    <GoogleReCaptchaProvider reCaptchaKey={siteKey}>
-      <QuoteFormContent />
-    </GoogleReCaptchaProvider>
-  );
+  return <QuoteFormContent />;
 };
 
 export default QuoteClient;

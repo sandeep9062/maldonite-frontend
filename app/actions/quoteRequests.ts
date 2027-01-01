@@ -37,7 +37,7 @@ export async function createQuoteRequestAction(data: FormData) {
 
     const formDataObj: Record<string, any> = {};
     for (const [key, value] of data.entries()) {
-      if (key === "files" || key === "recaptchaToken") continue;
+      if (key === "files") continue;
       formDataObj[key] = value;
     }
 

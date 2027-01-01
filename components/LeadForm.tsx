@@ -88,22 +88,6 @@ const LeadFormContent = ({
 };
 
 const LeadForm = ({ onSubmit }: { onSubmit: (input: string) => void }) => {
-  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
-
-  // If site key is not available, don't render the form to avoid errors
-  if (!siteKey) {
-    console.error(
-      "reCAPTCHA site key is missing. Please check your environment variables.",
-    );
-    return (
-      <div className="mt-4 space-y-3">
-        <p className="text-white">
-          Lead form temporarily unavailable due to technical issues.
-        </p>
-      </div>
-    );
-  }
-
   return <LeadFormContent onSubmit={onSubmit} />;
 };
 
