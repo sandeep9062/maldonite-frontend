@@ -252,7 +252,13 @@ const Hero = () => {
             className="mt-6 text-[2.5rem] leading-[1.05] sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight text-ink dark:text-white"
           >
             We build web apps, SaaS &amp; AI products{" "}
-            <span className="relative whitespace-nowrap text-ink dark:text-white"><span aria-hidden className="absolute inset-x-[-0.08em] bottom-[0.08em] -z-10 h-[0.38em] rounded-sm bg-gold-accent" />that scale.</span>
+            <span className="relative whitespace-nowrap text-ink dark:text-white">
+              <span
+                aria-hidden
+                className="absolute inset-x-[-0.08em] bottom-[0.08em] -z-10 h-[0.38em] rounded-sm bg-gold-accent"
+              />
+              that scale.
+            </span>
           </motion.h1>
 
           <motion.p
@@ -304,7 +310,10 @@ const Hero = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 font-semibold text-ink hover:underline underline-offset-4 dark:text-white dark:hover:text-gold-accent"
                 >
-                  <FaWhatsapp size={14} className="text-ink dark:text-gold-accent" />
+                  <FaWhatsapp
+                    size={14}
+                    className="text-ink dark:text-gold-accent"
+                  />
                   WhatsApp
                 </a>
               )}
@@ -366,7 +375,9 @@ const Hero = () => {
                   <div
                     key={i}
                     className={`animate-pulse rounded-2xl bg-soft dark:bg-white/5 ${
-                      i === 0 ? "col-span-2 aspect-[2/1] lg:aspect-[16/9]" : "aspect-[3/2] lg:aspect-[4/3]"
+                      i === 0
+                        ? "col-span-2 aspect-[2/1] lg:aspect-[16/9]"
+                        : "aspect-[3/2] lg:aspect-[4/3]"
                     }`}
                   />
                 ))
@@ -375,7 +386,9 @@ const Hero = () => {
                     key={p._id}
                     href={`/projects/${p.slug}`}
                     className={`group relative overflow-hidden rounded-2xl border border-line bg-ink-black dark:border-white/10 ${
-                      i === 0 ? "col-span-2 aspect-[2/1] lg:aspect-[16/9]" : "aspect-[3/2] lg:aspect-[4/3]"
+                      i === 0
+                        ? "col-span-2 aspect-[2/1] lg:aspect-[16/9]"
+                        : "aspect-[3/2] lg:aspect-[4/3]"
                     }`}
                   >
                     <ProjectCover
@@ -413,7 +426,7 @@ const Hero = () => {
 
           {/* Testimonial */}
           {topTestimonial && (
-            <figure className="relative mt-3 rounded-2xl border border-line bg-white p-5 shadow-[0_20px_50px_-25px_rgba(11,11,12,0.35)] dark:border-white/10 dark:bg-card-dark lg:absolute lg:-left-10 lg:-bottom-10 lg:mt-0 lg:max-w-sm">
+            <figure className="relative mt-3 rounded-2xl border border-line bg-white p-5 shadow-[0_20px_50px_-25px_rgba(11,11,12,0.35)] dark:border-white/10 dark:bg-card-dark lg:-ml-10 lg:max-w-sm">
               <div className="flex items-center gap-0.5">
                 {[...Array(Math.round(topTestimonial.rating ?? 5))].map(
                   (_, i) => (
