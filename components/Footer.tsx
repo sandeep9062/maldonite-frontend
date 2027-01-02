@@ -456,7 +456,7 @@ const Footer: React.FC = () => {
                       {o.label}
                     </span>
                     <span className="mt-1 block text-sm leading-relaxed text-white">
-                      {o.address}
+                      Plot No.76, {o.address}
                     </span>
                   </span>
                 </>
