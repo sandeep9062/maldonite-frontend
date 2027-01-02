@@ -66,6 +66,8 @@ const EnquiryForm = () => {
         query: `Homepage enquiry — wants to build: ${type}`,
       });
       if (res.success) {
+        toast.success("Enquiry sent successfully!");
+
         setStatus("sent");
       } else {
         toast.error(res.message || "Something went wrong. Please try again.");

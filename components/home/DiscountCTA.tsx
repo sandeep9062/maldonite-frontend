@@ -1,7 +1,21 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
+import toast from "react-hot-toast";
 
 const DiscountCTA = () => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+
+    // Simulate submission
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    
+    toast.success("Discount request submitted successfully! We'll be in touch.");
+    setIsLoading(false);
+  };
+
   return (
     <section className="bg-darkbg2 py-16 px-6">
       <div className="max-w-6xl mx-auto relative overflow-hidden bg-gradient-to-br from-darkbg2 via-darkbg2 to-darkbg2 rounded-[2.5rem] border border-gray-800/50 p-8 md:p-16 shadow-2xl">
@@ -35,25 +49,32 @@ const DiscountCTA = () => {
 
           {/* Right Column: Form */}
           <div className="space-y-4">
-            <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-4" onSubmit={handleSubmit}>
               <input
                 type="text"
                 placeholder="Your full name"
+                required
                 className="w-full bg-darkbg2/50 border border-gray-700/50 rounded-xl py-4 px-6 text-white placeholder-gray-500 focus:outline-none focus:border-gold/50 transition-all"
               />
               <input
                 type="email"
                 placeholder="Work email address"
+                required
                 className="w-full bg-darkbg2/50 border border-gray-700/50 rounded-xl py-4 px-6 text-white placeholder-gray-500 focus:outline-none focus:border-gold/50 transition-all"
               />
               <input
                 type="text"
                 placeholder="Phone / WhatsApp number"
+                required
                 className="w-full bg-darkbg2/50 border border-gray-700/50 rounded-xl py-4 px-6 text-white placeholder-gray-500 focus:outline-none focus:border-gold/50 transition-all"
               />
 
-              <button className="w-full bg-gold hover:bg-gold/90 text-navy font-bold py-4 px-6 rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-[0.98] shadow-lg shadow-gold/20">
-                Claim My 25% Discount
+              <button 
+                type="submit"
+                disabled={isLoading}
+                className="w-full bg-gold hover:bg-gold/90 text-navy font-bold py-4 px-6 rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-[0.98] shadow-lg shadow-gold/20"
+              >
+                {isLoading ? "Submitting..." : "Claim My 25% Discount"}
                 <span>→</span>
               </button>
             </form>
