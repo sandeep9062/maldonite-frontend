@@ -1,30 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Stethoscope,
-  ShoppingCart,
-  BarChart3,
-  Building,
-  GraduationCap,
-  Plane,
-  Truck,
-  Rocket,
-  ArrowRight,
-  ArrowUpRight,
-} from "lucide-react";
-
-// Same industries, timelines and starting prices as /industries.
-const industries = [
-  { name: "Healthcare", icon: Stethoscope, duration: "6–10 weeks", from: "$8,000" },
-  { name: "E-commerce", icon: ShoppingCart, duration: "8–12 weeks", from: "$10,000" },
-  { name: "FinTech", icon: BarChart3, duration: "10–14 weeks", from: "$15,000" },
-  { name: "Real Estate", icon: Building, duration: "6–9 weeks", from: "$7,000" },
-  { name: "Education", icon: GraduationCap, duration: "8–12 weeks", from: "$9,000" },
-  { name: "Travel & Hospitality", icon: Plane, duration: "7–11 weeks", from: "$8,500" },
-  { name: "Logistics", icon: Truck, duration: "8–12 weeks", from: "$10,000" },
-  { name: "Startups & SaaS", icon: Rocket, duration: "8–14 weeks", from: "$12,000" },
-];
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { industries } from "@/data/industries-data";
 
 export default function HomeIndustries() {
   return (
@@ -54,10 +32,10 @@ export default function HomeIndustries() {
         </div>
 
         <ul className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 dark:border-white/10 dark:bg-white/10">
-          {industries.map(({ name, icon: Icon, duration, from }) => (
+          {industries.map(({ name, slug, icon: Icon, duration, from }) => (
             <li key={name}>
               <Link
-                href="/industries"
+                href={`/industries/${slug}`}
                 className="group flex h-full items-center gap-4 bg-white p-5 sm:p-6 transition-colors hover:bg-soft dark:bg-ink-black dark:hover:bg-white/5"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line text-ink transition-colors group-hover:border-gold-accent group-hover:bg-gold-accent group-hover:text-ink dark:border-white/10 dark:text-white">
