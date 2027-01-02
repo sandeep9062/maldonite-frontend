@@ -102,45 +102,47 @@ export default function IndustriesPageClient() {
                   key={industry.number}
                   className="group flex min-h-[330px] flex-col rounded-[20px] border border-border-warm bg-white p-5 transition-colors hover:border-gold dark:border-white/15 dark:bg-ink dark:hover:border-gold sm:p-6"
                 >
-                  <div className="flex items-start justify-between">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-pale-marigold text-dark dark:bg-black dark:text-gold">
-                      <Icon size={21} strokeWidth={1.8} />
-                    </span>
-                    <span className="font-heading text-sm font-bold tracking-wide text-[#6B7280] dark:text-text-on-dark/45">
-                      {industry.number}
-                    </span>
-                  </div>
-                  <h3 className="mt-8 font-heading text-xl font-bold tracking-tight sm:text-2xl">
-                    {industry.name}
-                  </h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#000000] dark:text-text-on-dark/75">
-                    {industry.description}
-                  </p>
-                  <div className="mt-5 border-t border-border-warm pt-4 dark:border-white/15">
-                    <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#000000] dark:text-pale-marigold">
-                      Potential focus
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {industry.focus.map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-full bg-cream px-2.5 py-1 text-[10px] font-medium text-[#000000] dark:bg-black dark:text-text-on-dark/80"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
                   <Link
                     href={`/industries/${industry.slug}`}
                     aria-label={`Explore ${industry.name}`}
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-dark transition-colors group-hover:text-[#000000] dark:text-text-on-dark dark:group-hover:text-pale-marigold"
                   >
-                    Explore industry{" "}
-                    <ArrowRight
-                      size={15}
-                      className="text-gold-text transition-transform group-hover:translate-x-1 dark:text-gold"
-                    />
+                    <div className="flex items-start justify-between">
+                      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-pale-marigold text-dark dark:bg-black dark:text-gold">
+                        <Icon size={21} strokeWidth={1.8} />
+                      </span>
+                      <span className="font-heading text-sm font-bold tracking-wide text-[#6B7280] dark:text-text-on-dark/45">
+                        {industry.number}
+                      </span>
+                    </div>
+                    <h3 className="mt-8 font-heading text-xl font-bold tracking-tight sm:text-2xl">
+                      {industry.name}
+                    </h3>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-[#000000] dark:text-text-on-dark/75">
+                      {industry.description}
+                    </p>
+                    <div className="mt-5 border-t border-border-warm pt-4 dark:border-white/15">
+                      <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#000000] dark:text-pale-marigold">
+                        Potential focus
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {industry.focus.map((item) => (
+                          <span
+                            key={item}
+                            className="rounded-full bg-cream px-2.5 py-1 text-[10px] font-medium text-[#000000] dark:bg-black dark:text-text-on-dark/80"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-dark transition-colors group-hover:text-[#000000] dark:text-text-on-dark dark:group-hover:text-pale-marigold">
+                      Explore industry{" "}
+                      <ArrowRight
+                        size={15}
+                        className="text-gold-text transition-transform group-hover:translate-x-1 dark:text-gold"
+                      />
+                    </div>
                   </Link>
                 </article>
               );
